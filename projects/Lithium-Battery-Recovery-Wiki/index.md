@@ -19,6 +19,7 @@ This index connects the project’s research, datasets, modeling decisions, and 
 ## Modeling and evaluation
 - [[Model Comparison Plan]] — RF, ANN, SVR, KRR, validation, metrics, and the tolerance goal.
 - [[Development and Deployment Roadmap]] — Work from data audit through deployment.
+- [[Conversation Decisions]] — User-confirmed project choices and data-source decisions.
 
 ## Evidence and background
 - [[Literature Synthesis]] — What the 21-paper tracker suggests for this project and confidence limits.
