@@ -17,6 +17,7 @@ This wiki documents the college project predicting Li, Co, Ni, and Mn recovery f
 - On query, answer from wiki notes and follow citations to the project source files when needed.
 - On lint, check links, claims without citations, conflicts, stale decisions, and source-group compatibility.
 - Report proposed or completed changes and preserve raw project data.
+- Use close human review for new source families, target-definition changes, conflicts, and scope changes; do not automate compatibility judgments from filenames.
 
 ## Page format
 Use frontmatter with title, created, updated, tags, sources, and status. Use Summary, Evidence, Implications, and Open questions sections where relevant.

@@ -12,6 +12,7 @@ This index connects the project’s research, datasets, modeling decisions, and 
 
 ## Project foundation
 - [[Project Overview]] — Objective, scope, prediction targets, and boundaries.
+- [[LLM Wiki Method]] — How the persistent wiki pattern is applied to this project.
 - [[Data and Targets]] — Candidate inputs, target definitions, and unit cautions.
 - [[Dataset Groups and Compatibility]] — Which data sources can and cannot be combined.
 
