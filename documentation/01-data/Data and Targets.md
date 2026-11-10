@@ -3,7 +3,7 @@ title: Data and Targets
 created: 2026-11-07
 updated: 2026-11-07
 tags: [data, features, targets]
-sources: ["../../03 - Dataset and Features/Input Features and Target Variables.md", "../../03 - Dataset and Features/Data Cleaning and Preprocessing.md"]
+sources: ["../../../college/mini project/03 - Dataset and Features/Input Features and Target Variables.md", "../../../college/mini project/03 - Dataset and Features/Data Cleaning and Preprocessing.md"]
 status: draft
 ---
 

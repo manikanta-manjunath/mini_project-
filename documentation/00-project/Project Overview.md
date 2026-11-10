@@ -1,9 +1,9 @@
 ---
 title: Project Overview
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-09
 tags: [scope, objective, battery-recovery]
-sources: ["../../00 - Project Overview/Project Scope and Objectives.md"]
+sources: ["../../../college/mini project/00 - Project Overview/Project Scope and Objectives.md"]
 status: draft
 ---
 
@@ -22,6 +22,10 @@ The project aims to predict the leaching recovery percentage of lithium (Li), co
 ## Implications
 
 Treat each row as a documented leaching experiment or experiment-metal outcome. Keep provenance, experiment identity, feed chemistry, process route, target definition, and units. For prediction before a leaching run, use only information available before or during that run; post-leach measurements can leak the target.
+
+## Current implementation boundary
+
+The inspected project artifacts document inventory, cleaning, missingness reporting, and EDA for two source-specific datasets. The run summary does not provide evidence of completed model training, validation scores, or deployment. See [[Current Data Pipeline Status]] and [[Mini Project Evidence Register]].
 
 ## Open questions
 

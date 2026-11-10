@@ -11,3 +11,8 @@
 ## [2026-11-07] capture context | Project conversations
 - Added [[Conversation Decisions]] with the user-confirmed prediction target, four planned regressors, evaluation goal, and dataset suitability decisions.
 - Marked the unfinished “we want to use …” statement as an open item instead of guessing.
+
+## [2026-11-09] ingest | College mini-project documentation and pipeline evidence
+- Added [[Mini Project Evidence Register]] and [[Current Data Pipeline Status]] using the project overview, preprocessing code, and generated reports.
+- Updated [[Project Overview]], [[Dataset Groups and Compatibility]], and the index.
+- Recorded the unresolved discrepancy between deferred fold-local imputation and the separately described imputed model-ready artifacts.

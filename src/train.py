@@ -4,8 +4,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from shutil import make_archive
 
-import joblib
 import numpy as np
 import pandas as pd
 import sklearn
@@ -15,6 +15,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import make_pipeline
 
+from .artifacts import export_model
 from .models.krr import CATEGORICAL_FEATURES, NUMERIC_FEATURES, predict_krr
 from .models.recovery import candidates
 
@@ -31,6 +32,10 @@ def main() -> None:
     parser.add_argument("--features", nargs="+", required=True)
     parser.add_argument("--out", type=Path, required=True, help="New run directory")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--exploratory-holdout-acids", nargs="+",
+        help="Allow a pooled exploratory run with these leachants held out across all sources",
+    )
     args = parser.parse_args()
 
     if "07_Model_Ready" in args.csv.parts:
@@ -44,8 +49,11 @@ def main() -> None:
         parser.error(f"Unsupported predictors: {sorted(invalid)}")
 
     data = pd.read_csv(args.csv)
-    if "source_paper_id" in data and data["source_paper_id"].nunique() > 1:
+    if ("source_paper_id" in data and data["source_paper_id"].nunique() > 1
+            and not args.exploratory_holdout_acids):
         parser.error("Run each paper separately.")
+    if args.exploratory_holdout_acids and args.group != "acid_name":
+        parser.error("The exploratory leachant holdout requires --group acid_name.")
     targets = {metal: f"recovery_{metal}_pct" for metal in args.metals}
     required = set(args.features) | set(targets.values()) | {args.group}
     missing = required - set(data.columns)
@@ -60,8 +68,15 @@ def main() -> None:
         parser.error("Numeric predictors cannot contain infinity.")
 
     groups = data[args.group]
-    splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=args.seed)
-    train_rows, heldout_rows = next(splitter.split(data, groups=groups))
+    if args.exploratory_holdout_acids:
+        unknown = set(args.exploratory_holdout_acids) - set(groups)
+        if unknown:
+            parser.error(f"Holdout leachants not found: {sorted(unknown)}")
+        mask = groups.isin(args.exploratory_holdout_acids).to_numpy()
+        train_rows, heldout_rows = np.flatnonzero(~mask), np.flatnonzero(mask)
+    else:
+        splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=args.seed)
+        train_rows, heldout_rows = next(splitter.split(data, groups=groups))
     tasks = {}
     for metal, target in targets.items():
         observed = pd.to_numeric(data[target], errors="raise")
@@ -96,18 +111,28 @@ def main() -> None:
                 "within_10_pp_percent": float(100 * np.mean(np.abs(heldout.to_numpy() - prediction) <= 10)),
             })
             if name != "median_baseline":
-                models[f"{metal}_{name}"] = pipeline
+                models.setdefault(name, {})[metal] = (pipeline, heldout, prediction)
 
     args.out.mkdir(parents=True, exist_ok=False)
-    for name, pipeline in models.items():
-        joblib.dump(pipeline, args.out / f"{name}.joblib")
     manifest = {
+        "exploratory_holdout_acids": args.exploratory_holdout_acids,
         "domain": args.domain, "dataset_sha256": hashlib.sha256(args.csv.read_bytes()).hexdigest(),
         "seed": args.seed, "group_column": args.group,
         "training_rows": train_rows.tolist(), "heldout_rows": heldout_rows.tolist(),
         "features": args.features, "targets": targets, "scikit_learn": sklearn.__version__,
         "metrics": metrics,
     }
+    for name, metal_models in models.items():
+        directory = args.out / name
+        for metal, (pipeline, measured, predicted) in metal_models.items():
+            export_model(directory / metal, name, metal, pipeline, measured, predicted)
+        model_metrics = [row for row in metrics if row["model"] == name]
+        pd.DataFrame(model_metrics).to_csv(directory / "metrics.csv", index=False)
+        model_manifest = {**manifest, "metrics": model_metrics}
+        (directory / "run.json").write_text(
+            json.dumps(model_manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
+        make_archive(str(args.out / name), "zip", root_dir=args.out, base_dir=name)
     (args.out / "run.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
 
 

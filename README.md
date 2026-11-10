@@ -1,11 +1,12 @@
 # Lithium-ion battery leaching recovery prediction
 
-Four trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The new dataset, fitted models, and performance results are pending. See the [project documentation](documentation/index.md) for the research and evaluation plan.
+Five trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The new dataset, fitted models, and performance results are pending. See the [project documentation](documentation/index.md) for the research and evaluation plan.
 
 | Candidate | What it learns |
 |---|---|
 | Random Forest | An average of decision trees that captures interactions among operating conditions. |
-| ANN | A multilayer perceptron that learns nonlinear relationships between inputs and recovery. |
+| Gradient Boosting Regression | Builds trees sequentially to reduce prediction error. |
+| Artificial Neural Network (ANN) | Learns nonlinear relationships with a multilayer perceptron. |
 | SVR | An RBF kernel regressor that fits a nonlinear function with an error tolerance. |
 | KRR | A regularized kernel regressor. Its training kernel requires quadratic memory in the row count. |
 
@@ -20,16 +21,30 @@ Example input units are °C for `temperature_C`, minutes for `reaction_time_min`
 
 ## Train and compare after data approval
 
+Use the [experiment CSV template](documentation/01-data/Experiment%20Dataset%20Template.csv) for new data and the [model card template](documentation/02-modeling/Model%20Card%20Template.md) to record verification before release.
+
+The local mini-project dataset copy is under `data/mini-project/`. The two non-imputed source CSVs are in `data/mini-project/Data_sets/04_Cleaned_Datasets/`. To regenerate separate training inputs, run:
+
+```bash
+python -m src.prepare_experiments data/mini-project/Data_sets/04_Cleaned_Datasets data/prepared-v2
+```
+
+The existing `data/exploratory-v1/` also contains separate prepared inputs from the same source tables. The preparer preserves source row indices, removes exact duplicates, and uses feed composition plus leachant as a proxy for grouping. Paper 18 remains one row per metal measurement with unobserved target columns left blank. Scores from these proxy groups are exploratory and should be confirmed on an independent batch or study.
+
+The copy also includes original workbooks, extracted tables, existing combined tables, quality reports, historical preprocessing outputs, and the SLiBR image dataset. Keep these as separate references. The pre-imputed `07_Model_Ready` files, combined tables, and SLiBR images are excluded from the recovery training workflow. The `data/` directory is ignored by Git.
+
 Install dependencies in an isolated Python environment with `python -m pip install -r requirements.txt`. Example for a dataset confirmed to measure manganese:
 
 ```bash
 python -m src.train data/curated.csv --domain reviewed-batch-leaching --group experiment_group --metals Li Co Ni Mn --features temperature_C reaction_time_min acid_concentration_mol_L h2o2_concentration_vol_pct solid_to_liquid_ratio_g_L acid_name --out artifacts/first-comparison
 ```
 
-The runner fits four candidates per metal. It fits preprocessing on the training groups and uses the same held-out groups for every candidate and the median baseline. It saves fitted pipelines and a run manifest containing the dataset hash, split, features, and metrics. Compare MAE, RMSE, R², and the proportion within ±10 recovery percentage points per metal. The 95% within-tolerance goal is an aspiration. Confirm the chosen model on fresh independent data, especially if the comparison informed model changes.
+The runner fits five candidates per metal. It fits preprocessing on the training groups and uses the same held-out groups for every candidate and the median baseline. It saves fitted pipelines and a run manifest containing the dataset hash, split, features, and metrics. Compare MAE, RMSE, R², and the proportion within ±10 recovery percentage points per metal. The 95% within-tolerance goal is an aspiration. Confirm the chosen model on fresh independent data, especially if the comparison informed model changes.
 
 ```bash
-python -m src.predict artifacts/first-comparison/Li_random_forest.joblib data/new_conditions.csv
+python -m src.predict artifacts/first-comparison/random_forest/Li/model.joblib data/new_conditions.csv
 ```
 
 Use trusted model artifacts and input units that match training. Predictions are clipped to 0–100%. The current inference command checks required columns. It does not estimate uncertainty or detect extrapolation. Validate predictions against experiments before using them in chemical operations.
+
+Each candidate gets its own results folder and ZIP archive, such as `random_forest/` and `random_forest.zip`. The archive includes the algorithm's metrics and run manifest. Each metal has its own subfolder containing `model.joblib`, `predictions.csv`, `actual_vs_predicted.png`, and `residuals.png`. The top-level `run.json` keeps the combined comparison and median baseline metrics.

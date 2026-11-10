@@ -1,9 +1,9 @@
 ---
 title: Dataset Groups and Compatibility
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-09
 tags: [datasets, compatibility, provenance]
-sources: ["../../03 - Dataset and Features/Dataset Inventory.md", "../../Data_sets/06_Data_Quality_Reports/Master_Data_Quality_Report.md", "../../Data_sets/06_Data_Quality_Reports/ML_Training_Suitability_Assessment.md"]
+sources: ["../../../college/mini project/03 - Dataset and Features/Dataset Inventory.md", "../../../college/mini project/Data_sets/06_Data_Quality_Reports/Master_Data_Quality_Report.md", "../../../college/mini project/Data_sets/06_Data_Quality_Reports/ML_Training_Suitability_Assessment.md"]
 status: draft
 ---
 
@@ -29,3 +29,7 @@ Only concatenate rows after verifying matching experimental unit, target definit
 ## Important caveat
 
 Earlier project reports contain malformed unit-rendering statements; validate numerical ranges directly against raw source records and publication tables before using those prose claims.
+
+## Current derived artifacts
+
+The preprocessing run documents separate derived outputs for Paper 01 and Paper 18. A separate model-ready report describes imputed outputs with 907 and 4,315 rows. Reconcile these workflows before modeling: the main preprocessing run defers imputation to future validation folds, while the model-ready report describes imputation. See [[Mini Project Evidence Register]].
