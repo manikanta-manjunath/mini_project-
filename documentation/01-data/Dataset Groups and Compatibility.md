@@ -32,4 +32,6 @@ Earlier project reports contain malformed unit-rendering statements; validate nu
 
 ## Current derived artifacts
 
+The [leaching dataset intake](Leaching%20Dataset%20Intake.md) records source-checked measurements and study counts by metal. Prepared blends, lab-cycled cells, industrial feeds, and distinct process families have explicit cohort labels. Use the intake counts to plan verification and check compatibility before pooling.
+
 The preprocessing run documents separate derived outputs for Paper 01 and Paper 18. A separate model-ready report describes imputed outputs with 907 and 4,315 rows. Reconcile these workflows before modeling: the main preprocessing run defers imputation to future validation folds, while the model-ready report describes imputation. See [[Mini Project Evidence Register]].

@@ -1,6 +1,6 @@
 # Lithium-ion battery leaching recovery prediction
 
-Five trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The new dataset, fitted models, and performance results are pending. See the [project documentation](documentation/index.md) for the research and evaluation plan.
+Five trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The project has completed exploratory evaluations for Li, Co, Ni, and Mn. See the [project documentation](documentation/index.md) for the research and evaluation plan.
 
 | Candidate | What it learns |
 |---|---|
@@ -48,3 +48,20 @@ python -m src.predict artifacts/first-comparison/random_forest/Li/model.joblib d
 Use trusted model artifacts and input units that match training. Predictions are clipped to 0–100%. The current inference command checks required columns. It does not estimate uncertainty or detect extrapolation. Validate predictions against experiments before using them in chemical operations.
 
 Each candidate gets its own results folder and ZIP archive, such as `random_forest/` and `random_forest.zip`. The archive includes the algorithm's metrics and run manifest. Each metal has its own subfolder containing `model.joblib`, `predictions.csv`, `actual_vs_predicted.png`, and `residuals.png`. The top-level `run.json` keeps the combined comparison and median baseline metrics.
+
+## Exploratory results
+
+| Evaluation | Held-out predictions per model | Result within ±10 percentage points |
+|---|---:|---|
+| Reagent literature only, one cited group held out at a time | 106 | Five models scored 84.9–87.7%. The median baseline scored 87.7%. |
+| Paper 01, Paper 18, and reagents matched by acid, with exact source duplicates removed | 5,224 | Random Forest led at 40.6%. |
+| Same matched sources with the largest group reserved for a separate check | 4,480 | Random Forest led at 36.3% across the remaining groups. |
+
+The combined scores are exploratory. Paper 01 uses proxy groups, Paper 18 citation blocks were inferred, and possible overlap remains unresolved. The scores are pooled across metals. For a separate study-grouped comparison, see [Regularization Study Results](documentation/02-modeling/Regularization%20Study%20Results.md).
+
+To reproduce the reagent evaluation, supply your local reagent literature CSV. To run the exploratory combined comparison, place the cleaned Paper 01 and Paper 18 CSVs in the local path above and prepare the reagent observations first.
+
+```bash
+python -m src.train_reagent_literature "path/to/Reagents Literature Records.csv" --regularized --out artifacts/reagent-literature-regularized-v1
+python -m src.train_three_source_exploratory --match-reagent-acids --leave-one-group-out --out artifacts/combined-exploratory
+```

@@ -3,4 +3,6 @@ __pycache__/
 *.py[cod]
 /data/
 /artifacts/
+/output/
+/documentation/01-data/Reagents Literature Records.csv
 *.joblib

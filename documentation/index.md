@@ -19,11 +19,13 @@ This index connects the project’s research, datasets, modeling decisions, and 
 - [[01-data/Data and Targets|Data and Targets]] — Candidate inputs, target definitions, and unit cautions.
 - [[01-data/Dataset Groups and Compatibility|Dataset Groups and Compatibility]] — Which data sources can and cannot be combined.
 - [[01-data/Current Data Pipeline Status|Current Data Pipeline Status]] — Implemented preprocessing evidence and the boundary before model work.
+- [[01-data/Leaching Dataset Intake|Leaching Dataset Intake]] — Verified literature measurements, quarantine status, and pretraining coverage.
 - [[01-data/Mini Project Evidence Register|Mini Project Evidence Register]] — Source note for the college mini-project files and generated data artifacts.
 
 ## Modeling and evaluation — `02-modeling/`
 - [[02-modeling/Model Comparison Plan|Model Comparison Plan]] — RF, ANN, SVR, KRR, validation, metrics, and tolerance goal.
 - [[02-modeling/Model Evaluation Plan|Model Evaluation Plan]] — Detailed metric and validation protocol.
+- [[02-modeling/Regularization Study Results|Regularization Study Results]] — Nested study-grouped diagnostics, regularization, and limitations.
 
 ## Research and source material — `03-research/`
 - [[03-research/Literature Synthesis|Literature Synthesis]] — What the 21-paper tracker suggests and its evidence limits.
