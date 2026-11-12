@@ -1,0 +1,2 @@
+source_doi,source_location,feed,pretreatment,leachant,temperature_C,reaction_time_min,acid_concentration_mol_L,solids_loading_g_L,reductant,reductant_to_acid_mol_mol,recovery_Li_pct,recovery_Co_pct,recovery_Ni_pct,recovery_Mn_pct,status
+10.1038/s41598-026-60448-3,Table 3 and preliminary evaluation,NMC811,Calcined cathode,HCl,40,180,1,10,H2O2,0.2,61.01,57.58,46.39,57.91,Separate process cohort

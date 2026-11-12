@@ -35,7 +35,7 @@ Recovery values must use one consistent scale during evaluation (either 0–100 
 
 ## Project goal
 
-The aspirational goal is for **90% of held-out predictions to fall within ±10 percentage points** of the measured recovery. Results in the 80–85% range would still be useful progress, but no score is guaranteed before evaluation. The achieved rate, MAE, RMSE, and R² must all be reported; the tolerance rate does not replace the error metrics.
+The requested aspirational goal is for **95% of held-out predictions to fall within ±10 percentage points** of measured recovery, reported separately for each metal. This is a project target, not a guaranteed result. Report the achieved tolerance rate together with MAE, RMSE, and R²; never label the tolerance rate as generic accuracy or as classification precision.
 
 ## Model selection
 

@@ -3,7 +3,7 @@ title: Conversation Decisions
 created: 2026-11-07
 updated: 2026-11-07
 tags: [decisions, project-context]
-sources: ["../MODEL_EVALUATION_PLAN.md", "../RESEARCH_PAPER_TO_PROJECT_GUIDE.md", "../../00 - Project Overview/Project Scope and Objectives.md"]
+sources: ["../../Plan/MODEL_EVALUATION_PLAN.md", "../../Plan/RESEARCH_PAPER_TO_PROJECT_GUIDE.md", "../../../college/mini project/00 - Project Overview/Project Scope and Objectives.md"]
 status: active
 ---
 
