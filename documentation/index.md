@@ -10,6 +10,12 @@ status: active
 
 This index connects the project’s research, datasets, modeling decisions, and implementation notes.
 
+## Student learning guide
+
+Follow the synopsis from abstract to references and run the documented data preparation, training, and prediction exercises. [Student guide and table of contents](student-guide/README.md)
+
+Work through the regression algorithms using measured runs and per-metal results. [Metal recovery model lab](student-guide/models/README.md)
+
 ## Project foundation — `00-project/`
 - [[00-project/Project Overview|Project Overview]] — Objective, scope, prediction targets, and boundaries.
 - [[00-project/Conversation Decisions|Conversation Decisions]] — User-confirmed project choices and data-source decisions.

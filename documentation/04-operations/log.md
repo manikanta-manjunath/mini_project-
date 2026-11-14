@@ -29,3 +29,8 @@
 - Recorded that the strict gap-shrink plus non-worse held-out MAE condition was met in 6 of 20 model-metal cases; no claim of solved overfitting or 90% performance is made.
 
 ## 2026-11-15 — Cleaned up unwanted files in the project
+
+## 2026-11-15 — Added the student learning guide
+
+- Added a [synopsis-ordered Markdown guide](../student-guide/README.md) based on the synopsis, Review 1, and research outline. It links project evidence and includes a training and prediction walkthrough.
+- Added the [metal recovery model lab](../student-guide/models/README.md) with worked predictions, model lessons, and per-metal evaluations.

@@ -1,6 +1,6 @@
 # Lithium-ion battery leaching recovery prediction
 
-Five trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The project has completed exploratory evaluations for Li, Co, Ni, and Mn. See the [project documentation](documentation/index.md) for the research and evaluation plan.
+Five trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The project has completed exploratory evaluations for Li, Co, Ni, and Mn. [Student learning guide](documentation/student-guide/README.md) · [Project documentation](documentation/index.md)
 
 | Candidate | What it learns |
 |---|---|
