@@ -27,3 +27,5 @@
 - Diagnosed and compared five regressors on verified exact literature rows only; kept all outer and inner folds grouped by study. The fresh lab holdout template was not read.
 - Saved diagnosis plots, per-metal and per-study scores, nested predictions, tuning decisions, baselines, and study-cluster bootstrap intervals under `../../artifacts/study-grouped-regularization-v3/`.
 - Recorded that the strict gap-shrink plus non-worse held-out MAE condition was met in 6 of 20 model-metal cases; no claim of solved overfitting or 90% performance is made.
+
+## 2026-11-15 — Cleaned up unwanted files in the project

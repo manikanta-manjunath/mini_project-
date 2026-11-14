@@ -20,7 +20,8 @@ def main() -> None:
     missing = set(model.feature_names_in_) - set(rows.columns)
     if missing:
         parser.error(f"Missing model inputs: {sorted(missing)}")
-    pd.DataFrame({"predicted_recovery_pct": predict_krr(model, rows)}).to_csv(
+    model_inputs = rows.loc[:, list(model.feature_names_in_)]
+    pd.DataFrame({"predicted_recovery_pct": predict_krr(model, model_inputs)}).to_csv(
         sys.stdout, index=False
     )
 

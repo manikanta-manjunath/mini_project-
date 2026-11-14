@@ -16,7 +16,7 @@ For a scored verification run, obtain the numerical measured Li, Co, Ni, and Mn 
 
 ## Scored case from the 2026 study
 
-The published methods report a 4% hydrogen peroxide solution as a reducing agent. The prototype was evaluated on HCl records with zero recorded peroxide and the saved HCl models do not take a peroxide input. The predictions below therefore do not verify the prototype under matching conditions. The earlier one-case augmentation also mixed these process conditions, so its scores are exploratory and should not be used to select a production model. [Published methods](https://www.degruyterbrill.com/document/doi/10.1515/gps-2026-0017/html)
+The published methods report a 4% hydrogen peroxide solution as a reducing agent. The HCl prototype used records with zero recorded peroxide and has no peroxide input. The predictions below compare different process conditions. [Published methods](https://www.degruyterbrill.com/document/doi/10.1515/gps-2026-0017/html)
 
 Use the conditions tied to the measured metal recoveries in Table 1: 2.5 mol/L HCl, 85 °C, 90 minutes, and S/L 2% by weight. The six-model comparison used nominal NMC811 composition and evaluated assumed solids loadings of 20 and 22 g/L because an exact conversion was unavailable. The table below shows the 20 g/L case. The model ranking was unchanged at 22 g/L. The 85 °C case exceeds the maximum observed HCl temperature of 82 °C. [Published measurements](https://doi.org/10.1515/gps-2026-0017)
 

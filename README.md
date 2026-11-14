@@ -31,7 +31,7 @@ python -m src.prepare_experiments data/mini-project/Data_sets/04_Cleaned_Dataset
 
 The existing `data/exploratory-v1/` also contains separate prepared inputs from the same source tables. The preparer preserves source row indices, removes exact duplicates, and uses feed composition plus leachant as a proxy for grouping. Paper 18 remains one row per metal measurement with unobserved target columns left blank. Scores from these proxy groups are exploratory and should be confirmed on an independent batch or study.
 
-The copy also includes original workbooks, extracted tables, existing combined tables, quality reports, historical preprocessing outputs, and the SLiBR image dataset. Keep these as separate references. The pre-imputed `07_Model_Ready` files, combined tables, and SLiBR images are excluded from the recovery training workflow. The `data/` directory is ignored by Git.
+The local copy also includes original workbooks, extracted research tables, and quality reports. Use measured recovery data for training and evaluation, and leave unreported values blank in the input CSV. Git ignores the local `data/` directory.
 
 Install dependencies in an isolated Python environment with `python -m pip install -r requirements.txt`. Example for a dataset confirmed to measure manganese:
 
@@ -65,3 +65,41 @@ To reproduce the reagent evaluation, supply your local reagent literature CSV. T
 python -m src.train_reagent_literature "path/to/Reagents Literature Records.csv" --regularized --out artifacts/reagent-literature-regularized-v1
 python -m src.train_three_source_exploratory --match-reagent-acids --leave-one-group-out --out artifacts/combined-exploratory
 ```
+
+## Paper 18 acetic acid model
+
+The dose-aware model uses reagent concentrations relative to solids loading and
+checks acetic acid predictions by holding out one cited study at a time. Study
+labels come from the citation blocks in the source table. The selection score is
+the percentage within ±10 recovery percentage points, averaged equally across
+studies and metals.
+
+```bash
+python -m src.train_paper18_acetic data/prepared-2026-11-14/paper18.csv \
+  data/mini-project/Data_sets/04_Cleaned_Datasets_before_missing_row_removal/Paper_18_Ren_2025_Cleaned.csv \
+  --out artifacts/paper18-acetic-dose-v1
+python -m src.predict artifacts/paper18-acetic-dose-v1/Li.joblib data/acetic_conditions.csv
+```
+
+Use the original Paper 18 input columns and units listed in the saved
+`run.json`, with `acid_name` set to `Acetic_acid`. The trainer writes held-out
+predictions and per-study scores alongside the fitted models. The reported
+scores were used to select the model and still need independent validation.
+
+### Predict new settings within a measured Paper 18 study
+
+The acetic acid interpolation workflow fits one Extra Trees model per study
+and metal. Its validation holds out entire input combinations, including
+replicates and measurements of other metals at those settings.
+
+```bash
+python -m src.train_paper18_within_study data/prepared-2026-11-14/paper18.csv \
+  data/mini-project/Data_sets/04_Cleaned_Datasets_before_missing_row_removal/Paper_18_Ren_2025_Cleaned.csv \
+  --out artifacts/paper18-acetic-within-study-v1
+```
+
+Use `run.json` to match the known study to its model directory. For example,
+`python -m src.predict artifacts/paper18-acetic-within-study-v1/study-11/Li.joblib data/acetic_conditions.csv`
+predicts lithium for acetic acid settings in study 11. These scores apply to
+held-out settings within the six measured studies. The study-holdout results
+above apply when predicting for a new study.
