@@ -34,3 +34,4 @@
 
 - Added a [synopsis-ordered Markdown guide](../student-guide/README.md) based on the synopsis, Review 1, and research outline. It links project evidence and includes a training and prediction walkthrough.
 - Added the [metal recovery model lab](../student-guide/models/README.md) with worked predictions, model lessons, and per-metal evaluations.
+- Added all 21 citations to the [student references](../student-guide/07-references.md) in mini-project tracker order, with Nogueira et al. as the base paper.

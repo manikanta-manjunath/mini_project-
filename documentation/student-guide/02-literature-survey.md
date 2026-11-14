@@ -28,7 +28,7 @@ Read across process families to understand what each methodology can teach. When
 | Interpretable models and mechanism studies | Huang et al. and Hu et al. | How sulfuric acid–peroxide inputs or kinetic information inform the model, and what inputs would be available at prediction time. |
 | Reviews and chemistry-specific studies | Korde et al. on AI across recycling routes, Feng et al. on LFP leaching, and Valizadeh et al. on lithium recycling prediction | Which findings are secondary evidence and which are specific to a chemistry, process, or target. |
 
-See the [student reading list](07-references.md), [full Harvard reference list](../03-research/Harvard%20References.md), and [21-paper intake register](../03-research/21-Paper%20Data%20Intake%20Register.md).
+See [Paper 01, the base paper](07-references.md#base-paper), [Papers 02–21, the supporting papers](07-references.md#supporting-papers), and the [21-paper intake register](../03-research/21-Paper%20Data%20Intake%20Register.md).
 
 ## 2.2 Research gaps and project response
 
