@@ -34,6 +34,7 @@ Work through the regression algorithms using measured runs and per-metal results
 - [[02-modeling/Regularization Study Results|Regularization Study Results]] — Nested study-grouped diagnostics, regularization, and limitations.
 
 ## Research and source material — `03-research/`
+- [Research bibliography](student-guide/07-references.md) · Paper 01 is the base paper and Papers 02–21 are supporting papers.
 - [[03-research/Literature Synthesis|Literature Synthesis]] — What the 21-paper tracker suggests and its evidence limits.
 - [[03-research/New Industrial Black Mass Dataset|New Industrial Black Mass Dataset]] — Assessment of downloaded industrial data.
 - [[03-research/Research Paper to Project Guide|Research Paper to Project Guide]] — Guide from literature to implementation.
