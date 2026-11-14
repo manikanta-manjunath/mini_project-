@@ -232,7 +232,7 @@ The project tracker contains 21 records. The depth of analysis below reflects th
 | 18 | Ren et al. (2025), 4,356 organic-acid NMC metal-specific records and inverse design | Largest current project dataset and central organic-acid corpus | Main source for organic-acid modeling; group the four metal rows belonging to one experiment and retain citation provenance. |
 | 19 | Valizadeh et al. (2024), methodological review/taxonomy on battery-recycling ML | Supports choices about modeling, features, and evaluation pitfalls | Use for rationale, not training records. |
 | 20 | Ebrahimzade et al. (2018), genetic programming for cobalt leaching | Another Co-only symbolic-regression benchmark; closely related author/process family to Paper 08 | Check overlap with Papers 07/08 before adding; near-duplicate experiments across papers are a leakage risk. |
-| 21 | Daware et al. (2025), cobalt recovery with ML and multi-objective optimization (SSRN preprint per tracker) | Shows yield-versus-reagent-cost optimization direction | Treat as preprint evidence; verify peer-review/publication status and whether data are experimental or simulated before relying on results. |
+| 21 | Daware et al. (2025), cobalt recovery with ML and multi-objective optimization (SSRN preprint per tracker) | Shows yield-versus-reagent-cost optimization direction | Verify publication status and the origin of the reported values before relying on the results. |
 
 ### Cross-paper conclusions for this project
 

@@ -1,7 +1,7 @@
 ---
 title: Battery Recovery Project Wiki Index
 created: 2026-11-07
-updated: 2026-11-09
+updated: 2026-11-15
 tags: [index, battery-recovery]
 status: active
 ---
@@ -37,5 +37,6 @@ This index connects the project’s research, datasets, modeling decisions, and 
 - [[04-operations/LLM Wiki Method|LLM Wiki Method]] — How the persistent wiki pattern is applied.
 - [[04-operations/Open Questions|Open Questions]] — Decisions that need evidence or project-owner review.
 - [[04-operations/log|Activity log]] — Append-only wiki activity.
+- Cleaned up unwanted files in the project.
 
 `AGENTS.md` in this folder defines evidence, citation, and maintenance rules.
