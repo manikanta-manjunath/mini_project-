@@ -64,5 +64,10 @@
 
 ## 2026-11-16: Remove combined training results from the synopsis
 
-- Removed the combined Paper 01 and reagent model scores and graphs from the README and results report. The report now shows the Paper 01, Paper 18, and reagent evaluations separately, with five graphs for each.
+- Removed the combined dataset scores and graphs from the README and results report. The report now shows Dataset 1, Dataset 2, and Reagent separately, with five graphs for each.
 - Kept the saved combined-run files under `artifacts/` for traceability; they are no longer presented as synopsis results.
+
+## 2026-11-16: Retrain from supplied Dataset 1 and Dataset 2 files
+
+- Trained the models using the exact cleaned CSV files supplied for Dataset 1 and Dataset 2. Added median baselines on the same grouped splits and regenerated the model results report and figures from those runs.
+- Added R², RMSE, per-metal baseline comparisons, and 95% bootstrap intervals to the report. The earlier MAM-based scores are superseded.
