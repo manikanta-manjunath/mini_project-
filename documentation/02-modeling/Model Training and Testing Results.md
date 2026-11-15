@@ -3,7 +3,7 @@ title: Model training and testing results
 created: 2026-11-16
 updated: 2026-11-16
 tags: [modeling, testing, results, synopsis]
-sources: [artifacts/mam-paper01-v1, artifacts/mam-paper18-v1, artifacts/mam-reagents-v1, artifacts/paper01-reagent-combined-v2]
+sources: [artifacts/mam-paper01-v1, artifacts/mam-paper18-v1, artifacts/mam-reagents-v1]
 status: exploratory
 ---
 
@@ -83,30 +83,6 @@ Each dataset was tested with its own grouping scheme and eligible observations. 
 | Reagent literature | Mn | Neural network | 14 | 78.6 | 11.4 |
 | Reagent literature | Mn | Support vector regression | 14 | 71.4 | 9.1 |
 | Reagent literature | Mn | Median baseline | 14 | 71.4 | 11.9 |
-| Combined Paper 01 + reagents | Co | Neural network | 945 | 35.3 | 18.5 |
-| Combined Paper 01 + reagents | Co | Gradient boosting | 945 | 18.2 | 25.0 |
-| Combined Paper 01 + reagents | Co | Kernel ridge | 945 | 29.2 | 20.3 |
-| Combined Paper 01 + reagents | Co | Median baseline | 945 | 23.8 | 33.9 |
-| Combined Paper 01 + reagents | Co | Random forest | 945 | 35.7 | 16.6 |
-| Combined Paper 01 + reagents | Co | Support vector regression | 945 | 33.9 | 19.6 |
-| Combined Paper 01 + reagents | Li | Neural network | 947 | 49.8 | 14.9 |
-| Combined Paper 01 + reagents | Li | Gradient boosting | 947 | 42.9 | 16.2 |
-| Combined Paper 01 + reagents | Li | Kernel ridge | 947 | 37.7 | 16.4 |
-| Combined Paper 01 + reagents | Li | Median baseline | 947 | 51.7 | 18.5 |
-| Combined Paper 01 + reagents | Li | Random forest | 947 | 51.7 | 12.9 |
-| Combined Paper 01 + reagents | Li | Support vector regression | 947 | 46.5 | 15.6 |
-| Combined Paper 01 + reagents | Mn | Neural network | 921 | 26.9 | 25.6 |
-| Combined Paper 01 + reagents | Mn | Gradient boosting | 921 | 11.7 | 29.1 |
-| Combined Paper 01 + reagents | Mn | Kernel ridge | 921 | 20.8 | 27.1 |
-| Combined Paper 01 + reagents | Mn | Median baseline | 921 | 16.2 | 36.0 |
-| Combined Paper 01 + reagents | Mn | Random forest | 921 | 30.9 | 25.0 |
-| Combined Paper 01 + reagents | Mn | Support vector regression | 921 | 27.4 | 24.5 |
-| Combined Paper 01 + reagents | Ni | Neural network | 921 | 23.5 | 25.8 |
-| Combined Paper 01 + reagents | Ni | Gradient boosting | 921 | 15.7 | 27.2 |
-| Combined Paper 01 + reagents | Ni | Kernel ridge | 921 | 20.1 | 25.6 |
-| Combined Paper 01 + reagents | Ni | Median baseline | 921 | 28.8 | 32.7 |
-| Combined Paper 01 + reagents | Ni | Random forest | 921 | 31.9 | 21.9 |
-| Combined Paper 01 + reagents | Ni | Support vector regression | 921 | 23.9 | 24.3 |
 
 ## Overall accuracy by dataset
 
@@ -173,32 +149,10 @@ Each model’s overall score is the weighted average of its four metal scores. M
 
 ![Reagent literature: held-out observations](model-results-figures/mam-reagents-v1/05_heldout_counts.png)
 
-### Combined Paper 01 + reagents
-
-| Model | Overall accuracy within ±10 pp |
-|---|---:|
-| Random forest | 37.7% |
-| Neural network | 34.0% |
-| Support vector regression | 33.0% |
-| Median baseline | 30.2% |
-| Kernel ridge | 27.0% |
-| Gradient boosting | 22.3% |
-
-![Combined Paper 01 + reagents: overall accuracy](model-results-figures/paper01-reagent-combined-v2/01_overall_accuracy.png)
-
-![Combined Paper 01 + reagents: accuracy by metal and model](model-results-figures/paper01-reagent-combined-v2/02_accuracy_by_metal_model.png)
-
-![Combined Paper 01 + reagents: best model by metal](model-results-figures/paper01-reagent-combined-v2/03_best_model_by_metal.png)
-
-![Combined Paper 01 + reagents: MAE by metal and model](model-results-figures/paper01-reagent-combined-v2/04_mae_by_metal_model.png)
-
-![Combined Paper 01 + reagents: held-out observations](model-results-figures/paper01-reagent-combined-v2/05_heldout_counts.png)
-
 ## How the results were tested
 
 - Paper 01 and Paper 18 use the saved grouped holdout runs in `artifacts/mam-paper01-v1/` and `artifacts/mam-paper18-v1/`. The run folders contain the metrics for each model.
 - The reagent dataset was tested by holding out one cited study group at a time. The run includes five regressors and a median baseline. It uses 45 of the 53 source records, and the number of usable observations differs by metal. See `artifacts/mam-reagents-v1/run.json` and `metrics.csv`.
-- The combined dataset contains Paper 01 and reagent records. It was evaluated with five-fold GroupKFold. Its scores by source are in `artifacts/paper01-reagent-combined-v2/metrics_by_source.csv`. Paper 01 groups are proxies, and the available records do not let us rule out overlap with reagent studies. Treat the combined result as exploratory.
 - The graph naming the top model for each metal reflects these held-out scores only. It does not confirm that model will perform best on new data.
 
 ## Rebuilding the report
