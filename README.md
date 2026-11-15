@@ -51,21 +51,17 @@ Each candidate gets its own results folder and ZIP archive, such as `random_fore
 
 ## Exploratory results
 
-For held-out scores by metal and model, see the [model training and testing report](documentation/02-modeling/Model%20Training%20and%20Testing%20Results.md). It covers Paper 01, Paper 18, reagent literature, and the Paper 01 plus reagent evaluation, with five graphs for each dataset. Here, accuracy means the share of predictions within ±10 percentage points of measured recovery. The report uses saved evaluation runs; these results have not been independently confirmed on new lab batches.
+For held-out scores by metal and model, see the [model training and testing report](documentation/02-modeling/Model%20Training%20and%20Testing%20Results.md). It covers Paper 01, Paper 18, and reagent literature, with five graphs for each dataset. Here, accuracy means the share of predictions within ±10 percentage points of measured recovery. The report uses saved evaluation runs; these results have not been independently confirmed on new lab batches.
 
 | Evaluation | Held-out predictions per model | Result within ±10 percentage points |
 |---|---:|---|
 | Reagent literature only, one cited group held out at a time | 106 | Five models scored 84.9–87.7%. The median baseline scored 87.7%. |
-| Paper 01, Paper 18, and reagents matched by acid, with exact source duplicates removed | 5,224 | Random Forest led at 40.6%. |
-| Same matched sources with the largest group reserved for a separate check | 4,480 | Random Forest led at 36.3% across the remaining groups. |
+For study-grouped diagnostics and regularization results, see [Regularization Study Results](documentation/02-modeling/Regularization%20Study%20Results.md).
 
-The combined scores are exploratory. Paper 01 uses proxy groups, Paper 18 citation blocks were inferred, and possible overlap remains unresolved. The scores are pooled across metals. For a separate study-grouped comparison, see [Regularization Study Results](documentation/02-modeling/Regularization%20Study%20Results.md).
-
-To reproduce the reagent evaluation, supply your local reagent literature CSV. To run the exploratory combined comparison, place the cleaned Paper 01 and Paper 18 CSVs in the local path above and prepare the reagent observations first.
+To reproduce the reagent evaluation, supply your local reagent literature CSV.
 
 ```bash
 python -m src.train_reagent_literature "path/to/Reagents Literature Records.csv" --regularized --out artifacts/reagent-literature-regularized-v1
-python -m src.train_three_source_exploratory --match-reagent-acids --leave-one-group-out --out artifacts/combined-exploratory
 ```
 
 ## Paper 18 acetic acid model

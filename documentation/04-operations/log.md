@@ -61,3 +61,8 @@
 - Added a [model results report](../02-modeling/Model%20Training%20and%20Testing%20Results.md) with each metal’s tolerance score, overall scores by dataset, and five figures for each of the four saved runs.
 - Built the 20 figures from the existing held-out metrics. The models were not retrained; their predictions and scores remain under `../../artifacts/`.
 - Explained how the ±10 percentage-point score is calculated and why results from different dataset tests are difficult to compare directly.
+
+## 2026-11-16: Remove combined training results from the synopsis
+
+- Removed the combined Paper 01 and reagent model scores and graphs from the README and results report. The report now shows the Paper 01, Paper 18, and reagent evaluations separately, with five graphs for each.
+- Kept the saved combined-run files under `artifacts/` for traceability; they are no longer presented as synopsis results.
