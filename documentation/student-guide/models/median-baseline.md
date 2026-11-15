@@ -29,4 +29,4 @@ Suppose a cohort contains many high recovery results. A constant estimate can sc
 | Ni | 29.78 | 11.7% | 41.07 | 6.9% |
 | Mn | 29.21 | 15.0% | 41.12 | 7.3% |
 
-MAE is in percentage points. These saved exploratory comparisons held out feed-and-acid proxy groups. Paper 01 scored 266 labels per metal and Paper 18 scored 274 per metal. The papers used different source-specific input contracts. The [model lab](README.md#follow-one-measured-run) shows a single prediction so you can compare it with these aggregate scores. [Evaluation guide](../05b-training-and-evaluation.md)
+MAE is in percentage points. These exploratory scores use feed-and-acid proxy groups for the holdout. See the [model lab](README.md#follow-one-measured-run) for a worked prediction and the [evaluation guide](../05b-training-and-evaluation.md) for how to read the aggregate results.

@@ -11,7 +11,7 @@ status: draft
 
 ## Summary
 
-The project contains sources with different schemas, chemistries, and process stages. File availability does not establish scientific compatibility.
+The project sources use different schemas and cover different chemistries and process stages. Their presence in the repository does not make them compatible for training.
 
 | Group | Current evidence | Modeling treatment |
 |---|---|---|
@@ -24,11 +24,11 @@ The project contains sources with different schemas, chemistries, and process st
 
 ## Integration rule
 
-Only concatenate rows after verifying matching experimental unit, target definition, feature units, process boundary, feed chemistry, and source provenance. Otherwise retain separate datasets and compare through stratified/grouped evaluation rather than blind pooling.
+Combine rows only after checking the experimental unit, target definition, feature units, process boundary, feed chemistry, and source provenance. If these do not match, keep the datasets separate and compare them with stratified or grouped evaluation.
 
 ## Important caveat
 
-Earlier project reports contain malformed unit-rendering statements; validate numerical ranges directly against raw source records and publication tables before using those prose claims.
+Some earlier project reports render units incorrectly. Check numerical ranges against the raw records and publication tables before relying on those statements.
 
 ## Current derived artifacts
 

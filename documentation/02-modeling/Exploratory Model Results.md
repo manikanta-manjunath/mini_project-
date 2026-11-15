@@ -1,6 +1,6 @@
 # Exploratory Model Results
 
-Paper 01 and Paper 18 were trained and evaluated separately with the same held-out groups across all five algorithms and a median baseline. The input was the cleaned, non-imputed CSV for each paper. Paper 01 retained 907 rows after removing six exact duplicates. Paper 18 retained 4,315 observed metal measurements and preserved blanks for missing peroxide dosage.
+Paper 01 and Paper 18 were evaluated separately. Each run used the same held-out groups for five algorithms and a median baseline, with the cleaned, non-imputed CSV as input. Paper 01 had 907 rows after six exact duplicates were removed. Paper 18 had 4,315 measured metal outcomes; missing peroxide doses remained blank.
 
 | Dataset | Metal | Lowest-MAE algorithm | MAE (percentage points) | Within ±10 points | Held-out labels |
 |---|---|---|---:|---:|---:|
@@ -13,7 +13,7 @@ Paper 01 and Paper 18 were trained and evaluated separately with the same held-o
 | Paper 18 | Ni | ANN | 22.37 | 23.4% | 274 |
 | Paper 18 | Mn | SVR | 17.95 | 36.1% | 274 |
 
-The highest within-tolerance rate across all candidates was 52.6% (Paper 01 lithium, Random Forest). No candidate reached the 95% goal. The lowest MAE and the highest within-tolerance rate can select different candidates.
+The best within-tolerance rate was 52.6% for Paper 01 lithium with Random Forest. No candidate reached the 95% goal. The candidate with the lowest MAE may differ from the one with the highest within-tolerance rate.
 
 The groups are proxies built from feed composition and leachant because the cleaned inputs lack complete independent experiment IDs. These results are exploratory. Use an independent batch or study with documented experiment IDs for final verification.
 

@@ -39,6 +39,6 @@ A smooth kernel can model gradual responses to changes in operating conditions w
 | Ni | 19.88 | 34.2% | 22.99 | 31.4% |
 | Mn | 19.79 | 34.6% | 17.95 | 36.1% |
 
-MAE is in percentage points. These saved exploratory comparisons held out feed-and-acid proxy groups. Paper 01 scored 266 labels per metal and Paper 18 scored 274 per metal. The papers used different source-specific input contracts. The [model lab](README.md#follow-one-measured-run) shows a single prediction so you can compare it with these aggregate scores. [Evaluation guide](../05b-training-and-evaluation.md)
+MAE is in percentage points. These exploratory scores use feed-and-acid proxy groups for the holdout. See the [model lab](README.md#follow-one-measured-run) for a worked prediction and the [evaluation guide](../05b-training-and-evaluation.md) for how to read the aggregate results.
 
 [Project implementation](../../../src/models/svr.py) · [Algorithm reference](https://scikit-learn.org/stable/modules/svm.html#regression) · [All model lessons](README.md)

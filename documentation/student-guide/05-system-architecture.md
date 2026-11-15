@@ -16,7 +16,7 @@ status: documented
 
 ## Summary
 
-The system has two entry points. Training consumes a curated table with measured targets and groups. Prediction consumes a conditions CSV and the fitted pipeline for the selected metal. Source IDs and group IDs are retained for evaluation and traceability. [Synopsis, Chapter 5 and Review 1, slide 13](07-references.md#project-materials)
+The code has separate training and prediction entry points. Training uses a curated table with measured targets and group IDs. Prediction uses a conditions CSV and the fitted pipeline for one metal. The workflow keeps source and group IDs for evaluation and traceability. [Synopsis, Chapter 5 and Review 1, slide 13](07-references.md#project-materials)
 
 See how the fitted pipelines turn the same operating conditions into different recovery estimates. [Metal recovery model lab](models/README.md)
 

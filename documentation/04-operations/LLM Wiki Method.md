@@ -11,7 +11,7 @@ status: active
 
 ## Summary
 
-This project documentation applies the LLM Wiki pattern: the project’s original research files and datasets remain the source layer, while this folder is a persistent, interlinked synthesis layer maintained through source-grounded ingest, query, and lint operations.
+The wiki keeps original research files and datasets as source material. The notes in this folder link evidence and decisions, and are maintained through source-based intake, queries, and reviews.
 
 ## Three-layer organization
 
@@ -40,7 +40,7 @@ Review internal links, missing citations, unsupported metrics, outdated decision
 
 ## How this differs from query-only RAG
 
-Retrieval-Augmented Generation (RAG) searches source chunks at question time. This wiki retains reviewed summaries and cross-source connections between questions. RAG can still complement the wiki if the source collection grows; it does not replace provenance or human review.
+Retrieval-Augmented Generation (RAG) searches source passages when a question is asked. This wiki keeps reviewed summaries and links between sources. RAG can supplement it as the source collection grows, while provenance and human review remain necessary.
 
 ## Supervision
 

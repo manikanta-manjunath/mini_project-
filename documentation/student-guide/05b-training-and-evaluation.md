@@ -15,7 +15,7 @@ status: documented
 
 ## Compare models on the same data
 
-The [model lab](models/README.md) follows one measured experiment through all five candidates. Each lesson explains how the model learns, traces a saved prediction, and gives Li, Co, Ni, and Mn results. It also covers the median baseline and both Paper 18 acetic acid workflows.
+The [model lab](models/README.md) follows one measured experiment through the five candidates. Its lessons explain each model, trace a saved prediction, and report results for Li, Co, Ni, and Mn. The lab also covers the median baseline and the two Paper 18 acetic acid workflows.
 
 | Candidate | How it learns | Study question |
 |---|---|---|

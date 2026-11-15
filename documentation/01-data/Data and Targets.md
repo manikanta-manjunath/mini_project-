@@ -11,7 +11,7 @@ status: draft
 
 ## Summary
 
-The intended target is measured metal leaching/recovery yield, with a consistent percent definition for Li, Co, Ni, and Mn. Candidate inputs include feedstock chemistry and operating conditions, but inclusion depends on availability at prediction time and source compatibility.
+The target is measured leaching recovery for Li, Co, Ni, or Mn, using one consistent percentage definition. Candidate inputs include feed chemistry and operating conditions. Include a field only when it is available at prediction time and compatible with the source group.
 
 ## Candidate process inputs
 

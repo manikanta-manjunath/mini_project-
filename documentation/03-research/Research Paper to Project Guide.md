@@ -2,17 +2,17 @@
 
 ## 1. Purpose of this guide
 
-This document translates the project’s selected base paper into an actionable plan for developing, evaluating, and deploying the college mini-project. It is based on the local paper PDF and notes for Nogueira et al. (2026), along with the project scope and the decisions made in this chat.
+Use this guide to apply the selected base paper to the college project. It draws on the local PDF and notes for Nogueira et al. (2026), the project scope, and decisions from project discussions.
 
-**Project goal:** predict leaching recovery (%) for lithium (Li), cobalt (Co), nickel (Ni), and manganese (Mn) from spent lithium-ion battery material using experimental feedstock and leaching-condition data.
+The project predicts leaching recovery (%) for lithium (Li), cobalt (Co), nickel (Ni), and manganese (Mn) from spent lithium-ion battery material using feed and process data.
 
-**Selected base paper:** André Nogueira et al., “An applied machine learning framework for waste lithium-ion battery leaching with integrated preliminary environmental and economic assessment,” *Green Chemistry*, 2026, 28, 277–294. [DOI: 10.1039/D5GC04752H](https://doi.org/10.1039/D5GC04752H). The paper’s open toolkit/data archive is [Zenodo 16096943](https://doi.org/10.5281/zenodo.16096943).
+The selected base paper is André Nogueira et al., “An applied machine learning framework for waste lithium-ion battery leaching with integrated preliminary environmental and economic assessment,” *Green Chemistry*, 2026, 28, 277–294. [DOI: 10.1039/D5GC04752H](https://doi.org/10.1039/D5GC04752H). Its open toolkit and data archive are available on [Zenodo 16096943](https://doi.org/10.5281/zenodo.16096943).
 
 ## 2. What the paper contributes
 
 The paper treats battery leaching as a supervised regression problem. It compiles measurements from literature, harmonizes experimental conditions, predicts metal extraction yields, and links predictions to preliminary reagent-cost and heating/environment indicators. It also studies pairwise-difference (PD) learning as a way to use relationships between experimental observations in a small-data domain.
 
-The paper reports a test-set coefficient of determination of **R² = 0.933** for its developed framework. This is a result for that paper’s data, features, split, and model; it is not a performance guarantee for this project. The paper’s described comparison includes Random Forest, gradient-boosted trees (including GBR/XGBoost/LightGBM variants), and ANN/PD variants in its reported analyses. Confirm exact table-to-model results and preprocessing against the published article/toolkit before claiming a numerical reproduction.
+The paper reports **R² = 0.933** on its test set. That score applies to its data, features, split, and model; it does not predict this project’s performance. The reported analyses compare Random Forest, gradient-boosted trees (including GBR/XGBoost/LightGBM variants), and ANN/PD variants. Check the article and toolkit for the exact model, table, and preprocessing details before attempting a numerical reproduction.
 
 ### Why it is relevant
 
@@ -21,7 +21,7 @@ The paper reports a test-set coefficient of determination of **R² = 0.933** for
 - It explicitly addresses small, literature-compiled experimental datasets and heterogeneous reporting.
 - It demonstrates why prediction should support process screening rather than be presented as a substitute for laboratory validation.
 
-### What should not be copied uncritically
+### Limits when applying the paper
 
 - Do not treat rows from different papers, battery chemistries, process stages, or target definitions as interchangeable.
 - Do not create pairwise-difference observations across train/validation boundaries. The pairs must be generated inside each training fold only, otherwise derived pairs can leak held-out observations.
@@ -38,13 +38,13 @@ The project plans to compare four regression algorithms:
 3. **Support Vector Regression (SVR):** kernel regressor suitable for small/medium tabular datasets; scale features and tune kernel/regularization parameters within CV.
 4. **Kernel Ridge Regression (KRR):** regularized kernel method; scale inputs and tune kernel and regularization within CV.
 
-This is a reasonable student-project comparison, but it differs from the base paper’s principal tree-boosting emphasis. State this as an adaptation: RF provides a tree baseline, while ANN/SVR/KRR compare neural and kernel methods. Optionally add Gradient Boosting as a paper-aligned benchmark only if project time and scope allow; it is not required for the four-model comparison already selected.
+The selected comparison differs from the base paper’s emphasis on tree boosting. RF provides a tree baseline, while ANN, SVR, and KRR cover neural and kernel methods. Add Gradient Boosting as a paper-aligned benchmark only if time and project scope allow.
 
 Use one model per metal or a multi-output design only if the available rows genuinely contain all four targets for the same experimental run. Paper 18 is long-form/metal-specific in the current project files, while Paper 01 contains multiple target columns; do not reshape or pool without explicitly preserving experiment IDs and defining target semantics.
 
 ## 4. Dataset contract: what one training record must mean
 
-Before training, define one observation as one measured leaching experiment (or one experiment-metal measurement in a documented long table). Retain at minimum:
+Before training, define an observation as one measured leaching experiment or one experiment-metal result in a documented long table. Retain at least:
 
 | Field group | Candidate content | Rule |
 |---|---|---|
@@ -54,7 +54,7 @@ Before training, define one observation as one measured leaching experiment (or 
 | Targets | Li, Co, Ni, Mn extraction/leaching recovery (%) | Record definition, analytical basis, and whether value is measured or calculated. |
 | Data-quality fields | missingness flags, source-unit fields, cleaning notes | Keep for provenance; do not silently replace missingness with zero. |
 
-Keep the target definition specific: “leaching efficiency” usually means fraction of an element extracted to solution relative to its initial amount, but verify each paper’s formula and measurement basis. A product-stream concentration by itself is not a recovery percentage.
+Define the target for each source. “Leaching efficiency” often means the fraction of an element extracted into solution relative to its initial amount, but check each paper’s formula and measurement basis. Product-stream concentration alone does not give recovery percentage.
 
 ## 5. Dataset integration decision
 
@@ -75,7 +75,7 @@ Files inspected from the user’s downloads include semicolon-delimited CSVs and
 - The 1,413-row thermogravimetric CSV is material-analysis/time-series data, not direct leaching recovery data.
 - Preserve LFP and NMC experimental conditions separately. Downstream process data should not be pooled with batch leaching unless the same experiment ID and a defensible recovery target can be linked.
 
-Before accepting a new source, write a compatibility decision for its process, feedstock, units, and recovery formula. If no direct target exists, exclude it from supervised recovery modeling but keep it as contextual or future-work data.
+Before adding a source, document whether its process, feedstock, units, and recovery formula match the task. If it has no direct recovery target, leave it out of supervised recovery modeling and retain it as context for future work.
 
 ## 6. Development workflow
 
@@ -124,7 +124,7 @@ Use scikit-learn `Pipeline`/`ColumnTransformer` so imputation, encoding, and sca
 
 ### Metrics and the agreed project goal
 
-This is a regression task, not classification. Report:
+Recovery is a continuous target, so report regression metrics:
 
 - **MAE (percentage points):** primary model-selection metric; lower is better.
 - **RMSE (percentage points):** highlights large misses; lower is better.
@@ -253,4 +253,4 @@ The project tracker labels some data as “verified” and includes reported met
 - Open toolkit and data archive: [https://doi.org/10.5281/zenodo.16096943](https://doi.org/10.5281/zenodo.16096943).
 - Local source materials consulted: `Attachments/Paper 01 - ML Leaching with Environmental and Economic Assessment.pdf`, `01 - Research Papers/Paper 01 - ML Leaching with Environmental and Economic Assessment.md`, `04 - Research Gap/Base Paper Selection and Justification.md`, and `00 - Project Overview/Project Scope and Objectives.md`.
 
-This guide is an implementation plan, not a claim that all described models, tests, or deployment steps have already been completed. Exact paper-level numeric claims should be checked against the published tables and archived toolkit before being included as reproduced findings.
+The steps in this guide are planned work. They do not mean that every model, test, or deployment step is complete. Check paper-level numbers against the published tables and archived toolkit before reporting them as reproduced findings.

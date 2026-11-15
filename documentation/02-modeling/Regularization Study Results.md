@@ -11,7 +11,7 @@ status: exploratory
 
 ## Summary
 
-**Analysis:** Five regressors were compared on source-checked exact literature observations using nested leave-one-study-out evaluation. The data filter was `verified=yes`, `censor_flag=exact`, and `data_partition=literature_review`. The target remained leaching recovery efficiency in percent; tolerance remained ±10 percentage points. No fresh lab holdout data was read or used.
+**Analysis:** Five regressors were compared on source-checked exact literature measurements. Evaluation used nested leave-one-study-out folds and the filter `verified=yes`, `censor_flag=exact`, and `data_partition=literature_review`. The target was leaching recovery in percent, with a tolerance of ±10 percentage points. The run did not use fresh lab holdout data.
 
 The filtered input has Li 104, Co 104, Ni 104, and Mn 76 rows from six studies for Li/Co/Ni and five for Mn. Six of 20 model-metal comparisons had both a smaller absolute train-to-held-out MAE gap and held-out MAE no worse than the same-data unweighted fixed-default baseline. The results do not support claiming overfitting has been solved.
 

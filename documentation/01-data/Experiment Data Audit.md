@@ -1,6 +1,6 @@
 # Experiment Data Audit
 
-Sources are the two cleaned CSVs in `data/mini-project/Data_sets/04_Cleaned_Datasets/`, the prepared CSVs in `data/exploratory-v1/`, and the mapping in `src/prepare_experiments.py`.
+This audit compares the two cleaned CSVs in `data/mini-project/Data_sets/04_Cleaned_Datasets/` with the prepared CSVs in `data/exploratory-v1/`. The row mapping comes from `src/prepare_experiments.py`.
 
 | Source | Cleaned rows | Prepared rows | Grouping evidence |
 |---|---:|---:|---|

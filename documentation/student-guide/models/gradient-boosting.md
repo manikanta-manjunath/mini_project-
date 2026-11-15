@@ -37,6 +37,6 @@ Successive corrections can account for parts of the process space where early tr
 | Ni | 16.56 | 37.6% | 27.32 | 19.3% |
 | Mn | 13.37 | 47.7% | 21.14 | 24.1% |
 
-MAE is in percentage points. These saved exploratory comparisons held out feed-and-acid proxy groups. Paper 01 scored 266 labels per metal and Paper 18 scored 274 per metal. The papers used different source-specific input contracts. The [model lab](README.md#follow-one-measured-run) shows a single prediction so you can compare it with these aggregate scores. [Evaluation guide](../05b-training-and-evaluation.md)
+MAE is in percentage points. These exploratory scores use feed-and-acid proxy groups for the holdout. See the [model lab](README.md#follow-one-measured-run) for a worked prediction and the [evaluation guide](../05b-training-and-evaluation.md) for how to read the aggregate results.
 
 [Project implementation](../../../src/models/gradient_boosting.py) · [Algorithm reference](https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting) · [All model lessons](README.md)
