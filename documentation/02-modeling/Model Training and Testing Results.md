@@ -3,7 +3,7 @@ title: Model training and testing results
 created: 2026-11-16
 updated: 2026-11-16
 tags: [modeling, testing, results, synopsis]
-sources: [artifacts/mam-paper01-v1, artifacts/mam-paper18-v1, artifacts/mam-reagents-v1]
+sources: [Dataset 1 supplied CSV, Dataset 2 supplied CSV, Reagents Literature Records.csv]
 status: exploratory
 ---
 
@@ -11,150 +11,206 @@ status: exploratory
 
 ## Summary
 
-In this report, accuracy means the share of held-out recovery predictions that fall within 10 percentage points of the measured value. It is a regression score, not classification accuracy. These results come from the project’s saved evaluation runs. They are exploratory and should not be treated as a forecast of performance on new lab batches.
+Accuracy here means the share of held-out recovery predictions within 10 percentage points of the measured value. It is a regression tolerance score, not classification accuracy. Dataset 1 and Dataset 2 use the exact cleaned CSVs supplied for this run. Reagent results use the saved leave-one-study-out evaluation.
 
-Each dataset was tested with its own grouping scheme and eligible observations. Compare models within the same dataset. Scores across datasets are harder to compare because the data and validation setups differ.
+These results are exploratory. The grouped splits use proxy groups for Dataset 1 and Dataset 2, and there is no external lab validation.
 
 ## Results for each metal and model
 
-| Cohort | Metal | Model | Held-out n | Accuracy within ±10 pp (%) | MAE (pp) |
-|---|---|---|---:|---:|---:|
-| Paper 01 | Li | Neural network | 160 | 33.1 | 20.1 |
-| Paper 01 | Co | Neural network | 160 | 40.6 | 19.7 |
-| Paper 01 | Ni | Neural network | 160 | 20.0 | 34.8 |
-| Paper 01 | Mn | Neural network | 160 | 29.4 | 33.6 |
-| Paper 01 | Li | Gradient boosting | 160 | 53.8 | 11.6 |
-| Paper 01 | Co | Gradient boosting | 160 | 53.1 | 15.2 |
-| Paper 01 | Ni | Gradient boosting | 160 | 48.8 | 16.9 |
-| Paper 01 | Mn | Gradient boosting | 160 | 43.8 | 21.6 |
-| Paper 01 | Li | Kernel ridge | 160 | 36.2 | 15.4 |
-| Paper 01 | Co | Kernel ridge | 160 | 46.2 | 19.1 |
-| Paper 01 | Ni | Kernel ridge | 160 | 32.5 | 20.8 |
-| Paper 01 | Mn | Kernel ridge | 160 | 45.6 | 20.8 |
-| Paper 01 | Li | Random forest | 160 | 57.5 | 10.4 |
-| Paper 01 | Co | Random forest | 160 | 61.9 | 13.6 |
-| Paper 01 | Ni | Random forest | 160 | 50.6 | 16.7 |
-| Paper 01 | Mn | Random forest | 160 | 43.1 | 22.4 |
-| Paper 01 | Li | Support vector regression | 160 | 28.1 | 21.7 |
-| Paper 01 | Co | Support vector regression | 160 | 39.4 | 28.0 |
-| Paper 01 | Ni | Support vector regression | 160 | 30.6 | 27.1 |
-| Paper 01 | Mn | Support vector regression | 160 | 35.0 | 26.7 |
-| Paper 18 | Li | Neural network | 274 | 33.2 | 16.0 |
-| Paper 18 | Co | Neural network | 274 | 42.7 | 15.4 |
-| Paper 18 | Ni | Neural network | 274 | 42.3 | 19.5 |
-| Paper 18 | Mn | Neural network | 274 | 46.4 | 16.3 |
-| Paper 18 | Li | Gradient boosting | 274 | 22.3 | 26.1 |
-| Paper 18 | Co | Gradient boosting | 274 | 19.7 | 21.5 |
-| Paper 18 | Ni | Gradient boosting | 274 | 18.2 | 29.8 |
-| Paper 18 | Mn | Gradient boosting | 274 | 24.5 | 21.0 |
-| Paper 18 | Li | Kernel ridge | 274 | 17.2 | 23.5 |
-| Paper 18 | Co | Kernel ridge | 274 | 15.7 | 19.0 |
-| Paper 18 | Ni | Kernel ridge | 274 | 14.2 | 24.0 |
-| Paper 18 | Mn | Kernel ridge | 274 | 14.6 | 20.8 |
-| Paper 18 | Li | Random forest | 274 | 17.2 | 27.5 |
-| Paper 18 | Co | Random forest | 274 | 11.7 | 22.6 |
-| Paper 18 | Ni | Random forest | 274 | 13.1 | 27.8 |
-| Paper 18 | Mn | Random forest | 274 | 14.6 | 20.1 |
-| Paper 18 | Li | Support vector regression | 274 | 19.0 | 24.0 |
-| Paper 18 | Co | Support vector regression | 274 | 32.8 | 20.1 |
-| Paper 18 | Ni | Support vector regression | 274 | 30.3 | 23.4 |
-| Paper 18 | Mn | Support vector regression | 274 | 38.7 | 17.7 |
-| Reagent literature | Li | Kernel ridge | 40 | 95.0 | 3.3 |
-| Reagent literature | Li | Random forest | 40 | 95.0 | 3.6 |
-| Reagent literature | Li | Gradient boosting | 40 | 97.5 | 3.5 |
-| Reagent literature | Li | Neural network | 40 | 92.5 | 4.1 |
-| Reagent literature | Li | Support vector regression | 40 | 95.0 | 3.2 |
-| Reagent literature | Li | Median baseline | 40 | 97.5 | 3.2 |
-| Reagent literature | Co | Kernel ridge | 38 | 84.2 | 6.4 |
-| Reagent literature | Co | Random forest | 38 | 81.6 | 6.8 |
-| Reagent literature | Co | Gradient boosting | 38 | 84.2 | 6.7 |
-| Reagent literature | Co | Neural network | 38 | 78.9 | 6.3 |
-| Reagent literature | Co | Support vector regression | 38 | 84.2 | 5.8 |
-| Reagent literature | Co | Median baseline | 38 | 84.2 | 5.2 |
-| Reagent literature | Ni | Kernel ridge | 14 | 85.7 | 5.7 |
-| Reagent literature | Ni | Random forest | 14 | 85.7 | 6.3 |
-| Reagent literature | Ni | Gradient boosting | 14 | 92.9 | 7.5 |
-| Reagent literature | Ni | Neural network | 14 | 85.7 | 5.5 |
-| Reagent literature | Ni | Support vector regression | 14 | 85.7 | 5.8 |
-| Reagent literature | Ni | Median baseline | 14 | 85.7 | 5.3 |
-| Reagent literature | Mn | Kernel ridge | 14 | 71.4 | 9.7 |
-| Reagent literature | Mn | Random forest | 14 | 85.7 | 7.7 |
-| Reagent literature | Mn | Gradient boosting | 14 | 64.3 | 9.0 |
-| Reagent literature | Mn | Neural network | 14 | 78.6 | 11.4 |
-| Reagent literature | Mn | Support vector regression | 14 | 71.4 | 9.1 |
-| Reagent literature | Mn | Median baseline | 14 | 71.4 | 11.9 |
+| Dataset | Metal | Model | Held-out n | Accuracy within ±10 pp (%) | MAE (pp) | RMSE (pp) | R² |
+|---|---|---|---:|---:|---:|---:|---:|
+| Dataset 1 | Li | Neural network | 161 | 71.4 | 7.4 | 9.3 | 0.730 |
+| Dataset 1 | Co | Neural network | 161 | 78.9 | 7.8 | 10.9 | 0.643 |
+| Dataset 1 | Ni | Neural network | 161 | 91.9 | 4.9 | 6.1 | 0.679 |
+| Dataset 1 | Mn | Neural network | 161 | 65.2 | 12.8 | 19.3 | -8.180 |
+| Dataset 1 | Li | Gradient boosting | 161 | 91.9 | 4.4 | 5.6 | 0.902 |
+| Dataset 1 | Co | Gradient boosting | 161 | 91.3 | 4.5 | 5.7 | 0.903 |
+| Dataset 1 | Ni | Gradient boosting | 161 | 90.7 | 4.9 | 6.1 | 0.679 |
+| Dataset 1 | Mn | Gradient boosting | 161 | 89.4 | 5.3 | 6.6 | -0.093 |
+| Dataset 1 | Li | Kernel ridge | 161 | 70.8 | 8.3 | 11.0 | 0.615 |
+| Dataset 1 | Co | Kernel ridge | 161 | 65.8 | 9.1 | 11.8 | 0.584 |
+| Dataset 1 | Ni | Kernel ridge | 161 | 83.9 | 5.8 | 7.6 | 0.503 |
+| Dataset 1 | Mn | Kernel ridge | 161 | 89.4 | 5.0 | 6.3 | 0.018 |
+| Dataset 1 | Co | Median baseline | 161 | 27.3 | 17.1 | 19.6 | -0.148 |
+| Dataset 1 | Li | Median baseline | 161 | 29.8 | 16.7 | 19.1 | -0.151 |
+| Dataset 1 | Mn | Median baseline | 161 | 88.8 | 5.1 | 6.4 | -0.002 |
+| Dataset 1 | Ni | Median baseline | 161 | 57.1 | 9.4 | 11.3 | -0.096 |
+| Dataset 1 | Li | Random forest | 161 | 93.8 | 4.2 | 5.4 | 0.907 |
+| Dataset 1 | Co | Random forest | 161 | 90.7 | 4.5 | 5.8 | 0.899 |
+| Dataset 1 | Ni | Random forest | 161 | 91.3 | 4.9 | 6.0 | 0.693 |
+| Dataset 1 | Mn | Random forest | 161 | 87.6 | 5.2 | 6.6 | -0.077 |
+| Dataset 1 | Li | Support vector regression | 161 | 65.2 | 9.7 | 13.4 | 0.430 |
+| Dataset 1 | Co | Support vector regression | 161 | 65.8 | 10.4 | 14.4 | 0.375 |
+| Dataset 1 | Ni | Support vector regression | 161 | 75.8 | 7.0 | 9.1 | 0.286 |
+| Dataset 1 | Mn | Support vector regression | 161 | 89.4 | 5.0 | 6.4 | -0.015 |
+| Dataset 2 | Li | Neural network | 169 | 52.1 | 13.1 | 17.0 | -1.603 |
+| Dataset 2 | Co | Neural network | 169 | 72.2 | 7.7 | 9.4 | 0.074 |
+| Dataset 2 | Ni | Neural network | 169 | 66.9 | 7.7 | 9.7 | -0.907 |
+| Dataset 2 | Mn | Neural network | 169 | 60.9 | 10.1 | 12.9 | -2.496 |
+| Dataset 2 | Li | Gradient boosting | 169 | 89.3 | 5.0 | 6.2 | 0.651 |
+| Dataset 2 | Co | Gradient boosting | 169 | 92.3 | 4.8 | 6.1 | 0.614 |
+| Dataset 2 | Ni | Gradient boosting | 169 | 84.6 | 5.7 | 7.0 | 0.009 |
+| Dataset 2 | Mn | Gradient boosting | 169 | 81.1 | 5.6 | 6.9 | 0.002 |
+| Dataset 2 | Li | Kernel ridge | 169 | 63.3 | 8.6 | 10.6 | -0.018 |
+| Dataset 2 | Co | Kernel ridge | 169 | 68.0 | 8.1 | 9.9 | -0.022 |
+| Dataset 2 | Ni | Kernel ridge | 169 | 89.9 | 5.5 | 6.6 | 0.124 |
+| Dataset 2 | Mn | Kernel ridge | 169 | 86.4 | 5.4 | 6.6 | 0.087 |
+| Dataset 2 | Co | Median baseline | 169 | 42.6 | 12.5 | 14.8 | -1.306 |
+| Dataset 2 | Li | Median baseline | 169 | 44.4 | 12.3 | 14.7 | -0.963 |
+| Dataset 2 | Mn | Median baseline | 169 | 85.8 | 5.6 | 6.9 | -0.002 |
+| Dataset 2 | Ni | Median baseline | 169 | 84.6 | 5.8 | 7.0 | -0.000 |
+| Dataset 2 | Li | Random forest | 169 | 89.9 | 4.8 | 5.9 | 0.685 |
+| Dataset 2 | Co | Random forest | 169 | 91.7 | 4.9 | 6.2 | 0.592 |
+| Dataset 2 | Ni | Random forest | 169 | 87.0 | 5.7 | 6.9 | 0.034 |
+| Dataset 2 | Mn | Random forest | 169 | 84.0 | 5.4 | 6.6 | 0.078 |
+| Dataset 2 | Li | Support vector regression | 169 | 72.2 | 7.3 | 9.1 | 0.260 |
+| Dataset 2 | Co | Support vector regression | 169 | 76.3 | 6.7 | 8.5 | 0.244 |
+| Dataset 2 | Ni | Support vector regression | 169 | 81.7 | 5.9 | 7.2 | -0.060 |
+| Dataset 2 | Mn | Support vector regression | 169 | 85.2 | 5.5 | 6.8 | 0.020 |
+| Reagent | Li | Kernel ridge | 40 | 95.0 | 3.3 | 4.8 | -0.150 |
+| Reagent | Li | Random forest | 40 | 95.0 | 3.6 | 4.7 | -0.122 |
+| Reagent | Li | Gradient boosting | 40 | 97.5 | 3.5 | 4.9 | -0.191 |
+| Reagent | Li | Neural network | 40 | 92.5 | 4.1 | 5.6 | -0.571 |
+| Reagent | Li | Support vector regression | 40 | 95.0 | 3.2 | 4.8 | -0.171 |
+| Reagent | Li | Median baseline | 40 | 97.5 | 3.2 | 4.7 | -0.089 |
+| Reagent | Co | Kernel ridge | 38 | 84.2 | 6.4 | 9.0 | -0.136 |
+| Reagent | Co | Random forest | 38 | 81.6 | 6.8 | 9.5 | -0.246 |
+| Reagent | Co | Gradient boosting | 38 | 84.2 | 6.7 | 8.9 | -0.099 |
+| Reagent | Co | Neural network | 38 | 78.9 | 6.3 | 9.3 | -0.206 |
+| Reagent | Co | Support vector regression | 38 | 84.2 | 5.8 | 8.9 | -0.095 |
+| Reagent | Co | Median baseline | 38 | 84.2 | 5.2 | 9.4 | -0.236 |
+| Reagent | Ni | Kernel ridge | 14 | 85.7 | 5.7 | 9.5 | -0.168 |
+| Reagent | Ni | Random forest | 14 | 85.7 | 6.3 | 9.6 | -0.189 |
+| Reagent | Ni | Gradient boosting | 14 | 92.9 | 7.5 | 10.1 | -0.322 |
+| Reagent | Ni | Neural network | 14 | 85.7 | 5.5 | 8.9 | -0.029 |
+| Reagent | Ni | Support vector regression | 14 | 85.7 | 5.8 | 9.6 | -0.201 |
+| Reagent | Ni | Median baseline | 14 | 85.7 | 5.3 | 9.1 | -0.080 |
+| Reagent | Mn | Kernel ridge | 14 | 71.4 | 9.7 | 14.1 | -0.224 |
+| Reagent | Mn | Random forest | 14 | 85.7 | 7.7 | 11.8 | 0.132 |
+| Reagent | Mn | Gradient boosting | 14 | 64.3 | 9.0 | 13.0 | -0.049 |
+| Reagent | Mn | Neural network | 14 | 78.6 | 11.4 | 17.3 | -0.862 |
+| Reagent | Mn | Support vector regression | 14 | 71.4 | 9.1 | 13.6 | -0.154 |
+| Reagent | Mn | Median baseline | 14 | 71.4 | 11.9 | 15.5 | -0.486 |
 
-## Overall accuracy by dataset
+## Overall accuracy
 
-Each model’s overall score is the weighted average of its four metal scores. Metals with more held-out observations contribute more to that average.
+Overall accuracy combines held-out predictions across the four metals, weighted by the number of held-out measurements. The intervals are 95% percentile bootstrap intervals from 1,000 resamples of held-out source rows, using seed 20261116. For Dataset 1, a sampled row keeps all its measured metals together; Dataset 2 and Reagent resample their measurement rows.
 
-### Paper 01
+### Dataset 1
 
-| Model | Overall accuracy within ±10 pp |
-|---|---:|
-| Random forest | 53.3% |
-| Gradient boosting | 49.8% |
-| Kernel ridge | 40.2% |
-| Support vector regression | 33.3% |
-| Neural network | 30.8% |
+| Model | Overall accuracy within ±10 pp (95% CI) | Held-out n |
+|---|---:|---:|
+| Random forest | 90.8% (88.4–93.0) | 644 |
+| Gradient boosting | 90.8% (88.7–93.0) | 644 |
+| Kernel ridge | 77.5% (72.8–81.7) | 644 |
+| Neural network | 76.9% (73.3–80.4) | 644 |
+| Support vector regression | 74.1% (69.7–77.8) | 644 |
+| Median baseline | 50.8% (46.3–55.0) | 644 |
 
-![Paper 01: overall accuracy](model-results-figures/mam-paper01-v1/01_overall_accuracy.png)
+![Dataset 1: overall accuracy with bootstrap intervals](model-results-figures/dataset1/01_overall_accuracy.png)
 
-![Paper 01: accuracy by metal and model](model-results-figures/mam-paper01-v1/02_accuracy_by_metal_model.png)
+![Dataset 1: accuracy by metal and model](model-results-figures/dataset1/02_accuracy_by_metal_model.png)
 
-![Paper 01: best model by metal](model-results-figures/mam-paper01-v1/03_best_model_by_metal.png)
+![Dataset 1: top model by metal](model-results-figures/dataset1/03_best_model_by_metal.png)
 
-![Paper 01: MAE by metal and model](model-results-figures/mam-paper01-v1/04_mae_by_metal_model.png)
+![Dataset 1: MAE by metal and model](model-results-figures/dataset1/04_mae_by_metal_model.png)
 
-![Paper 01: held-out observations](model-results-figures/mam-paper01-v1/05_heldout_counts.png)
+![Dataset 1: held-out observations](model-results-figures/dataset1/05_heldout_counts.png)
 
-### Paper 18
+### Dataset 2
 
-| Model | Overall accuracy within ±10 pp |
-|---|---:|
-| Neural network | 41.1% |
-| Support vector regression | 30.2% |
-| Gradient boosting | 21.2% |
-| Kernel ridge | 15.4% |
-| Random forest | 14.1% |
+| Model | Overall accuracy within ±10 pp (95% CI) | Held-out n |
+|---|---:|---:|
+| Random forest | 88.2% (85.7–90.5) | 676 |
+| Gradient boosting | 86.8% (84.2–89.3) | 676 |
+| Support vector regression | 78.8% (75.9–81.8) | 676 |
+| Kernel ridge | 76.9% (73.8–80.3) | 676 |
+| Median baseline | 64.3% (60.8–67.6) | 676 |
+| Neural network | 63.0% (59.5–66.6) | 676 |
 
-![Paper 18: overall accuracy](model-results-figures/mam-paper18-v1/01_overall_accuracy.png)
+![Dataset 2: overall accuracy with bootstrap intervals](model-results-figures/dataset2/01_overall_accuracy.png)
 
-![Paper 18: accuracy by metal and model](model-results-figures/mam-paper18-v1/02_accuracy_by_metal_model.png)
+![Dataset 2: accuracy by metal and model](model-results-figures/dataset2/02_accuracy_by_metal_model.png)
 
-![Paper 18: best model by metal](model-results-figures/mam-paper18-v1/03_best_model_by_metal.png)
+![Dataset 2: top model by metal](model-results-figures/dataset2/03_best_model_by_metal.png)
 
-![Paper 18: MAE by metal and model](model-results-figures/mam-paper18-v1/04_mae_by_metal_model.png)
+![Dataset 2: MAE by metal and model](model-results-figures/dataset2/04_mae_by_metal_model.png)
 
-![Paper 18: held-out observations](model-results-figures/mam-paper18-v1/05_heldout_counts.png)
+![Dataset 2: held-out observations](model-results-figures/dataset2/05_heldout_counts.png)
 
-### Reagent literature
+### Reagent
 
-| Model | Overall accuracy within ±10 pp |
-|---|---:|
-| Gradient boosting | 87.7% |
-| Median baseline | 87.7% |
-| Random forest | 87.7% |
-| Kernel ridge | 86.8% |
-| Support vector regression | 86.8% |
-| Neural network | 84.9% |
+| Model | Overall accuracy within ±10 pp (95% CI) | Held-out n |
+|---|---:|---:|
+| Random forest | 87.7% (79.3–94.2) | 106 |
+| Gradient boosting | 87.7% (80.2–94.7) | 106 |
+| Median baseline | 87.7% (76.5–96.3) | 106 |
+| Kernel ridge | 86.8% (78.5–95.0) | 106 |
+| Support vector regression | 86.8% (76.2–95.8) | 106 |
+| Neural network | 84.9% (76.7–92.6) | 106 |
 
-![Reagent literature: overall accuracy](model-results-figures/mam-reagents-v1/01_overall_accuracy.png)
+![Reagent: overall accuracy with bootstrap intervals](model-results-figures/reagent/01_overall_accuracy.png)
 
-![Reagent literature: accuracy by metal and model](model-results-figures/mam-reagents-v1/02_accuracy_by_metal_model.png)
+![Reagent: accuracy by metal and model](model-results-figures/reagent/02_accuracy_by_metal_model.png)
 
-![Reagent literature: best model by metal](model-results-figures/mam-reagents-v1/03_best_model_by_metal.png)
+![Reagent: top model by metal](model-results-figures/reagent/03_best_model_by_metal.png)
 
-![Reagent literature: MAE by metal and model](model-results-figures/mam-reagents-v1/04_mae_by_metal_model.png)
+![Reagent: MAE by metal and model](model-results-figures/reagent/04_mae_by_metal_model.png)
 
-![Reagent literature: held-out observations](model-results-figures/mam-reagents-v1/05_heldout_counts.png)
+![Reagent: held-out observations](model-results-figures/reagent/05_heldout_counts.png)
 
-## How the results were tested
+## Interpretation
 
-- Paper 01 and Paper 18 use the saved grouped holdout runs in `artifacts/mam-paper01-v1/` and `artifacts/mam-paper18-v1/`. The run folders contain the metrics for each model.
-- The reagent dataset was tested by holding out one cited study group at a time. The run includes five regressors and a median baseline. It uses 45 of the 53 source records, and the number of usable observations differs by metal. See `artifacts/mam-reagents-v1/run.json` and `metrics.csv`.
-- The graph naming the top model for each metal reflects these held-out scores only. It does not confirm that model will perform best on new data.
+- On Reagent overall, the median baseline is 87.7% and matches the best regressor (Random forest, 87.7%). 81.1% of held-out recoveries are at least 90%, which is consistent with many values clustering near the top of the scale. The baseline does not beat every regressor for every metal; see the comparison table.
+- Rankings differ between Dataset 1 and Dataset 2. Dataset 1’s top score is shared by Random forest and Gradient boosting; Support vector regression ranks lowest. Dataset 2 ranks Random forest highest and Neural network lowest. The change is consistent with domain shift or grouped-holdout variation and does not establish one reliable winner.
+- The table below compares each regressor’s ±10 pp accuracy with the median baseline separately for each metal. A model only counts as better when its held-out score is higher.
 
-## Rebuilding the report
+| Dataset | Model | Beats baseline on | Ties baseline on | Below baseline on |
+|---|---|---|---|---|
+| Dataset 1 | Neural network | Li, Co, Ni | none | Mn |
+| Dataset 1 | Gradient boosting | Li, Co, Ni, Mn | none | none |
+| Dataset 1 | Kernel ridge | Li, Co, Ni, Mn | none | none |
+| Dataset 1 | Random forest | Li, Co, Ni | none | Mn |
+| Dataset 1 | Support vector regression | Li, Co, Ni, Mn | none | none |
+| Dataset 2 | Neural network | Li, Co | none | Ni, Mn |
+| Dataset 2 | Gradient boosting | Li, Co | Ni | Mn |
+| Dataset 2 | Kernel ridge | Li, Co, Ni, Mn | none | none |
+| Dataset 2 | Random forest | Li, Co, Ni | none | Mn |
+| Dataset 2 | Support vector regression | Li, Co | none | Ni, Mn |
 
-Run `python -m src.document_model_results` to rebuild the report and figures. The original metrics and row-level predictions are kept under `artifacts/`.
+## Methods details
+
+### Dataset 1
+
+- Source: `data/mini-project/Data_sets/04_Cleaned_Datasets/Paper_01_Nogueira_2026_Cleaned(1).csv` (908 rows; SHA-256 `3861a51153997fb17b589dec1bcb4a18f1d84775ff297ea3bfede9cbc5c78fbd`).
+- Split: one GroupShuffleSplit holdout with 20% test-size target; seed 42. The split held 23 groups for training and 6 for testing, from 29 proxy groups.
+- Grouping: Proxy groups from the three reported feed-composition fields and acid_name; no verified experiment or batch ID was present in the supplied file.
+- Hyperparameter search: none. The five regressors use the fixed settings in `src/models/`; no model selection was done on the held-out rows.
+- Features: `temperature_C`, `reaction_time_min`, `acid_concentration_mol_L`, `h2o2_concentration_vol_pct`, `solid_to_liquid_ratio_g_L`, `acid_name`, `inputNi`, `inputMn`, `inputCo`.
+
+### Dataset 2
+
+- Source: `data/mini-project/Data_sets/04_Cleaned_Datasets/Paper_18_Ren_2025_Cleaned(1).csv` (4356 rows; SHA-256 `935a7f3e7fb9d7952c52c677328e8b1f62f249323331164d6207c79da8a74b41`).
+- Split: one GroupShuffleSplit holdout with 20% test-size target; seed 42. The split held 14 groups for training and 4 for testing, from 18 proxy groups.
+- Grouping: Proxy groups from the four reported feed-composition fields and canonical_smiles, matching the project preparation rule; the meaning of source Groups is not recorded as a verified experiment or batch ID.
+- Hyperparameter search: none. The five regressors use the fixed settings in `src/models/`; no model selection was done on the held-out rows.
+- Features: `temperature_C`, `reaction_time_min`, `acid_concentration_mol_L`, `h2o2_concentration_vol_pct`, `solid_to_liquid_ratio_g_L`, `acid_name`, `Lithium content(%)`, `Cobalt content(%)`, `Nickel content(%)`, `Manganese content(%)`.
+
+### Reagent
+
+- Source: `Reagents Literature Records.csv` (45 included records from 53; SHA-256 `569db95fd30ac6ae708fe1ce79370bd020ed2aa6a8848593cd9ba4c4d64a5c1f`).
+- Split: leave-one-cited-study-group-out; Li 36, Co 34, Ni 12, Mn 12 groups by metal, with one fold per group. Seed 42 for randomized estimators.
+- Hyperparameter search: none. The regularized model settings are recorded in `artifacts/mam-reagents-v1/run.json`; the code fits each setting on the training studies in each fold.
+- Features from `src/train_reagent_literature.py`: acid concentration, temperature, reaction time, solids loading, peroxide concentration, reagent system, reductant or pretreatment, and feed description.
+- Nickel and manganese each have only 14 held-out predictions. One prediction changes their accuracy by about 7 percentage points.
+
+## Limitations
+
+- Reagent has only 14 held-out observations for nickel and 14 for manganese. Their accuracy changes by about 7 percentage points with one additional correct or incorrect prediction.
+- The Dataset 1 and Dataset 2 holdouts contain a small number of proxy groups. Scores can move substantially with a different grouped split.
+- The groups for Dataset 1 and Dataset 2 are proxies built from feed composition and acid identity; they are not verified experiment or batch IDs.
+- All results are exploratory. No external laboratory batch was used for validation.
+
+## Rebuilding the results
+
+Run `python -m src.train_model_results_datasets` to train Dataset 1 and Dataset 2 from the supplied CSV paths, then run `python -m src.document_model_results` to rebuild this report and its figures. The reagent metrics and predictions are read from `artifacts/mam-reagents-v1/`.
