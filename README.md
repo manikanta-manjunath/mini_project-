@@ -51,6 +51,8 @@ Each candidate gets its own results folder and ZIP archive, such as `random_fore
 
 ## Exploratory results
 
+For held-out scores by metal and model, see the [model training and testing report](documentation/02-modeling/Model%20Training%20and%20Testing%20Results.md). It covers Paper 01, Paper 18, reagent literature, and the Paper 01 plus reagent evaluation, with five graphs for each dataset. Here, accuracy means the share of predictions within ±10 percentage points of measured recovery. The report uses saved evaluation runs; these results have not been independently confirmed on new lab batches.
+
 | Evaluation | Held-out predictions per model | Result within ±10 percentage points |
 |---|---:|---|
 | Reagent literature only, one cited group held out at a time | 106 | Five models scored 84.9–87.7%. The median baseline scored 87.7%. |
