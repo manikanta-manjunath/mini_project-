@@ -15,7 +15,7 @@ status: documented
 
 ## 3.1 Problem statement
 
-Given feed and process conditions from a reviewed leaching domain, estimate the measured leaching efficiency of each supported metal. Determine whether the estimates are accurate enough to screen conditions for the intended study, using experiments or studies withheld as groups. Repeated testing of interacting conditions takes time and resources. A structured prediction workflow can narrow the conditions selected for further experimental work. [Synopsis, Section 3.1 and Review 1, slide 10](07-references.md#project-materials)
+Given feed and process conditions from a reviewed leaching domain, estimate the measured leaching efficiency for each supported metal. Use experiments or studies held out as groups to decide whether the estimates can screen conditions for the intended study. Testing many combinations of interacting conditions takes time and resources. A prediction workflow can help choose which conditions to test next. [Synopsis, Section 3.1 and Review 1, slide 10](07-references.md#project-materials)
 
 ## 3.2 Main objective
 

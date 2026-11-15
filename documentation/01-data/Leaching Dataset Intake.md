@@ -11,7 +11,7 @@ status: pretraining-review
 
 ## Summary
 
-The pretraining package contains 388 source-checked point values across six cited studies, with counts by metal and study. The broad totals are 104 each for Li, Co and Ni and 76 for Mn. The package distinguishes laboratory reference blends and lab-cycled cells from spent and industrial feeds. The 20-study requirement remains open for all four metals. See the [package evidence and counts](../../artifacts/leaching-dataset-intake-v1/README.md).
+The pretraining package contains 388 source-checked measurements from six cited studies. It includes 104 values each for Li, Co, and Ni, and 76 for Mn. The package labels laboratory reference blends, lab-cycled cells, spent feeds, and industrial feeds separately. None of the four metals yet meets the 20-study requirement. See the [package evidence and counts](../../artifacts/leaching-dataset-intake-v1/README.md).
 
 ## Evidence
 

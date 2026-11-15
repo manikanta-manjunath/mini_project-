@@ -15,7 +15,7 @@ status: documented
 
 # References
 
-The numbering follows the mini-project’s `Research_Dataset_Collection_Tracker.xlsx`. Paper 01 is identified as the primary reference in `06 - References and Bibliography/Master References.md`. The citations use the project’s Harvard bibliography. Use author, year, and DOI to match citations when numbering differs across the synopsis and review slides. [Harvard bibliography](../03-research/Harvard%20References.md) · [Source intake register](../03-research/21-Paper%20Data%20Intake%20Register.md)
+This list follows the numbering in `Research_Dataset_Collection_Tracker.xlsx`. The mini-project identifies Paper 01 as its primary reference in `06 - References and Bibliography/Master References.md`. When the synopsis and review slides use different numbers, match sources by author, year, and DOI. See the [Harvard bibliography](../03-research/Harvard%20References.md) and [source intake register](../03-research/21-Paper%20Data%20Intake%20Register.md).
 
 ## Base paper
 

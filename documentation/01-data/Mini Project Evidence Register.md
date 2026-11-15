@@ -17,7 +17,7 @@ status: draft
 
 ## Summary
 
-This note records the local mini-project evidence consulted on 2026-11-09. The project aims to predict Li, Co, Ni, and Mn recovery from hydrometallurgical leaching. The inspected artifacts document data inventory, source-specific cleaning, preprocessing, and exploratory analysis; they do not establish completed predictive-model training or deployment.
+The local mini-project materials reviewed on 2026-11-09 cover recovery prediction for Li, Co, Ni, and Mn during hydrometallurgical leaching. They document data inventory, source-specific cleaning, preprocessing, and exploratory analysis. They do not show completed predictive-model training or deployment.
 
 ## Evidence
 

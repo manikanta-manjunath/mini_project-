@@ -15,7 +15,7 @@ status: documented
 
 ## Why leaching is a prediction problem
 
-Spent lithium-ion batteries contain metals that may be recovered through recycling. Black mass is the material stream that contains active battery material after upstream processing. Its composition depends on the feed and preparation. In hydrometallurgical leaching, reagents dissolve metals from the solids into a liquid. The project models the leaching stage and the amount transferred into solution. A downstream result, such as the purity of an isolated metal product, needs its own measurement and target definition. [Data and targets](../01-data/Data%20and%20Targets.md)
+Recycling can recover metals from spent lithium-ion batteries. After upstream processing, the remaining active material is called black mass. Its composition varies with the battery feed and how it was prepared. During hydrometallurgical leaching, reagents dissolve metals from the solids into a liquid. This project predicts the amount transferred into solution. Product purity is a separate downstream outcome and needs its own measurement and target definition. [Data and targets](../01-data/Data%20and%20Targets.md)
 
 | Process input | What students should record |
 |---|---|
@@ -25,7 +25,7 @@ Spent lithium-ion batteries contain metals that may be recovered through recycli
 | Temperature and time | Reaction temperature and elapsed time at sampling, with units |
 | Liquid and solids | The ratio direction and whether the denominator uses dry feed mass or another basis |
 
-Several inputs can change together across experiments. A model can learn associations in a recorded dataset. To test whether changing one process variable produces a particular effect, compare controlled experiments within an appropriate process domain. [Synopsis, Chapter 1](07-references.md#project-materials) · [Outline, slide 4](07-references.md#project-materials)
+In a dataset, several process inputs may change together. A model can learn their associations, but that does not show that changing one variable caused a particular result. Use controlled experiments within a defined process domain to test cause and effect. [Synopsis, Chapter 1](07-references.md#project-materials) · [Outline, slide 4](07-references.md#project-materials)
 
 ## What a recovery target means
 

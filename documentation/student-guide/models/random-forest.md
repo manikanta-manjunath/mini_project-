@@ -39,6 +39,6 @@ Outside the measured region, a tree still sends the row to an existing leaf. It 
 | Ni | 13.46 | 48.5% | 25.76 | 14.2% |
 | Mn | 13.30 | 46.2% | 20.44 | 13.9% |
 
-MAE is in percentage points. These saved exploratory comparisons held out feed-and-acid proxy groups. Paper 01 scored 266 labels per metal and Paper 18 scored 274 per metal. The papers used different source-specific input contracts. The [model lab](README.md#follow-one-measured-run) shows a single prediction so you can compare it with these aggregate scores. [Evaluation guide](../05b-training-and-evaluation.md)
+MAE is in percentage points. These exploratory scores use feed-and-acid proxy groups for the holdout. See the [model lab](README.md#follow-one-measured-run) for a worked prediction and the [evaluation guide](../05b-training-and-evaluation.md) for how to read the aggregate results.
 
 [Project implementation](../../../src/models/random_forest.py) · [Algorithm reference](https://scikit-learn.org/stable/modules/ensemble.html#forests-of-randomized-trees) · [All model lessons](README.md)

@@ -33,4 +33,4 @@ Global Academy of Technology · Department of Computer Science and Engineering (
 | Chapter 6 · Expected outcomes | [Review status, follow-up experiments, and sustainability](06-expected-outcomes.md) |
 | References | [Reading list and source notes](07-references.md) |
 
-For a practical first pass, read Chapters 1, 4, and 5a–5c, then use the checklist in Chapter 6 to prepare a review. Every page lists its source sections. The original synopsis supplies the chapter order. The two presentations add the review architecture, data-first workflow, and planned research extensions. See the [project wiki](../index.md) for the detailed research and analysis records.
+For a first pass, read Chapters 1, 4, and 5a–5c. Then use Chapter 6 to prepare for a review. Each page cites its source sections. The synopsis sets the chapter order; the two presentations add the review architecture, data workflow, and proposed research extensions. The [project wiki](../index.md) contains the detailed research and analysis notes.

@@ -4,14 +4,14 @@
 
 Predict the recovery percentage of lithium (Li), cobalt (Co), nickel (Ni), and manganese (Mn) from spent lithium-ion batteries using experimental battery composition and leaching-process conditions.
 
-This is a **regression** task: the outputs are continuous recovery values. The project will compare four regressors:
+This is a **regression** task because recovery is measured on a continuous scale. The project will compare four regressors:
 
 1. Random Forest Regressor
 2. Artificial Neural Network (ANN) regressor
 3. Support Vector Regression (SVR)
 4. Kernel Ridge Regression (KRR)
 
-No model is assumed to be best in advance. The final model will be selected from validation results.
+Select a model only after reviewing the validation results.
 
 ## Evaluation approach
 
@@ -43,4 +43,4 @@ Select the model with the lowest grouped-validation MAE for each metal, then rev
 
 ## Scope boundary
 
-This plan covers model evaluation criteria and validation design. It does not claim that models have been trained or evaluated, and it includes no fabricated accuracy or performance results.
+This plan defines the evaluation criteria and validation design. It does not report training or evaluation results.

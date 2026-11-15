@@ -37,6 +37,6 @@ KRR can approximate a smooth nonlinear response over combinations of process con
 | Ni | 20.22 | 37.6% | 24.09 | 13.9% |
 | Mn | 18.94 | 39.5% | 21.21 | 14.2% |
 
-MAE is in percentage points. These saved exploratory comparisons held out feed-and-acid proxy groups. Paper 01 scored 266 labels per metal and Paper 18 scored 274 per metal. The papers used different source-specific input contracts. The [model lab](README.md#follow-one-measured-run) shows a single prediction so you can compare it with these aggregate scores. [Evaluation guide](../05b-training-and-evaluation.md)
+MAE is in percentage points. These exploratory scores use feed-and-acid proxy groups for the holdout. See the [model lab](README.md#follow-one-measured-run) for a worked prediction and the [evaluation guide](../05b-training-and-evaluation.md) for how to read the aggregate results.
 
 [Project implementation](../../../src/models/krr.py) · [Algorithm reference](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_ridge.KernelRidge.html) · [All model lessons](README.md)

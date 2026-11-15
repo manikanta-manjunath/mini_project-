@@ -11,7 +11,7 @@ status: draft
 
 ## Summary
 
-The project tracker covers 21 papers spanning direct hydrometallurgical leaching, roasting/water leaching, deep eutectic solvents, chelation, bioleaching, LFP/LTO chemistries, industrial-scale recovery, sustainability, and general battery AI. Only six individual paper-analysis notes currently exist in `01 - Research Papers`; remaining entries should be treated as tracker-level summaries until their source papers are checked.
+The tracker lists 21 papers on direct hydrometallurgical leaching, roasting and water leaching, deep eutectic solvents, chelation, bioleaching, LFP/LTO chemistries, industrial recovery, sustainability, and battery AI. Six papers have individual analysis notes in `01 - Research Papers`. Treat the other entries as tracker summaries until you check the papers themselves.
 
 ## Project-relevant themes
 

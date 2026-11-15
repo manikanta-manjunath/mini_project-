@@ -49,6 +49,8 @@ Paper 01 has several target columns per experiment. Paper 18 records a single me
 
 The questions are student diagnostics. For selectivity, compare predicted metal outcomes at the same conditions on a consistent measurement basis and verify the trade-off experimentally. [Data preparation](../05a-data-preparation.md) · [Expected outcomes](../06-expected-outcomes.md)
 
+The model lessons report separate exploratory comparisons for Paper 01 and Paper 18. They hold out feed-and-acid proxy groups, scoring 266 labels per metal for Paper 01 and 274 for Paper 18. Each paper uses its own input contract, so read the scores within their source context.
+
 ## What all five pipelines do first
 
 1. Choose the target metal and hold out entire related groups before fitting. Keep source identifiers for traceability.

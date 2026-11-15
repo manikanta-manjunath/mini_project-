@@ -15,7 +15,7 @@ status: documented
 
 ## 2.1 Existing systems
 
-Read across process families to understand what each methodology can teach. When writing your literature matrix, capture the feed, leachant, targets, data source, split strategy, and scope of experimental verification. A paper’s accuracy tells you about its own test protocol. [Synopsis, Chapter 2 and Review 1, slides 5–8](07-references.md#project-materials)
+Compare studies by process family. In your literature matrix, record the feed, leachant, target, data source, split strategy, and experimental verification. A paper’s reported accuracy applies to its own test setup. [Synopsis, Chapter 2 and Review 1, slides 5–8](07-references.md#project-materials)
 
 | Research thread | Examples from the materials | What to examine |
 |---|---|---|
@@ -44,6 +44,6 @@ See [Paper 01, the base paper](07-references.md#base-paper), [Papers 02–21, th
 
 ### Before comparing published methods
 
-The outline discusses Taguchi L25 and grey relational analysis in a separate leaching study. Taguchi L25 refers to a 25-run design in that source context. Grey relational analysis combines multiple responses into a comparison score. The deck uses that study to motivate a follow-up prediction and optimization workflow. Keep it distinct from Nogueira et al., the synopsis’s base ML paper. Verify the underlying study citation before quoting the design in a report. [Outline, slides 2 and 7](07-references.md#project-materials) · [Nogueira et al.](https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc04752h)
+The outline also discusses Taguchi L25 and grey relational analysis in a separate leaching study. In that context, L25 is a 25-run design and grey relational analysis combines several responses into one comparison score. The presentation uses this study to motivate later prediction and optimization work. It is separate from Nogueira et al., the synopsis’s base ML paper. Check the original study citation before quoting its design. [Outline, slides 2 and 7](07-references.md#project-materials) · [Nogueira et al.](https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc04752h)
 
 Review 1 proposes investigating the pairwise difference approach from the base paper. In this approach a model learns differences in response between pairs of observations. A known reference response can then anchor an estimate for a new condition. To evaluate it, split the original experiments first and construct fitting pairs from training observations only. Compare it with direct regression on the same held-out original groups. [Review 1, slides 3 and 5](07-references.md#project-materials) · [Nogueira et al., methodology](https://pubs.rsc.org/en/content/articlehtml/2026/gc/d5gc04752h)
