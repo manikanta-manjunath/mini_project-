@@ -9,6 +9,16 @@ status: draft
 
 # Web Integration Overview
 
+## Frontend prototype
+
+The current static website prototype is in [`site/`](site/). From the repository root, run:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000/documentation/05-deployment/web-integration/site/`. Serving from the repository root keeps the links to project documentation available. The working title is set in [`site/site-config.js`](site/site-config.js) and can be replaced when the project title is confirmed. The prototype includes the project overview and exploratory model results; it does not call a prediction API or database yet. The hero image was created for this project. The layout follows the supplied Santalarch reference, using project content and original imagery.
+
 The guides in this folder cover the browser interface, Python API and model service, and database and cloud storage:
 
 - [Frontend guide](frontend.md) — HTML, CSS, and browser JavaScript form and result flow.

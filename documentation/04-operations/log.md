@@ -55,3 +55,9 @@
 
 - Reviewed the project Markdown with the Humanizer skill and revised prose where it sounded templated or overly formal, including student guides, web integration briefs, generated reports, and source-adjacent Markdown.
 - Kept raw datasets, source quotations, bibliography records, technical values, citations, commands, and links intact. Left the installed skill instructions unchanged. No application code or model outputs were changed.
+
+## 2026-11-16: Model training and testing results
+
+- Added a [model results report](../02-modeling/Model%20Training%20and%20Testing%20Results.md) with each metal’s tolerance score, overall scores by dataset, and five figures for each of the four saved runs.
+- Built the 20 figures from the existing held-out metrics. The models were not retrained; their predictions and scores remain under `../../artifacts/`.
+- Explained how the ±10 percentage-point score is calculated and why results from different dataset tests are difficult to compare directly.
