@@ -58,6 +58,6 @@
 
 ## 2026-11-16: Model training and testing results
 
-- Added a [model results report](../02-modeling/Model%20Training%20and%20Testing%20Results.md) with per-metal tolerance accuracy, overall cohort scores, and five figures for each of four saved evaluation runs.
-- Generated the 20 figures from existing held-out metrics. No model was retrained in this documentation step; saved predictions and metrics remain under `../../artifacts/`.
-- Defined accuracy as the held-out percentage within ±10 percentage points and documented that the different cohort validation designs make cross-cohort rankings descriptive.
+- Added a [model results report](../02-modeling/Model%20Training%20and%20Testing%20Results.md) with each metal’s tolerance score, overall scores by dataset, and five figures for each of the four saved runs.
+- Built the 20 figures from the existing held-out metrics. The models were not retrained; their predictions and scores remain under `../../artifacts/`.
+- Explained how the ±10 percentage-point score is calculated and why results from different dataset tests are difficult to compare directly.

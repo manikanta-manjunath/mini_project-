@@ -32,7 +32,7 @@ Work through the regression algorithms using measured runs and per-metal results
 - [[02-modeling/Model Comparison Plan|Model Comparison Plan]]: RF, ANN, SVR, KRR, validation, metrics, and tolerance goal.
 - [[02-modeling/Model Evaluation Plan|Model Evaluation Plan]]: Metric definitions and validation protocol.
 - [[02-modeling/Regularization Study Results|Regularization Study Results]]: Nested study-grouped diagnostics, regularization, and limitations.
-- [[02-modeling/Model Training and Testing Results|Model Training and Testing Results]]: Held-out accuracy by metal and model, overall cohort scores, and 20 graphs.
+- [[02-modeling/Model Training and Testing Results|Model Training and Testing Results]]: Held-out results for each metal and model, with overall scores and 20 graphs.
 
 ## Research and source material (`03-research/`)
 - [Research bibliography](student-guide/07-references.md) · Paper 01 is the base paper and Papers 02–21 are supporting papers.
