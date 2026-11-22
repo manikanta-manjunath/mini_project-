@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="28" viewBox="0 0 1280 28" role="img">
+  <title>Animated dark pulsing bar divider</title><desc>A centered palette-gradient bar that breathes gently. Motion stops for reduced-motion viewers.</desc>
+  <style>.motion{display:none}@media (prefers-reduced-motion:no-preference){.motion{display:inline}.bar{transform-origin:640px 14px;animation:pulse 6s cubic-bezier(.77,0,.175,1) infinite}@keyframes pulse{0%,100%{transform:scaleX(.97);opacity:.55}50%{transform:scaleX(1);opacity:1}}}</style>
+  <defs><linearGradient id="g"><stop stop-color="#3b0ed1"/><stop offset=".35" stop-color="#6600a5"/><stop offset=".7" stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient></defs>
+  <rect width="1280" height="28" fill="#03071e"/><rect x="40" y="10" width="1200" height="8" rx="4" fill="url(#g)" opacity=".65"/><rect class="bar motion" x="40" y="7" width="1200" height="14" rx="7" fill="url(#g)" opacity=".55"/>
+</svg>

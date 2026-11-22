@@ -23,6 +23,12 @@
   <a href="#how-to-reproduce">Run</a> ·
   <a href="#known-limitations">Limitations</a> ·
   <a href="#team">Team</a>
+  <br>
+  <a href="#features">Features</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#workflow-timeline">Workflow</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#contributing">Contributing</a>
 </div>
 
 <picture>
@@ -321,6 +327,70 @@ from the shared predictors because their source bases are not proven equivalent.
   <img src="assets/divider-light.svg" alt="Section divider" width="100%">
 </picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-1-dark.svg"><img src="assets/divider-1-light.svg" alt="Animated gradient wave divider" width="100%"></picture>
+
+## Features
+
+<table>
+  <tr><td width="33%">🔋 <strong>Four recovery targets</strong><br>Li, Co, Ni, and Mn on a 0–100% scale.</td><td width="33%">🌲 <strong>Model comparison</strong><br>Five regressors plus a median baseline.</td><td width="33%">📚 <strong>Literature sources</strong><br>Paper 01, Paper 18, reagent records, and a shared exploratory set.</td></tr>
+  <tr><td>🔍 <strong>Data verification</strong><br>Missingness, duplicates, outliers, leakage, and distribution shifts.</td><td>🧪 <strong>Grouped evaluation</strong><br>Leave-one-group-out scoring limits overstated generalization.</td><td>🧱 <strong>Fold-local preprocessing</strong><br>Imputation, scaling, and encoding are fitted on training rows.</td></tr>
+  <tr><td>🔒 <strong>Reproducible runs</strong><br>Seed 42, SHA-256 hashes, and saved manifests.</td><td>📏 <strong>Measured reporting</strong><br>MAE, RMSE, R², and predictions within ±10 recovery points.</td><td></td></tr>
+</table>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-2-dark.svg"><img src="assets/divider-2-light.svg" alt="Animated neon line divider" width="100%"></picture>
+
+## Tech stack
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,github,githubactions" alt="Python, GitHub, and GitHub Actions" width="180"><br>
+  <img src="https://img.shields.io/badge/Data-pandas%20%7C%20NumPy%20%7C%20SciPy-3b0ed1?style=for-the-badge&amp;labelColor=03071e" alt="Data stack: pandas, NumPy, SciPy" width="310">
+  <img src="https://img.shields.io/badge/ML-scikit--learn-a10efd?style=for-the-badge&amp;labelColor=03071e" alt="Machine learning: scikit-learn" width="210">
+  <img src="https://img.shields.io/badge/Plots-matplotlib%20%7C%20seaborn-6600a5?style=for-the-badge&amp;labelColor=03071e" alt="Plotting: matplotlib and seaborn" width="270">
+  <img src="https://img.shields.io/badge/Tests-pytest-6600a5?style=for-the-badge&amp;labelColor=03071e" alt="Tests: pytest" width="130">
+</div>
+<details><summary>Text fallback</summary>Python 3.14; pandas, NumPy, SciPy, scikit-learn, matplotlib, seaborn, pytest, and GitHub Actions.</details>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-3-dark.svg"><img src="assets/divider-3-light.svg" alt="Animated dotted divider" width="100%"></picture>
+
+## Workflow timeline
+
+~~~mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#03071e","primaryTextColor":"#fafa0f","primaryBorderColor":"#a10efd","lineColor":"#ffaa00","secondaryColor":"#03071e","tertiaryColor":"#03071e"}}}%%
+flowchart LR
+    A[Raw Excel] --> B[Cleaned CSV] --> C[Source-specific model-ready CSV]
+    C --> D[Paper 01 metal-level reshape and acid matching]
+    D --> E[Row concatenation, not a key join] --> F[Fold-local preprocessing]
+    F --> G[Five regressors and median baseline] --> H[Grouped evaluation] --> I[Verification report and plots]
+~~~
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-4-dark.svg"><img src="assets/divider-4-light.svg" alt="Animated pulsing bar divider" width="100%"></picture>
+
+## Roadmap
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/progress-bar-dark.svg"><img src="assets/progress-bar-light.svg" alt="Roadmap with two completed items and three planned items" width="100%"></picture>
+
+- [x] Run the automated verification suite and save its reports and plots.
+- [x] Test the verifier in GitHub Actions.
+- [ ] Replace proxy groups with verified experiment or batch identifiers.
+- [ ] Resolve possible duplicate experiments across papers.
+- [ ] Evaluate the selected model on a locked independent laboratory or study set.
+
+<details><summary>Planned media previews</summary>
+<table align="center"><tr><td><img src="assets/placeholders/demo.svg" alt="Placeholder for the project demo GIF" width="100%"></td><td><img src="assets/placeholders/architecture.svg" alt="Placeholder for the animated architecture GIF" width="100%"></td></tr></table>
+<table align="center"><tr><td><img src="assets/placeholders/feature-preview-1.svg" alt="Placeholder for feature preview GIF one" width="100%"></td><td><img src="assets/placeholders/feature-preview-2.svg" alt="Placeholder for feature preview GIF two" width="100%"></td><td><img src="assets/placeholders/feature-preview-3.svg" alt="Placeholder for feature preview GIF three" width="100%"></td></tr></table>
+</details>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-5-dark.svg"><img src="assets/divider-5-light.svg" alt="Animated palette bar divider" width="100%"></picture>
+
+## Contributing
+
+Open an issue before changing a dataset schema, target definition, or grouping rule. Keep source citations and units with every new record, then run the checks below before opening a pull request.
+
+~~~bash
+make test
+make verify
+~~~
+
 <a id="team"></a>
 ## Team
 
@@ -402,4 +472,12 @@ from the shared predictors because their source bases are not proven equivalent.
 <div align="center">
   <strong>B.E. CSE (AI &amp; ML), Global Academy of Technology, Bengaluru</strong><br><br>
   Acknowledgements: source papers (Nogueira 2026, Ren 2025) and the reagent-literature studies used for this project.
+</div>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-1-dark.svg"><img src="assets/divider-1-light.svg" alt="Animated footer divider" width="100%"></picture>
+
+<div align="center">
+  <a href="https://github.com/manikanta-manjunath/mini_project-"><strong>Star this repository to follow the project</strong></a><br><br>
+  <img src="https://capsule-render.vercel.app/api?type=slice&amp;color=0:3b0ed1,50:a10efd,100:ffaa00&amp;height=120&amp;section=footer&amp;text=Battery%20Recovery%20ML&amp;fontColor=fafa0f&amp;fontSize=24&amp;animation=fadeIn" alt="Animated Battery Recovery ML footer" width="100%">
+  <details><summary>Local footer fallback</summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-fallback-dark.svg"><img src="assets/footer-fallback-light.svg" alt="Local Battery Recovery ML footer" width="100%"></picture></details>
 </div>
