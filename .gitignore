@@ -7,3 +7,4 @@ __pycache__/
 /output/
 /documentation/01-data/Reagents Literature Records.csv
 *.joblib
+/assets/_cache/

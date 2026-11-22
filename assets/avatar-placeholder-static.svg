@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+  <title>Dark theme team avatar placeholder</title>
+  <desc>A simple purple circular person silhouette on a near-black navy background.</desc>
+  <rect width="160" height="160" fill="#03071e"/>
+  <circle cx="80" cy="80" r="65" fill="#6600a5"/>
+  <circle cx="80" cy="61" r="25" fill="#f4f1fb"/>
+  <path d="M36 132c5-29 22-45 44-45s39 16 44 45" fill="#f4f1fb"/>
+  <circle cx="128" cy="32" r="5" fill="#fafa0f"/>
+</svg>
