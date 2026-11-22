@@ -71,3 +71,10 @@
 
 - Trained the models using the exact cleaned CSV files supplied for Dataset 1 and Dataset 2. Added median baselines on the same grouped splits and regenerated the model results report and figures from those runs.
 - Added R², RMSE, per-metal baseline comparisons, and 95% bootstrap intervals to the report. The earlier MAM-based scores are superseded.
+
+## 2026-11-23 — Published preprocessing verification evidence
+
+- Added the [data verification report](../01-data/Data%20Verification%20Report.md) to the wiki with the current 11-check scoreboard and the real provenance failure left visible.
+- Added 17 tracked verification figures under `../assets/data-verification/` so GitHub can render the preprocessing, leakage, split, correlation, provenance, and model evidence without the local data bundle.
+- Reworked the [dataset preparation chapter](../student-guide/05a-data-preparation.md) to explain source-specific reshaping, structural blanks, fold-local imputation and scaling, leakage controls, and the commands used to reproduce the audit.
+- Updated the wiki index, repository README, and dataset card to link the checked-in evidence. No raw dataset was changed.

@@ -1,7 +1,7 @@
 ---
 title: Battery Recovery Project Wiki Index
 created: 2026-11-07
-updated: 2026-11-16
+updated: 2026-11-23
 tags: [index, battery-recovery]
 status: active
 ---
@@ -14,6 +14,9 @@ Use this index to find the project’s research, datasets, modeling decisions, a
 
 Follow the synopsis from abstract to references and run the documented data preparation, training, and prediction exercises. [Student guide and table of contents](student-guide/README.md)
 
+For a worked explanation of raw, cleaned, model-ready, and fold-local processing,
+see [Dataset preparation](student-guide/05a-data-preparation.md).
+
 Work through the regression algorithms using measured runs and per-metal results. [Metal recovery model lab](student-guide/models/README.md)
 
 ## Project foundation (`00-project/`)
@@ -25,6 +28,7 @@ Work through the regression algorithms using measured runs and per-metal results
 - [[01-data/Data and Targets|Data and Targets]]: Candidate inputs, target definitions, and unit cautions.
 - [[01-data/Dataset Groups and Compatibility|Dataset Groups and Compatibility]]: Which data sources can and cannot be combined.
 - [[01-data/Current Data Pipeline Status|Current Data Pipeline Status]]: Preprocessing evidence and the current boundary before model work.
+- [Data Verification Report](01-data/Data%20Verification%20Report.md): Automated scoreboard, preprocessing proof, leakage checks, provenance findings, and GitHub-ready graphs.
 - [[01-data/Leaching Dataset Intake|Leaching Dataset Intake]]: Verified literature measurements, quarantine status, and pretraining coverage.
 - [[01-data/Mini Project Evidence Register|Mini Project Evidence Register]]: Evidence from the college mini-project files and generated reports.
 
