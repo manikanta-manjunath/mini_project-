@@ -1,4 +1,8 @@
 <div align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-animated-dark.svg"><img src="assets/logo-animated-light.svg" alt="Animated Li-Recovery ML battery recycling logo" width="120"></picture>
+</div>
+
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
     <img src="assets/header-light.svg" alt="ML-Based Lithium-Ion Battery Recycling Recovery Prediction System" width="100%">
@@ -40,7 +44,18 @@ The project compares five regression models that estimate metal recovery (0–10
 | SVR | An RBF kernel regressor that fits a nonlinear function with an error tolerance. |
 | KRR | A regularized kernel regressor. Its training kernel requires quadratic memory in the row count. |
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-data-verification-dark.svg"><img src="assets/section-title-data-verification-light.svg" alt="Data Verification section" width="100%"></picture>
+
 ## Data verification
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/verification-scan-dark.svg"><img src="assets/verification-scan-light.svg" alt="Decorative verification scan" width="100%"></picture>
+
+| Current audit status | Count |
+|---|---:|
+| PASS | 4 |
+| CAUTION | 6 |
+| FAIL | 1 |
+| SKIP | 0 |
 
 The verifier checks dataset structure, preprocessing, leakage, grouped splits,
 provenance, and saved model results. A real hash or filename mismatch remains a
@@ -88,6 +103,8 @@ Each local run also produces:
 - `docs/verification_report.html` (self-contained, with embedded plots)
 - [dataset card](DATA_CARD.md)
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-repository-structure-dark.svg"><img src="assets/section-title-repository-structure-light.svg" alt="Repository Structure section" width="100%"></picture>
+
 ### Repository layout
 
 ```text
@@ -116,6 +133,8 @@ Each local run also produces:
 └── .github/workflows/verify.yml
 ```
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-how-to-run-dark.svg"><img src="assets/section-title-how-to-run-light.svg" alt="How to Run section" width="100%"></picture>
+
 ### How to reproduce
 
 1. Clone the repository and create an isolated Python environment.
@@ -123,6 +142,8 @@ Each local run also produces:
 3. Place the separately supplied `data/` and `artifacts/` bundles at the repository root. Their relative paths must match the defaults at the top of `src/verify_data.py`.
 4. Run `make test`, then `make verify`.
 5. Review the JSON scoreboard and Markdown/HTML reports. A non-zero verification exit is expected while a genuine `FAIL` remains. Resolve the source evidence before changing that result.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-known-limitations-dark.svg"><img src="assets/section-title-known-limitations-light.svg" alt="Known Limitations section" width="100%"></picture>
 
 ### Known limitations
 
@@ -170,6 +191,8 @@ python -m src.predict artifacts/first-comparison/random_forest/Li/model.joblib d
 Use trusted model artifacts and input units that match training. Predictions are clipped to 0–100%. The current inference command checks required columns. It does not estimate uncertainty or detect extrapolation. Validate predictions against experiments before using them in chemical operations.
 
 Each candidate gets its own results folder and ZIP archive, such as `random_forest/` and `random_forest.zip`. The archive includes the algorithm's metrics and run manifest. Each metal has its own subfolder containing `model.joblib`, `predictions.csv`, `actual_vs_predicted.png`, and `residuals.png`. The top-level `run.json` keeps the combined comparison and median baseline metrics.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-model-results-dark.svg"><img src="assets/section-title-model-results-light.svg" alt="Model Results section" width="100%"></picture>
 
 ## Exploratory results
 
@@ -229,6 +252,8 @@ above apply when predicting for a new study.
   <img src="assets/divider-light.svg" alt="Section divider" width="100%">
 </picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-overview-dark.svg"><img src="assets/section-title-overview-light.svg" alt="Overview section" width="100%"></picture>
+
 ## Overview
 
 <picture>
@@ -258,6 +283,8 @@ above apply when predicting for a new study.
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
   <img src="assets/divider-light.svg" alt="Section divider" width="100%">
 </picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-datasets-dark.svg"><img src="assets/section-title-datasets-light.svg" alt="Datasets section" width="100%"></picture>
 
 ## Datasets
 
@@ -302,30 +329,44 @@ from the shared predictors because their source bases are not proven equivalent.
   <img src="assets/divider-light.svg" alt="Team underline" width="100%">
 </picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-presented-by-dark.svg"><img src="assets/section-title-presented-by-light.svg" alt="Presented by section" width="100%"></picture>
+
 ### Presented by
 
 <table align="center">
   <tr>
     <td align="center" width="25%">
+      <!-- Original static placeholder retained for additive-only history.
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Janya Shree Preetham" width="90"></picture><br>
+      -->
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-janya-shree-preetham-dark.svg"><img src="assets/avatar-janya-shree-preetham-light.svg" alt="Animated contributor frame for Janya Shree Preetham" width="180"></picture><br>
       <strong>Janya Shree Preetham</strong><br>
       1GA24CI123<br>
       Role: TBD
     </td>
     <td align="center" width="25%">
+      <!-- Original static placeholder retained for additive-only history.
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Shravani T" width="90"></picture><br>
+      -->
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-shravani-t-dark.svg"><img src="assets/avatar-shravani-t-light.svg" alt="Animated contributor frame for Shravani T" width="180"></picture><br>
       <strong>Shravani T</strong><br>
       1GA24CI098<br>
       Role: TBD
     </td>
     <td align="center" width="25%">
+      <!-- Original static placeholder retained for additive-only history.
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Manikanta M" width="90"></picture><br>
+      -->
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-manikanta-m-dark.svg"><img src="assets/avatar-manikanta-m-light.svg" alt="Animated contributor frame for Manikanta M" width="180"></picture><br>
       <strong>Manikanta M</strong><br>
       1GA24CI069<br>
       Role: TBD
     </td>
     <td align="center" width="25%">
+      <!-- Original static placeholder retained for additive-only history.
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Lokesh L K" width="90"></picture><br>
+      -->
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-lokesh-l-k-dark.svg"><img src="assets/avatar-lokesh-l-k-light.svg" alt="Animated contributor frame for Lokesh L K" width="180"></picture><br>
       <strong>Lokesh L K</strong><br>
       1GA25CI405<br>
       Role: TBD
@@ -333,17 +374,25 @@ from the shared predictors because their source bases are not proven equivalent.
   </tr>
 </table>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-title-under-the-guidance-dark.svg"><img src="assets/section-title-under-the-guidance-light.svg" alt="Under the guidance of section" width="100%"></picture>
+
 ### Under the guidance of
 
 <table align="center">
   <tr>
     <td align="center" width="50%">
+      <!-- Original static-size monogram retained for additive-only history.
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monogram-SS.svg"><img src="assets/monogram-SS-light.svg" alt="SS monogram" width="90"></picture><br>
+      -->
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monogram-SS.svg"><img src="assets/monogram-SS-light.svg" alt="Animated guidance frame for Dr. Samiksha Shukla" width="180"></picture><br>
       <strong>Dr. Samiksha Shukla</strong><br>
       Professor, CSE (AI &amp; ML)
     </td>
     <td align="center" width="50%">
+      <!-- Original static-size monogram retained for additive-only history.
       <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monogram-RPN.svg"><img src="assets/monogram-RPN-light.svg" alt="RPN monogram" width="90"></picture><br>
+      -->
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monogram-RPN.svg"><img src="assets/monogram-RPN-light.svg" alt="Animated guidance frame for Dr. Remya P. Naryanan" width="180"></picture><br>
       <strong>Dr. Remya P. Naryanan</strong><br>
       Professor, Science and Humanities
     </td>
