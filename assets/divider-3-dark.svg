@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="24" viewBox="0 0 1280 24" role="img">
+  <title>Animated dark dotted divider</title><desc>A dotted HUD line with a slow travelling yellow signal. Motion stops for reduced-motion viewers.</desc>
+  <style>.motion{display:none}@media (prefers-reduced-motion:no-preference){.motion{display:inline}.signal{animation:travel 7s cubic-bezier(.77,0,.175,1) infinite}@keyframes travel{0%,100%{transform:translateX(0);opacity:0}10%,90%{opacity:1}96%{transform:translateX(1216px);opacity:0}}}</style>
+  <rect width="1280" height="24" fill="#03071e"/><path d="M24 12H1256" stroke="#a10efd" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 18"/><circle class="signal motion" cx="32" cy="12" r="6" fill="#fafa0f"/>
+</svg>

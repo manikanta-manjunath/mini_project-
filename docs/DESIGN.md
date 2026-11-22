@@ -127,3 +127,49 @@ inkscape assets/header-dark.svg \
   --export-type=png \
   --export-filename=/tmp/header-dark.png
 ```
+
+## Landing-page additions
+
+Five scene dividers separate the new README sections without replacing the
+existing section artwork.
+
+| Asset | Motion | Loop |
+|---|---|---:|
+| divider-1-*.svg | Gradient wave with a travelling spark | 6 s |
+| divider-2-*.svg | Neon pulse moving along a guide line | 5 s |
+| divider-3-*.svg | Dotted HUD signal | 7 s |
+| divider-4-*.svg | Centered gradient bar with a restrained scale pulse | 6 s |
+| divider-5-*.svg | Five-color palette bar with a travelling highlight | 8 s |
+| progress-bar-*.svg | Signal crossing the two completed roadmap stages | 6 s |
+| footer-fallback-*.svg | Slow wave drift behind the local footer title | 12 s |
+
+The moving layers use transform and opacity. Each SVG shows a complete static
+frame by default and enables motion only inside the no-preference media query.
+To edit one, keep its viewBox and static layer intact, then adjust the motion
+class or keyframes without changing the reduced-motion frame.
+
+## External image fallbacks
+
+The footer uses capsule-render as a decorative hosted image. Its alt text keeps
+the call to action readable when the service is unavailable, and the README
+includes footer-fallback-dark.svg and footer-fallback-light.svg in a local
+fallback panel. Tech-stack badges also carry complete alt text and a plain-text
+fallback below the images.
+
+The existing local animated header remains the README hero. A second capsule
+hero and hosted typing banner were not added because the README already has the
+same content and the additive-only rule forbids duplicate sections.
+
+## Media placeholders
+
+The assets/placeholders folder contains labelled local frames for media that
+has not been recorded yet:
+
+- demo.svg for the project demo GIF;
+- feature-preview-1.svg through feature-preview-3.svg for the feature carousel;
+- architecture.svg for the animated architecture GIF; and
+- screenshots.svg for future workflow and report screenshots.
+
+Replace a placeholder only after the corresponding media exists. Keep the same
+path or update every README reference, add useful alt text, and avoid autoplay
+that flashes more than three times per second.

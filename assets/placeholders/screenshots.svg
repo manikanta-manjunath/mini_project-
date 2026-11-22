@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img">
+  <title>Project screenshots placeholder</title><desc>A labelled local placeholder for future screenshots from the project workflow and reports.</desc>
+  <rect width="640" height="360" rx="26" fill="#03071e"/><g fill="none" stroke-width="4"><rect x="54" y="64" width="238" height="178" rx="14" stroke="#3b0ed1"/><rect x="348" y="64" width="238" height="178" rx="14" stroke="#a10efd"/><path d="M82 202 138 132l52 42 58-78" stroke="#ffaa00"/><path d="M378 202h42v-54h42v54h42v-96h42v96h42" stroke="#fafa0f"/></g><text x="320" y="292" text-anchor="middle" fill="#fafa0f" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="22" font-weight="700">SCREENSHOTS · TBD</text>
+</svg>
