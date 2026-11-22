@@ -1,5 +1,7 @@
 # Lithium-ion battery leaching recovery prediction
 
+[![Data verification](https://github.com/manikanta-manjunath/mini_project-/actions/workflows/verify.yml/badge.svg)](https://github.com/manikanta-manjunath/mini_project-/actions/workflows/verify.yml)
+
 The project compares five regression models that estimate metal recovery (0–100%) from feed chemistry and leaching conditions. Exploratory evaluations cover Li, Co, Ni, and Mn. See the [student learning guide](documentation/student-guide/README.md) or [project documentation](documentation/index.md).
 
 | Candidate | What it learns |
@@ -9,6 +11,98 @@ The project compares five regression models that estimate metal recovery (0–10
 | Artificial Neural Network (ANN) | Learns nonlinear relationships with a multilayer perceptron. |
 | SVR | An RBF kernel regressor that fits a nonlinear function with an error tolerance. |
 | KRR | A regularized kernel regressor. Its training kernel requires quadratic memory in the row count. |
+
+## Data verification
+
+The verifier checks dataset structure, preprocessing, leakage, grouped splits,
+provenance, and saved model results. A real hash or filename mismatch remains a
+`FAIL`. When the separately supplied, Git-ignored data are unavailable in public
+CI, the affected checks report `SKIP` instead of pretending they ran.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m src.verify_data --out outputs/verification
+```
+
+Use `--fast` for CI or a shorter local run. Use `--config path/to/config.json` to
+override paths or expected shapes without editing the verifier.
+
+| Check | What it proves |
+|---:|---|
+| 1 | Raw, cleaned, preprocessed, reagent, combined, and context-table shapes and schemas match the configured contract. |
+| 2 | Missing values and duplicate removals are visible before and after preprocessing; Paper 18 preserves 116 missing peroxide values. |
+| 3 | Measured targets remain on the 0–100 scale and structural target blanks are not imputed. |
+| 4 | Approved features exclude targets/identifiers, preprocessing is fit on training rows only, and split/near-duplicate leakage is measured. |
+| 5 | IQR outliers are flagged for source review rather than silently removed. |
+| 6 | Cross-source ranges and KS/Wasserstein distribution shifts are quantified. |
+| 7 | Paper-specific feature/target correlations and their differences are visualized. |
+| 8 | Saved group splits have zero row/group overlap and complete leave-one-group-out coverage. |
+| 9 | SHA-256 hashes, seeds, filenames, manifests, and the 116-cell legacy Paper 18 difference are checked. |
+| 10 | Numeric/categorical preprocessing and target scaling have the expected train-fold statistics. |
+| 11 | Saved grouped predictions produce model metrics, parity/residual plots, group errors, and held-out permutation importance. |
+
+![Training-only leakage proof](documentation/assets/data-verification/04_leakage_proof.png)
+
+![Missingness before and after preprocessing](documentation/assets/data-verification/02_missingness_before_after.png)
+
+![Paper-specific correlation heatmaps](documentation/assets/data-verification/07a_feature_target_correlations.png)
+
+![Cross-source distribution shift](documentation/assets/data-verification/06_distribution_shift.png)
+
+The checked-in report and figures are available in the
+[data verification documentation](documentation/01-data/Data%20Verification%20Report.md).
+Each local run also produces:
+
+- `outputs/verification/verification_summary.json`
+- `outputs/verification/verification_report.md`
+- `outputs/verification/plots/*.png`
+- `docs/verification_report.html` (self-contained, with embedded plots)
+- [dataset card](DATA_CARD.md)
+
+### Repository layout
+
+```text
+.
+├── DATA_CARD.md
+├── Makefile
+├── data/                         # separately supplied; Git-ignored
+├── artifacts/                    # saved local model evidence; Git-ignored
+├── docs/
+│   └── verification_report.html
+├── documentation/
+│   ├── 01-data/Data Verification Report.md
+│   └── assets/data-verification/
+├── outputs/
+│   └── verification/
+│       ├── plots/
+│       ├── verification_report.md
+│       └── verification_summary.json
+├── src/
+│   ├── verify_data.py
+│   ├── prepare_experiments.py
+│   ├── train.py
+│   └── models/
+├── tests/
+│   └── test_verification.py
+└── .github/workflows/verify.yml
+```
+
+### How to reproduce
+
+1. Clone the repository and create an isolated Python environment.
+2. Install the exact versions in `requirements.txt`.
+3. Place the separately supplied `data/` and `artifacts/` bundles at the repository root. Their relative paths must match the defaults at the top of `src/verify_data.py`.
+4. Run `make test`, then `make verify`.
+5. Review the JSON scoreboard and Markdown/HTML reports. A non-zero verification exit is expected while a genuine `FAIL` remains. Resolve the source evidence before changing that result.
+
+### Known limitations
+
+- Results are verified for exploratory comparison, not production claims.
+- Paper 01 and separate Paper 18 groups are partly feed-and-acid proxies rather than confirmed physical batches.
+- Possible cross-paper duplicate experiments remain unresolved because Paper 01 lacks complete row-level citations.
+- Source definitions and distributions differ, so the combined dataset is not treated as a homogeneous final training set.
+- No locked independent laboratory or external study set has been evaluated after model selection.
 
 ## Prepare your own dataset
 
