@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+  <title>SS guidance monogram on light background</title>
+  <desc>A yellow SS monogram centered in a purple circle.</desc>
+  <rect width="160" height="160" fill="#ffffff"/>
+  <circle cx="80" cy="80" r="62" fill="#6600a5" stroke="#3b0ed1" stroke-width="3"/>
+  <text x="80" y="96" text-anchor="middle" fill="#fafa0f" font-family="Georgia,'Times New Roman',serif" font-size="48" font-weight="700">SS</text>
+</svg>

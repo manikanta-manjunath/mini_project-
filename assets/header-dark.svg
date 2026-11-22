@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img">
+  <title>Dark project header for lithium-ion battery recovery prediction</title>
+  <desc>A near-black header with a battery recycling loop, project title, four metal nodes, and a technical grid.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#6600a5" stroke-width="1" opacity="0.22"/></pattern>
+    <radialGradient id="glow"><stop stop-color="#6600a5" stop-opacity="0.5"/><stop offset="1" stop-color="#03071e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3b0ed1"/><stop offset="0.55" stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient>
+  </defs>
+  <rect width="1280" height="300" rx="22" fill="#03071e"/>
+  <rect width="1280" height="300" rx="22" fill="url(#grid)"/>
+  <circle cx="170" cy="144" r="142" fill="url(#glow)"/>
+  <g transform="translate(38 19)">
+    <circle cx="125" cy="125" r="104" fill="none" stroke="#6600a5" stroke-width="2"/><circle cx="125" cy="125" r="92" fill="none" stroke="#3b0ed1"/>
+    <g fill="none" stroke="url(#line)" stroke-width="8" stroke-linecap="round"><path d="M70 48a90 90 0 0 1 105-2"/><path d="M207 94a90 90 0 0 1-38 101"/><path d="M113 214a90 90 0 0 1-78-82"/></g>
+    <g fill="none" stroke-linejoin="round" stroke-width="18"><path d="m125 66 60 35v68" stroke="#3b0ed1"/><path d="m185 169-60 35-60-35" stroke="#6600a5"/><path d="M65 169v-68l60-35" stroke="#a10efd"/></g>
+    <path d="m125 82 43 25v50l-43 25-43-25v-50Z" fill="#03071e" stroke="#ffffff" stroke-width="2"/>
+    <rect x="104" y="112" width="42" height="30" rx="4" fill="none" stroke="#ffffff" stroke-width="4"/><rect x="146" y="120" width="6" height="14" fill="#ffffff"/><path d="M115 127h20m-10-10v20" stroke="#fafa0f" stroke-width="3"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" text-anchor="middle"><circle cx="125" cy="25" r="15" fill="#3b0ed1"/><text x="125" y="29" fill="#ffffff">Li</text><circle cx="225" cy="116" r="15" fill="#6600a5"/><text x="225" y="120" fill="#ffffff">Co</text><circle cx="158" cy="230" r="15" fill="#a10efd"/><text x="158" y="234" fill="#ffffff">Ni</text><circle cx="28" cy="174" r="15" fill="#6600a5"/><text x="28" y="178" fill="#ffffff">Mn</text></g>
+  </g>
+  <text x="330" y="102" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="700">ML-Based Lithium-Ion Battery</text>
+  <text x="330" y="158" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="700">Recycling Recovery Prediction System</text>
+  <text x="334" y="208" fill="#f4f1fb" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19">Predicting Li, Co, Ni and Mn recovery from leaching conditions</text>
+  <rect x="330" y="238" width="885" height="4" rx="2" fill="url(#line)"/>
+  <path d="m1055 231 7 7-7 7-7-7Z" fill="#fafa0f"/>
+</svg>
