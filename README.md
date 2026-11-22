@@ -1,3 +1,31 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" alt="ML-Based Lithium-Ion Battery Recycling Recovery Prediction System" width="100%">
+  </picture>
+  <br>
+  <img src="https://img.shields.io/badge/Python-3.14-3b0ed1?style=flat-square&amp;labelColor=03071e" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/scikit--learn-1.9.1-6600a5?style=flat-square&amp;labelColor=03071e" alt="scikit-learn 1.9.1">
+  <img src="https://img.shields.io/badge/license-not%20specified-6600a5?style=flat-square&amp;labelColor=03071e" alt="License not specified">
+  <img src="https://img.shields.io/badge/verification-exploratory-ffaa00?style=flat-square&amp;labelColor=03071e" alt="Verification exploratory">
+  <a href="https://github.com/manikanta-manjunath/mini_project-/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/manikanta-manjunath/mini_project-/verify.yml?style=flat-square&amp;label=CI&amp;labelColor=03071e&amp;color=3b0ed1" alt="Data verification CI"></a>
+  <img src="https://img.shields.io/badge/targets-Li%20Co%20Ni%20Mn-3b0ed1?style=flat-square&amp;labelColor=03071e" alt="Targets Li Co Ni Mn">
+  <img src="https://img.shields.io/badge/seed-42-6600a5?style=flat-square&amp;labelColor=03071e" alt="Random seed 42">
+  <br><br>
+  <a href="#overview">Overview</a> ·
+  <a href="#datasets">Data</a> ·
+  <a href="#data-verification">Verification</a> ·
+  <a href="#exploratory-results">Results</a> ·
+  <a href="#how-to-reproduce">Run</a> ·
+  <a href="#known-limitations">Limitations</a> ·
+  <a href="#team">Team</a>
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Section divider" width="100%">
+</picture>
+
 # Lithium-ion battery leaching recovery prediction
 
 [![Data verification](https://github.com/manikanta-manjunath/mini_project-/actions/workflows/verify.yml/badge.svg)](https://github.com/manikanta-manjunath/mini_project-/actions/workflows/verify.yml)
@@ -195,3 +223,134 @@ Use `run.json` to match the known study to its model directory. For example,
 predicts lithium for acetic acid settings in study 11. These scores apply to
 held-out settings within the six measured studies. The study-holdout results
 above apply when predicting for a new study.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Section divider" width="100%">
+</picture>
+
+## Overview
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Overview underline" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/elements-dark.svg">
+  <img src="assets/elements-light.svg" alt="Lithium, cobalt, nickel, and manganese prediction targets" width="100%">
+</picture>
+
+| Project item | Description |
+|---|---|
+| Goal | Predict the percentage recovery of Li, Co, Ni, and Mn from feed composition and leaching conditions. |
+| Task | Multi-target regression with measured outputs on a 0–100% scale. |
+| Targets | `recovery_Li_pct`, `recovery_Co_pct`, `recovery_Ni_pct`, `recovery_Mn_pct` |
+| Models | Random Forest, Gradient Boosting, ANN, SVR, Kernel Ridge, and a median baseline. |
+| Metrics | MAE, RMSE, R², and the percentage of predictions within ±10 recovery points. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <img src="assets/flow-light.svg" alt="Prediction flow from spent battery feed and leaching conditions to recovery percentage" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Section divider" width="100%">
+</picture>
+
+## Datasets
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Datasets underline" width="100%">
+</picture>
+
+| Dataset | Model-ready shape | Contribution | Current use |
+|---|---:|---|---|
+| Paper 01, Nogueira 2026 | 907 × 16 | Wide experiments with four metal-recovery targets, feed properties, and leaching conditions. | Paper-specific exploratory training and grouped evaluation. |
+| Paper 18, Ren 2025 | 4,315 × 17 | Long-form organic-acid observations with one measured metal per row. | Paper-specific exploratory training with structural target blanks preserved. |
+| Reagent literature | 106 × 13 | Citation-grouped reagent observations and reagent properties. | Reagent-only grouped evaluation and a shared exploratory feature source. |
+| Shared combined dataset | 5,224 × 13 | Acid-matched Paper 01, Paper 18, and reagent observations in one long-form schema. | Exploratory leave-one-group-out comparison; not a homogeneous production dataset. |
+
+```mermaid
+flowchart LR
+    P1R[Paper 01 raw<br/>913 × 21] --> P1C[cleaned<br/>908 × 33] --> P1P[preprocessed<br/>907 × 16]
+    P18R[Paper 18 raw<br/>4,356 × 19] --> P18C[cleaned<br/>4,356 × 28] --> P18P[preprocessed<br/>4,315 × 17]
+    RR[Reagent literature] --> RP[prepared<br/>106 × 13]
+    P1P --> CAT[Schema alignment and concatenation<br/>not a key-based join]
+    P18P --> CAT
+    RP --> CAT
+    CAT --> SHARED[Shared exploratory data<br/>5,224 × 13]
+```
+
+The shared table is assembled by reshaping Paper 01 to one observation per metal,
+aligning compatible fields, acid matching, removing documented duplicate metal
+observations, and concatenating rows. Peroxide and feed composition are excluded
+from the shared predictors because their source bases are not proven equivalent.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Section divider" width="100%">
+</picture>
+
+<a id="team"></a>
+## Team
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img src="assets/divider-light.svg" alt="Team underline" width="100%">
+</picture>
+
+### Presented by
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Janya Shree Preetham" width="90"></picture><br>
+      <strong>Janya Shree Preetham</strong><br>
+      1GA24CI123<br>
+      Role: TBD
+    </td>
+    <td align="center" width="25%">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Shravani T" width="90"></picture><br>
+      <strong>Shravani T</strong><br>
+      1GA24CI098<br>
+      Role: TBD
+    </td>
+    <td align="center" width="25%">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Manikanta M" width="90"></picture><br>
+      <strong>Manikanta M</strong><br>
+      1GA24CI069<br>
+      Role: TBD
+    </td>
+    <td align="center" width="25%">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/avatar-placeholder.svg"><img src="assets/avatar-placeholder-light.svg" alt="Avatar placeholder for Lokesh L K" width="90"></picture><br>
+      <strong>Lokesh L K</strong><br>
+      1GA25CI405<br>
+      Role: TBD
+    </td>
+  </tr>
+</table>
+
+### Under the guidance of
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monogram-SS.svg"><img src="assets/monogram-SS-light.svg" alt="SS monogram" width="90"></picture><br>
+      <strong>Dr. Samiksha Shukla</strong><br>
+      Professor, CSE (AI &amp; ML)
+    </td>
+    <td align="center" width="50%">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/monogram-RPN.svg"><img src="assets/monogram-RPN-light.svg" alt="RPN monogram" width="90"></picture><br>
+      <strong>Dr. Remya P. Naryanan</strong><br>
+      Professor, Science and Humanities
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+  <strong>B.E. CSE (AI &amp; ML), Global Academy of Technology, Bengaluru</strong><br><br>
+  Acknowledgements: source papers (Nogueira 2026, Ren 2025) and the reagent-literature studies used for this project.
+</div>

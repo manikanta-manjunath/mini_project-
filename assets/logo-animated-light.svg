@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+  <title>Animated Li-Recovery ML logo</title>
+  <desc>A light battery recycling logo whose outer recycling ring turns once every twenty seconds unless reduced motion is preferred.</desc>
+  <style>.still-ring{display:none}@media (prefers-reduced-motion:reduce){.motion-ring{display:none}.still-ring{display:inline}}</style>
+  <defs><radialGradient id="glow"><stop stop-color="#f4f1fb"/><stop offset="1" stop-color="#ffffff"/></radialGradient><linearGradient id="cycle"><stop stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient></defs>
+  <rect width="512" height="512" rx="38" fill="#ffffff"/><circle cx="256" cy="210" r="210" fill="url(#glow)"/>
+  <g class="motion-ring" transform-origin="256px 210px"><animateTransform attributeName="transform" type="rotate" from="0 256 210" to="360 256 210" dur="20s" repeatCount="indefinite"/><circle cx="256" cy="210" r="174" fill="none" stroke="#6600a5" stroke-width="2"/><g fill="none" stroke="url(#cycle)" stroke-width="12" stroke-linecap="round"><path d="M165 70A156 156 0 0 1 342 65"/><path d="M417 161a156 156 0 0 1-70 166"/><path d="M246 367A156 156 0 0 1 95 224"/></g><g fill="#ffaa00"><path d="m350 65-23-14 4 27Z"/><path d="m347 327 27-4-18-21Z"/><path d="m95 224-8 26 27-9Z"/></g></g>
+  <g class="still-ring"><circle cx="256" cy="210" r="174" fill="none" stroke="#6600a5" stroke-width="2"/><g fill="none" stroke="url(#cycle)" stroke-width="12" stroke-linecap="round"><path d="M165 70A156 156 0 0 1 342 65"/><path d="M417 161a156 156 0 0 1-70 166"/><path d="M246 367A156 156 0 0 1 95 224"/></g></g>
+  <g fill="none" stroke-width="28" stroke-linejoin="round"><path d="M256 104 352 160 352 272" stroke="#3b0ed1"/><path d="M352 272 256 328 160 272" stroke="#6600a5"/><path d="M160 272 160 160 256 104" stroke="#a10efd"/></g>
+  <path d="M256 127 330 170 330 256 256 299 182 256 182 170Z" fill="#ffffff" stroke="#03071e" stroke-width="3"/><rect x="214" y="177" width="84" height="62" rx="8" fill="none" stroke="#03071e" stroke-width="6"/><path d="M235 208h42M256 187v42" stroke="#6600a5" stroke-width="5"/>
+  <text x="256" y="452" text-anchor="middle" fill="#03071e" font-family="Georgia,'Times New Roman',serif" font-size="38" font-weight="700">Li-Recovery ML</text><path d="M166 466H346" stroke="#fafa0f" stroke-width="3"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="200" viewBox="0 0 1280 200" role="img">
+  <title>Battery recovery prediction flow on light background</title>
+  <desc>A four-step strip from spent battery feed through leaching conditions and an ML model to recovery percentage.</desc>
+  <defs><linearGradient id="arrow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3b0ed1"/><stop offset="0.5" stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient></defs>
+  <rect width="1280" height="200" rx="20" fill="#ffffff"/>
+  <g font-family="Georgia,'Times New Roman',serif" text-anchor="middle" fill="#03071e">
+    <g transform="translate(50 30)"><rect width="250" height="140" rx="16" fill="#f4f1fb" stroke="#3b0ed1" stroke-width="2"/><rect x="93" y="28" width="64" height="48" rx="6" fill="none" stroke="#3b0ed1" stroke-width="4"/><rect x="157" y="43" width="8" height="18" rx="2" fill="#3b0ed1"/><path d="m110 90 15-16 15 16" fill="none" stroke="#a10efd" stroke-width="4"/><text x="125" y="120" font-size="19">Spent battery feed</text></g>
+    <g transform="translate(360 30)"><rect width="250" height="140" rx="16" fill="#f4f1fb" stroke="#6600a5" stroke-width="2"/><path d="M103 25h44v10l-10 18v25a18 18 0 0 1-36 0V53L91 35V25h12" fill="none" stroke="#a10efd" stroke-width="4"/><path d="M103 67h34" stroke="#ffaa00" stroke-width="4"/><text x="125" y="120" font-size="19">Leaching conditions</text></g>
+    <g transform="translate(670 30)"><rect width="250" height="140" rx="16" fill="#f4f1fb" stroke="#a10efd" stroke-width="2"/><g fill="#a10efd"><circle cx="83" cy="45" r="7"/><circle cx="125" cy="34" r="7"/><circle cx="166" cy="48" r="7"/><circle cx="100" cy="75" r="7"/><circle cx="148" cy="78" r="7"/></g><g stroke="#6600a5" stroke-width="2"><path d="m83 45 42-11 41 14-66 27 48 3-65-33 17 30 25-41 23 44 18-30"/></g><text x="125" y="120" font-size="19">ML model</text></g>
+    <g transform="translate(980 30)"><rect width="250" height="140" rx="16" fill="#f4f1fb" stroke="#ffaa00" stroke-width="2"/><path d="M78 82a48 48 0 1 1 94 0" fill="none" stroke="url(#arrow)" stroke-width="8"/><path d="m125 78 28-28" stroke="#03071e" stroke-width="4"/><circle cx="125" cy="78" r="6" fill="#fafa0f"/><text x="125" y="120" font-size="19">Recovery %</text></g>
+  </g>
+  <g fill="none" stroke="url(#arrow)" stroke-width="4"><path d="M310 100h38l-10-8m10 8-10 8"/><path d="M620 100h38l-10-8m10 8-10 8"/><path d="M930 100h38l-10-8m10 8-10 8"/></g>
+</svg>

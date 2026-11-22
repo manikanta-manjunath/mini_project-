@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="140" viewBox="0 0 1280 140" role="img">
+  <title>Li Co Ni Mn target elements on light background</title>
+  <desc>Four periodic-table tiles for lithium, cobalt, nickel and manganese joined by a thin neural line.</desc>
+  <defs>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#3b0ed1"/><stop offset="0.5" stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="140" rx="18" fill="#ffffff"/>
+  <path d="M190 70H1090" stroke="url(#wire)" stroke-width="2" opacity="0.7"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" text-anchor="middle">
+    <g transform="translate(170 14)"><rect width="180" height="112" rx="12" fill="#f4f1fb" stroke="#3b0ed1" stroke-width="2"/><text x="22" y="24" fill="#03071e" font-size="13">3</text><text x="90" y="67" fill="#03071e" font-size="42" font-weight="700">Li</text><text x="90" y="94" fill="#03071e" font-size="14">Lithium</text></g>
+    <g transform="translate(390 14)"><rect width="180" height="112" rx="12" fill="#f4f1fb" stroke="#6600a5" stroke-width="2"/><text x="22" y="24" fill="#03071e" font-size="13">27</text><text x="90" y="67" fill="#03071e" font-size="42" font-weight="700">Co</text><text x="90" y="94" fill="#03071e" font-size="14">Cobalt</text></g>
+    <g transform="translate(610 14)"><rect width="180" height="112" rx="12" fill="#f4f1fb" stroke="#a10efd" stroke-width="2"/><text x="22" y="24" fill="#03071e" font-size="13">28</text><text x="90" y="67" fill="#03071e" font-size="42" font-weight="700">Ni</text><text x="90" y="94" fill="#03071e" font-size="14">Nickel</text></g>
+    <g transform="translate(830 14)"><rect width="180" height="112" rx="12" fill="#f4f1fb" stroke="#ffaa00" stroke-width="2"/><text x="22" y="24" fill="#03071e" font-size="13">25</text><text x="90" y="67" fill="#03071e" font-size="42" font-weight="700">Mn</text><text x="90" y="94" fill="#03071e" font-size="14">Manganese</text><circle cx="160" cy="18" r="4" fill="#fafa0f"/></g>
+  </g>
+</svg>
