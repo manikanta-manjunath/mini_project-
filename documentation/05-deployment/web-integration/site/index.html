@@ -24,10 +24,11 @@
         <a href="#approach">Approach</a>
         <a href="#studies">Studies</a>
         <a href="#models">Models</a>
+        <a href="#predict">Prediction Lab</a>
         <a href="#process">Process</a>
         <a href="#project">Project</a>
       </nav>
-      <a class="header-link" href="#contact">Project notes <span aria-hidden="true">↗</span></a>
+      <a class="header-link" href="#predict">Live Predict <span aria-hidden="true">↘</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
         <span></span><span></span>
       </button>
@@ -37,6 +38,7 @@
       <a href="#approach">Approach</a>
       <a href="#studies">Studies</a>
       <a href="#models">Models</a>
+      <a href="#predict">Prediction Lab</a>
       <a href="#process">Process</a>
       <a href="#project">Project</a>
       <a href="#contact">Project notes</a>
@@ -52,7 +54,7 @@
           <h1 id="hero-title">The next life<br>of battery metals<br><em>starts with evidence</em></h1>
           <p class="hero-intro">A closer look at how feed chemistry and leaching conditions shape the recovery of critical metals.</p>
           <div class="hero-actions">
-            <a class="button button-light" href="#approach">Explore the project <span aria-hidden="true">↘</span></a>
+            <a class="button button-light" href="#predict">Run Live Prediction <span aria-hidden="true">↘</span></a>
             <a class="text-link" href="#models">View model results <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -175,8 +177,168 @@
         <a class="under-link" href="../../../02-modeling/Exploratory%20Model%20Results.md">Read the complete comparison <span aria-hidden="true">↗</span></a>
       </section>
 
+      <section class="prediction-lab section-pad" id="predict" aria-labelledby="predict-title">
+        <div class="section-kicker"><span>07 / Live Model Inference</span><span>FastAPI Backend · Verified Pipelines</span></div>
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">Interactive Prediction Lab</p>
+            <h2 id="predict-title">Estimate metal recovery<br>from <em>process parameters</em></h2>
+          </div>
+          <p>Query calibrated regression pipelines with custom hydrometallurgical leaching inputs and retrieve validated recovery percentages in real time.</p>
+        </div>
+
+        <div class="predict-grid">
+          <!-- Left Column: Input Form -->
+          <div class="predict-form-container">
+            <div class="predict-tabs-bar">
+              <span class="predict-metal-label">Select Target Metal</span>
+              <div class="metal-selector-tabs" role="tablist" aria-label="Select Target Metal">
+                <button type="button" class="metal-tab is-active" data-metal="Li">Li (Lithium)</button>
+                <button type="button" class="metal-tab" data-metal="Co">Co (Cobalt)</button>
+                <button type="button" class="metal-tab" data-metal="Ni">Ni (Nickel)</button>
+                <button type="button" class="metal-tab" data-metal="Mn">Mn (Manganese)</button>
+              </div>
+            </div>
+
+            <form id="prediction-form" class="predict-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="input-model-version">Model Version <span class="label-badge">Verified</span></label>
+                  <select id="input-model-version" name="model_version" class="form-control">
+                    <!-- Populated dynamically via /api/v1/models -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="input-acid-name">Acid Type <span class="unit-tag">leachant</span></label>
+                  <select id="input-acid-name" name="acid_name" class="form-control" required>
+                    <option value="HCl" selected>HCl (Hydrochloric acid)</option>
+                    <option value="H2SO4">H₂SO₄ (Sulfuric acid)</option>
+                    <option value="HNO3">HNO₃ (Nitric acid)</option>
+                    <option value="Citric_acid">Citric acid (Organic)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="input-temperature">Temperature <span class="unit-tag">°C</span></label>
+                  <input type="number" id="input-temperature" name="temperature_C" class="form-control" value="80.0" min="20.0" max="100.0" step="0.5" required>
+                  <span class="field-hint">Range: 20.0 – 100.0 °C</span>
+                  <span class="field-error" id="error-temperature_C"></span>
+                </div>
+                <div class="form-group">
+                  <label for="input-time">Reaction Time <span class="unit-tag">min</span></label>
+                  <input type="number" id="input-time" name="reaction_time_min" class="form-control" value="60.0" min="10.0" max="300.0" step="1" required>
+                  <span class="field-hint">Range: 10 – 300 min</span>
+                  <span class="field-error" id="error-reaction_time_min"></span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="input-acid-conc">Acid Concentration <span class="unit-tag">mol/L</span></label>
+                  <input type="number" id="input-acid-conc" name="acid_concentration_mol_L" class="form-control" value="2.0" min="0.2" max="5.0" step="0.1" required>
+                  <span class="field-hint">Range: 0.2 – 5.0 mol/L</span>
+                  <span class="field-error" id="error-acid_concentration_mol_L"></span>
+                </div>
+                <div class="form-group">
+                  <label for="input-h2o2">H₂O₂ Concentration <span class="unit-tag">vol%</span></label>
+                  <input type="number" id="input-h2o2" name="h2o2_concentration_vol_pct" class="form-control" value="0.0" min="0.0" max="10.0" step="0.5">
+                  <span class="field-hint">Range: 0.0 – 10.0 vol%</span>
+                  <span class="field-error" id="error-h2o2_concentration_vol_pct"></span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="input-sl-ratio">Solid-to-Liquid Ratio <span class="unit-tag">g/L</span></label>
+                  <input type="number" id="input-sl-ratio" name="solid_to_liquid_ratio_g_L" class="form-control" value="50.0" min="5.0" max="150.0" step="1">
+                  <span class="field-hint">Range: 5.0 – 150.0 g/L</span>
+                  <span class="field-error" id="error-solid_to_liquid_ratio_g_L"></span>
+                </div>
+                <div class="form-group">
+                  <label for="input-chemistry">Feed Chemistry <span class="unit-tag">cathode</span></label>
+                  <select id="input-chemistry" name="battery_chemistry" class="form-control">
+                    <option value="NMC" selected>NMC (Nickel Manganese Cobalt)</option>
+                    <option value="LCO">LCO (Lithium Cobalt Oxide)</option>
+                    <option value="LFP">LFP (Lithium Iron Phosphate)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-submit-prediction" class="button button-light">
+                  <span id="btn-text">Run Recovery Prediction</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <span id="status-indicator" class="status-indicator"></span>
+              </div>
+              <div id="general-error" class="general-error" hidden></div>
+            </form>
+          </div>
+
+          <!-- Right Column: Results & History -->
+          <div class="predict-result-container">
+            <div class="result-card" id="prediction-result-panel">
+              <div class="result-header">
+                <span class="result-status-badge" id="result-status-badge">Awaiting Input</span>
+                <span class="result-timestamp" id="result-timestamp">Ready</span>
+              </div>
+              <div class="recovery-meter-wrap">
+                <div class="recovery-number">
+                  <strong id="result-recovery-val">--</strong>
+                  <span class="pct-sign">%</span>
+                </div>
+                <div class="recovery-bar-track">
+                  <div class="recovery-bar-fill" id="result-meter-fill" style="width: 0%;"></div>
+                </div>
+                <span class="recovery-caption">Estimated Leaching Recovery</span>
+              </div>
+              <div class="result-meta-grid">
+                <div>
+                  <span class="meta-label">Target Metal</span>
+                  <strong class="meta-val" id="result-metal-val">--</strong>
+                </div>
+                <div>
+                  <span class="meta-label">Model Pipeline</span>
+                  <strong class="meta-val" id="result-model-val">--</strong>
+                </div>
+                <div class="grid-span-2">
+                  <span class="meta-label">Prediction Trace ID</span>
+                  <code class="meta-code" id="result-id-val">None</code>
+                </div>
+              </div>
+              <div id="result-warnings-panel" class="warnings-box" hidden></div>
+            </div>
+
+            <!-- Recent Queries History from DB -->
+            <div class="history-card">
+              <div class="history-header">
+                <h3>Recent Predictions (Database)</h3>
+                <button type="button" id="btn-refresh-history" class="text-link" style="font-size: 11px;">Refresh <span>↻</span></button>
+              </div>
+              <div class="history-table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>Metal</th>
+                      <th>Acid / Temp</th>
+                      <th>Predicted</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-table-body">
+                    <tr><td colspan="4" class="empty-state">No predictions recorded yet in this session.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="project section-pad" id="project" aria-labelledby="project-title">
-        <div class="section-kicker"><span>07 / About the work</span><span>Student research</span></div>
+        <div class="section-kicker"><span>08 / About the work</span><span>Student research</span></div>
         <div class="project-layout">
           <div class="project-copy"><p class="eyebrow">The project</p><h2 id="project-title">Useful predictions<br>begin with <em>honest limits</em></h2><p>This mini project studies whether machine-learning models can estimate the percentage of a metal leached from a battery feed using conditions recorded before the experiment.</p><p>It does not estimate final product purity, downstream recovery, or commercial plant performance. The current model results are a starting point for further validation.</p><a class="button button-outline" href="../../../00-project/Project%20Overview.md">Read the project overview <span aria-hidden="true">↗</span></a></div>
           <div class="project-visual"><div class="visual-topline"><span>Prediction boundary</span><span>01 / 01</span></div><div class="boundary-track"><span class="track-point point-input"></span><span class="track-segment"></span><span class="track-point point-model"></span><span class="track-segment"></span><span class="track-point point-output"></span></div><div class="boundary-labels"><span>Pre-leach<br>inputs</span><span>Fitted<br>pipeline</span><span>Recovery<br>estimate</span></div><div class="boundary-divider"></div><p>A predicted leaching percentage is not an isolated product yield. The measured target defines what the model can estimate.</p><span class="boundary-foot">Read the target definition before interpreting the value</span></div>

@@ -1,10 +1,28 @@
 .venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
 /data/
 /artifacts/
 /output/
 /documentation/01-data/Reagents Literature Records.csv
 *.joblib
+
+# Local environment and database files
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model artifacts
+*.joblib
+
+# Local asset cache
 /assets/_cache/

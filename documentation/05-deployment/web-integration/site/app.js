@@ -151,3 +151,290 @@ document.querySelectorAll(".process-item").forEach((item) => {
     item.querySelector(".summary-icon").textContent = item.open ? "−" : "+";
   });
 });
+
+/* ==========================================================================
+   Prediction Lab Interactive Controller (Web Integration)
+   ========================================================================== */
+const initPredictionLab = () => {
+  const apiBase = window.SITE_CONFIG?.apiPrefix || "/api/v1";
+  let activeMetal = "Li";
+  let registeredModels = [];
+
+  const defaultModels = {
+    Li: "rf-li-2026-11-15",
+    Co: "krr-co-v1",
+    Ni: "krr-ni-v1",
+    Mn: "krr-mn-v1"
+  };
+
+  const modelSelect = document.getElementById("input-model-version");
+  const predictionForm = document.getElementById("prediction-form");
+  const statusIndicator = document.getElementById("status-indicator");
+  const generalError = document.getElementById("general-error");
+  const submitBtn = document.getElementById("btn-submit-prediction");
+  const btnText = document.getElementById("btn-text");
+
+  const recoveryVal = document.getElementById("result-recovery-val");
+  const meterFill = document.getElementById("result-meter-fill");
+  const statusBadge = document.getElementById("result-status-badge");
+  const resultTimestamp = document.getElementById("result-timestamp");
+  const resultMetal = document.getElementById("result-metal-val");
+  const resultModel = document.getElementById("result-model-val");
+  const resultId = document.getElementById("result-id-val");
+  const warningsPanel = document.getElementById("result-warnings-panel");
+  const historyTableBody = document.getElementById("history-table-body");
+  const refreshHistoryBtn = document.getElementById("btn-refresh-history");
+
+  const updateModelDropdown = () => {
+    if (!modelSelect) return;
+    modelSelect.innerHTML = "";
+
+    const filtered = registeredModels.filter((m) => m.metal === activeMetal);
+    if (filtered.length > 0) {
+      filtered.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.model_version;
+        opt.textContent = `${m.model_version} (${m.algorithm})`;
+        modelSelect.appendChild(opt);
+      });
+    } else {
+      const defaultVer = defaultModels[activeMetal] || `krr-${activeMetal.toLowerCase()}-v1`;
+      const opt = document.createElement("option");
+      opt.value = defaultVer;
+      opt.textContent = `${defaultVer} (Pre-calibrated)`;
+      modelSelect.appendChild(opt);
+    }
+  };
+
+  const fetchModels = async () => {
+    try {
+      const res = await fetch(`${apiBase}/models`);
+      if (res.ok) {
+        registeredModels = await res.json();
+      }
+    } catch (err) {
+      console.warn("Backend API not reachable at runtime or offline; using local defaults.", err);
+    } finally {
+      updateModelDropdown();
+    }
+  };
+
+  const fetchHistory = async () => {
+    if (!historyTableBody) return;
+    try {
+      const res = await fetch(`${apiBase}/predictions?limit=6`);
+      if (res.ok) {
+        const records = await res.json();
+        if (records.length === 0) {
+          historyTableBody.innerHTML = `<tr><td colspan="4" class="empty-state">No predictions recorded yet in this session.</td></tr>`;
+          return;
+        }
+        historyTableBody.innerHTML = records.map((r) => {
+          const inp = r.inputs || {};
+          const timeStr = r.created_at ? new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : "Just now";
+          const acid = inp.acid_name || "Acid";
+          const temp = inp.temperature_C !== undefined ? `${inp.temperature_C}°C` : "";
+          return `
+            <tr>
+              <td><span class="metal-mark">${r.metal}</span></td>
+              <td>${acid} ${temp ? '· ' + temp : ''}</td>
+              <td class="numeric" style="color:var(--accent-light); font-weight:600;">${r.predicted_recovery_pct.toFixed(1)}%</td>
+              <td style="color:var(--muted);">${timeStr}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    } catch (err) {
+      console.warn("Could not query prediction history from database:", err);
+    }
+  };
+
+  // Metal selection tabs
+  document.querySelectorAll(".metal-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".metal-tab").forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+      activeMetal = tab.dataset.metal || "Li";
+      updateModelDropdown();
+    });
+  });
+
+  // History refresh button
+  if (refreshHistoryBtn) {
+    refreshHistoryBtn.addEventListener("click", () => fetchHistory());
+  }
+
+  // Clear errors helper
+  const clearErrors = () => {
+    if (generalError) {
+      generalError.hidden = true;
+      generalError.textContent = "";
+    }
+    document.querySelectorAll(".field-error").forEach((el) => {
+      el.textContent = "";
+    });
+    document.querySelectorAll(".form-control").forEach((el) => {
+      el.classList.remove("is-invalid");
+    });
+  };
+
+  // Handle Form Submission
+  if (predictionForm) {
+    predictionForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      // Read form data
+      const formData = new FormData(predictionForm);
+      const selectedModel = formData.get("model_version") || defaultModels[activeMetal];
+      const temperature = parseFloat(formData.get("temperature_C"));
+      const reactionTime = parseFloat(formData.get("reaction_time_min"));
+      const acidConc = parseFloat(formData.get("acid_concentration_mol_L"));
+      const acidName = formData.get("acid_name") || "HCl";
+      const h2o2 = parseFloat(formData.get("h2o2_concentration_vol_pct") || "0");
+      const slRatio = parseFloat(formData.get("solid_to_liquid_ratio_g_L") || "50");
+      const chemistry = formData.get("battery_chemistry") || "NMC";
+
+      // Client-side quick range checks
+      let hasClientError = false;
+      const checkRange = (val, min, max, fieldId, name) => {
+        if (isNaN(val) || val < min || val > max) {
+          const errEl = document.getElementById(`error-${fieldId}`);
+          if (errEl) errEl.textContent = `${name} must be between ${min} and ${max}.`;
+          const inputEl = document.getElementById(`input-${fieldId.replace(/_/g, "-")}`);
+          if (inputEl) inputEl.classList.add("is-invalid");
+          hasClientError = true;
+        }
+      };
+
+      checkRange(temperature, 20.0, 100.0, "temperature_C", "Temperature");
+      checkRange(reactionTime, 10.0, 300.0, "reaction_time_min", "Reaction Time");
+      checkRange(acidConc, 0.2, 5.0, "acid_concentration_mol_L", "Acid Concentration");
+      checkRange(h2o2, 0.0, 10.0, "h2o2_concentration_vol_pct", "H₂O₂ Concentration");
+      checkRange(slRatio, 5.0, 150.0, "solid_to_liquid_ratio_g_L", "Solid-to-Liquid Ratio");
+
+      if (hasClientError) {
+        return;
+      }
+
+      // Prepare request payload matching backend schemas
+      const payload = {
+        metal: activeMetal,
+        model_version: selectedModel,
+        inputs: {
+          temperature_C: temperature,
+          reaction_time_min: reactionTime,
+          acid_concentration_mol_L: acidConc,
+          acid_name: acidName,
+          h2o2_concentration_vol_pct: h2o2,
+          solid_to_liquid_ratio_g_L: slRatio,
+          battery_chemistry: chemistry
+        }
+      };
+
+      // Set loading UI state
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnText) btnText.textContent = "Calculating...";
+      if (statusIndicator) {
+        statusIndicator.className = "status-indicator loading";
+        statusIndicator.textContent = "Running model pipeline...";
+      }
+
+      try {
+        const response = await fetch(`${apiBase}/predictions`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Request-ID": `web-ui-${Date.now()}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Prediction succeeded
+          const pct = Number(data.predicted_recovery_pct);
+          if (recoveryVal) recoveryVal.textContent = pct.toFixed(1);
+          if (meterFill) meterFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+          if (statusBadge) {
+            statusBadge.className = "result-status-badge success";
+            statusBadge.textContent = "Prediction Complete";
+          }
+          if (resultTimestamp) {
+            resultTimestamp.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          }
+          if (resultMetal) resultMetal.textContent = data.metal;
+          if (resultModel) resultModel.textContent = data.model_version;
+          if (resultId) resultId.textContent = data.prediction_id;
+
+          // Warnings display
+          if (warningsPanel) {
+            if (data.warnings && data.warnings.length > 0) {
+              warningsPanel.hidden = false;
+              warningsPanel.innerHTML = `<strong>Model Warnings:</strong><br>${data.warnings.join("<br>")}`;
+            } else {
+              warningsPanel.hidden = true;
+              warningsPanel.innerHTML = "";
+            }
+          }
+
+          if (statusIndicator) {
+            statusIndicator.className = "status-indicator";
+            statusIndicator.textContent = "Saved to database.";
+          }
+
+          // Refresh prediction history
+          fetchHistory();
+        } else {
+          // Handle error response (422, 404, 500)
+          const errEnvelope = data.error || {};
+          const msg = errEnvelope.message || data.detail || "Prediction request could not be processed.";
+          if (generalError) {
+            generalError.hidden = false;
+            generalError.textContent = `Error: ${msg}`;
+          }
+
+          // Highlight any field-level issues
+          if (Array.isArray(errEnvelope.details)) {
+            errEnvelope.details.forEach((issue) => {
+              const fieldName = issue.field?.replace(/^inputs\./, "");
+              const errEl = document.getElementById(`error-${fieldName}`);
+              if (errEl) errEl.textContent = issue.issue || "Invalid value";
+            });
+          }
+
+          if (statusIndicator) {
+            statusIndicator.className = "status-indicator";
+            statusIndicator.textContent = "Failed.";
+          }
+        }
+      } catch (networkErr) {
+        if (generalError) {
+          generalError.hidden = false;
+          generalError.textContent = `Network / Service error: Unable to connect to ${apiBase}/predictions. Make sure the backend server is running.`;
+        }
+        if (statusIndicator) {
+          statusIndicator.className = "status-indicator";
+          statusIndicator.textContent = "Connection offline.";
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnText) btnText.textContent = "Run Recovery Prediction";
+      }
+    });
+  }
+
+  // Initial load
+  fetchModels();
+  fetchHistory();
+};
+
+// Initialize Prediction Lab when DOM is ready
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPredictionLab);
+} else {
+  initPredictionLab();
+}
+

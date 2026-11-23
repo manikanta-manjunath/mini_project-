@@ -1,4 +1,5 @@
-/* Replace this temporary title when the final project title is chosen. */
+/* Configuration for Battery Recovery Lab Web Interface */
 window.SITE_CONFIG = {
-  title: "Battery Recovery Lab"
+  title: "Battery Recovery Lab",
+  apiPrefix: "/api/v1"
 };
