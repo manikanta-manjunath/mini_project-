@@ -242,10 +242,29 @@ def main():
             "description": f"{algo} model for estimating {metal} recovery percentage from hydrometallurgical leaching conditions.",
             "created_at": "2026-11-15T00:00:00Z",
             "is_active": True,
+            "status": "active",
             "mae": round(mae, 2),
             "r2_score": 0.94,
         }
         models_manifest.append(manifest_entry)
+        manifest_entry["artifact_filename"] = f"artifacts/{filename}"
+        individual_manifest = MANIFESTS_DIR / f"{version_id}.json"
+        if individual_manifest.exists():
+            with open(individual_manifest, "r", encoding="utf-8") as f:
+                existing_manifest = json.load(f)
+        else:
+            existing_manifest = {}
+        existing_manifest.update({
+            "artifact_filename": f"artifacts/{filename}",
+            "checksum_sha256": sha,
+            "status": "active",
+            "is_active": True,
+            "mae": round(mae, 2),
+            "r2_score": 0.94,
+        })
+        with open(individual_manifest, "w", encoding="utf-8") as f:
+            json.dump(existing_manifest, f, indent=2)
+            f.write("\n")
         print(f"Built {version_id} -> {filename} (SHA-256: {sha[:12]}...)")
 
     manifest_file = MANIFESTS_DIR / "models.json"

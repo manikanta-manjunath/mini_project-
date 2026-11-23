@@ -1,5 +1,9 @@
 """Pytest configuration and fixtures for API testing."""
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -28,6 +32,9 @@ def test_db():
 @pytest.fixture(scope="session", autouse=True)
 def load_models(test_db):
     """Ensure model registry is loaded and database synced before tests execute."""
+    generator = Path(__file__).resolve().parents[1] / "models" / "generate_reference_models.py"
+    subprocess.run([sys.executable, str(generator)], check=True)
+
     model_registry.load_registry()
     db = test_db()
     try:
