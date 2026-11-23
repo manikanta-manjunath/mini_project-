@@ -9,12 +9,12 @@ status: draft
 
 # Development and Deployment Roadmap
 
-1. **Data contract:** Define row unit, target formula, units, source IDs, and permitted prediction-time inputs.
-2. **Source audit:** Resolve duplicates, missing labels, source overlap, and compatibility groups; preserve raw data.
-3. **Preprocessing pipeline:** Use reproducible per-source transforms; defer fitted imputation/scaling to CV pipelines.
-4. **Model comparison:** Train RF, ANN, SVR, KRR with grouped validation; report MAE, RMSE, R², tolerance rate for each metal.
-5. **Diagnostics:** Review residuals, target bounds, source/chemistry subgroups, and out-of-domain inputs.
-6. **User interface:** Collect only validated inputs with explicit units and provide recovery estimates plus domain warnings.
-7. **Deployment verification:** Package preprocessing with estimator, pin dependencies, and compare deployed outputs with known local pipeline examples.
+1. Define the data contract: row unit, target formula, units, source IDs, and prediction-time inputs.
+2. Audit sources for duplicates, missing labels, overlap, and compatibility groups. Preserve the raw data.
+3. Build reproducible, source-specific preprocessing. Fit imputation and scaling inside cross-validation pipelines.
+4. Compare RF, ANN, SVR, and KRR with grouped validation. Report MAE, RMSE, R², and tolerance rate for each metal.
+5. Review residuals, target bounds, source and chemistry subgroups, and inputs outside the observed domain.
+6. Build an interface that collects validated inputs with clear units and returns estimates with domain warnings.
+7. Package preprocessing with the estimator, pin dependencies, and compare deployed outputs with known local examples.
 
-No model training, scores, or deployment should be represented as completed until artifacts and evidence exist.
+Report training, scores, or deployment as complete only when the corresponding artifacts and evidence are available.

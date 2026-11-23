@@ -1,6 +1,6 @@
 # Metal Recovery Model Card
 
-Complete one card per deployed algorithm and metal after independent verification.
+After independent verification, complete a card for each deployed algorithm and metal.
 
 | Field | Fill in before release |
 |---|---|
@@ -14,4 +14,4 @@ Complete one card per deployed algorithm and metal after independent verificatio
 | Limitations | Missing measurements, unfamiliar chemistry, extrapolation, and conditions requiring laboratory verification |
 | Review | Reviewer, decision date, and criteria for retraining |
 
-The exploratory runs use proxy groups based on feed composition and leachant. Record those results as development evidence and reserve an independent study or batch for final verification.
+The exploratory runs group records by feed composition and leachant proxies. Treat their results as development evidence. Use an independent study or batch for final verification.

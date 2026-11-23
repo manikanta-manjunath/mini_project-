@@ -11,7 +11,7 @@ status: active
 
 ## Purpose
 
-This page preserves project decisions and clarifications made in project conversations so they inform later documentation and implementation. These notes record user intent; they do not replace source-paper evidence or validated dataset findings.
+This page records decisions and clarifications from project conversations. Use them when updating documentation or implementation. They capture user intent and do not replace source-paper evidence or validated dataset findings.
 
 ## Confirmed project goal
 
@@ -51,4 +51,4 @@ Use the LLM Wiki pattern for project documentation: preserve source files, maint
 
 ## Open item from latest conversation
 
-The latest user message ended with: “in the project we want to use …” The intended technology, method, or project component after “use” was not specified. Add it here once clarified; do not infer it.
+The latest user message ended with: “in the project we want to use …” It did not specify the technology, method, or project component. Update this note when that detail is clarified.

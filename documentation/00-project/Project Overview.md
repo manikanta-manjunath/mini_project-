@@ -11,7 +11,7 @@ status: draft
 
 ## Summary
 
-The project aims to predict the leaching recovery percentage of lithium (Li), cobalt (Co), nickel (Ni), and manganese (Mn) from spent lithium-ion battery material using battery/feed composition and leaching-process parameters.
+The project predicts leaching recovery percentages for lithium (Li), cobalt (Co), nickel (Ni), and manganese (Mn) from spent lithium-ion battery material. Candidate inputs include feed composition and leaching conditions.
 
 ## Evidence
 
@@ -21,11 +21,11 @@ The project aims to predict the leaching recovery percentage of lithium (Li), co
 
 ## Implications
 
-Treat each row as a documented leaching experiment or experiment-metal outcome. Keep provenance, experiment identity, feed chemistry, process route, target definition, and units. For prediction before a leaching run, use only information available before or during that run; post-leach measurements can leak the target.
+Each row should represent a documented leaching experiment or one metal outcome from an experiment. Keep its source, experiment identity, feed chemistry, process route, target definition, and units. A prediction made before leaching must use only information available by that point. Post-leach measurements can reveal the target.
 
 ## Current implementation boundary
 
-The inspected project artifacts document inventory, cleaning, missingness reporting, and EDA for two source-specific datasets. The run summary does not provide evidence of completed model training, validation scores, or deployment. See [[Current Data Pipeline Status]] and [[Mini Project Evidence Register]].
+Project artifacts show inventory, cleaning, missingness reports, and exploratory analysis for two source-specific datasets. The run summary does not show completed model training, validation scores, or deployment. See [[Current Data Pipeline Status]] and [[Mini Project Evidence Register]].
 
 ## Open questions
 

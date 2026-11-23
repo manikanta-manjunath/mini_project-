@@ -1,6 +1,6 @@
 # Lithium-ion battery leaching recovery prediction
 
-Five trainable regression candidates estimate metal recovery (0–100%) from feed chemistry and leaching conditions. The project has completed exploratory evaluations for Li, Co, Ni, and Mn. See the [project documentation](documentation/index.md) for the research and evaluation plan.
+The project compares five regression models that estimate metal recovery (0–100%) from feed chemistry and leaching conditions. Exploratory evaluations cover Li, Co, Ni, and Mn. See the [student learning guide](documentation/student-guide/README.md) or [project documentation](documentation/index.md).
 
 | Candidate | What it learns |
 |---|---|
@@ -14,7 +14,7 @@ Five trainable regression candidates estimate metal recovery (0–100%) from fee
 
 1. Keep original files intact. Create a curated CSV with one row per experiment, documented units, and a group ID that keeps related experiments together.
 2. Use measured recovery on a 0–100 scale. Use columns such as `recovery_Li_pct`, `recovery_Co_pct`, and `recovery_Ni_pct`. Select `Mn` for manganese or `Mg` for magnesium after confirming which metal was measured. Leave missing labels blank.
-3. Map pre-leach inputs to the documented names in [the feature allowlist](src/models/krr.py). Leave missing inputs blank and exclude post-leach measurements, target aliases, and identifiers. Keep Paper 01 and Paper 18 separate. Reshape long-form records only when experiment IDs, units, and recovery definitions support it.
+3. Map pre-leach inputs to the documented names in [the feature allowlist](src/models/krr.py). Leave missing inputs blank and exclude post-leach measurements, target aliases, and identifiers. Keep Dataset 1 and Dataset 2 separate. Reshape long-form records only when experiment IDs, units, and recovery definitions support it.
 4. Before combining future datasets, verify equivalent recovery definitions, units, feed chemistry, leaching routes, and experiment independence. Preserve source provenance and group IDs. Keep incompatible cohorts separate.
 
 Example input units are °C for `temperature_C`, minutes for `reaction_time_min`, mol/L for `acid_concentration_mol_L`, volume percent for `h2o2_concentration_vol_pct`, and g/L for `solid_to_liquid_ratio_g_L`. Confirm the peroxide concentration basis before mapping it.
@@ -29,7 +29,7 @@ The local mini-project dataset copy is under `data/mini-project/`. The two non-i
 python -m src.prepare_experiments data/mini-project/Data_sets/04_Cleaned_Datasets data/prepared-v2
 ```
 
-The existing `data/exploratory-v1/` also contains separate prepared inputs from the same source tables. The preparer preserves source row indices, removes exact duplicates, and uses feed composition plus leachant as a proxy for grouping. Paper 18 remains one row per metal measurement with unobserved target columns left blank. Scores from these proxy groups are exploratory and should be confirmed on an independent batch or study.
+The existing `data/exploratory-v1/` also contains separate prepared inputs from the source tables. The preparer preserves source row indices, removes exact duplicates, and uses feed composition plus leachant as a proxy for grouping. Dataset 2 remains one row per metal measurement with unobserved target columns left blank. Scores from these proxy groups are exploratory and should be confirmed on an independent batch or study.
 
 The local copy also includes original workbooks, extracted research tables, and quality reports. Use measured recovery data for training and evaluation, and leave unreported values blank in the input CSV. Git ignores the local `data/` directory.
 
@@ -51,22 +51,20 @@ Each candidate gets its own results folder and ZIP archive, such as `random_fore
 
 ## Exploratory results
 
+For held-out scores by metal and model, see the [model training and testing report](documentation/02-modeling/Model%20Training%20and%20Testing%20Results.md). It covers Dataset 1, Dataset 2, and Reagent, with five graphs for each. Here, accuracy means the share of predictions within ±10 percentage points of measured recovery. These results have not been independently confirmed on new lab batches.
+
 | Evaluation | Held-out predictions per model | Result within ±10 percentage points |
 |---|---:|---|
 | Reagent literature only, one cited group held out at a time | 106 | Five models scored 84.9–87.7%. The median baseline scored 87.7%. |
-| Paper 01, Paper 18, and reagents matched by acid, with exact source duplicates removed | 5,224 | Random Forest led at 40.6%. |
-| Same matched sources with the largest group reserved for a separate check | 4,480 | Random Forest led at 36.3% across the remaining groups. |
+For study-grouped diagnostics and regularization results, see [Regularization Study Results](documentation/02-modeling/Regularization%20Study%20Results.md).
 
-The combined scores are exploratory. Paper 01 uses proxy groups, Paper 18 citation blocks were inferred, and possible overlap remains unresolved. The scores are pooled across metals. For a separate study-grouped comparison, see [Regularization Study Results](documentation/02-modeling/Regularization%20Study%20Results.md).
-
-To reproduce the reagent evaluation, supply your local reagent literature CSV. To run the exploratory combined comparison, place the cleaned Paper 01 and Paper 18 CSVs in the local path above and prepare the reagent observations first.
+To reproduce the reagent evaluation, supply your local reagent literature CSV.
 
 ```bash
 python -m src.train_reagent_literature "path/to/Reagents Literature Records.csv" --regularized --out artifacts/reagent-literature-regularized-v1
-python -m src.train_three_source_exploratory --match-reagent-acids --leave-one-group-out --out artifacts/combined-exploratory
 ```
 
-## Paper 18 acetic acid model
+## Dataset 2 acetic acid model
 
 The dose-aware model uses reagent concentrations relative to solids loading and
 checks acetic acid predictions by holding out one cited study at a time. Study
@@ -81,12 +79,12 @@ python -m src.train_paper18_acetic data/prepared-2026-11-14/paper18.csv \
 python -m src.predict artifacts/paper18-acetic-dose-v1/Li.joblib data/acetic_conditions.csv
 ```
 
-Use the original Paper 18 input columns and units listed in the saved
+Use the original Dataset 2 input columns and units listed in the saved
 `run.json`, with `acid_name` set to `Acetic_acid`. The trainer writes held-out
 predictions and per-study scores alongside the fitted models. The reported
 scores were used to select the model and still need independent validation.
 
-### Predict new settings within a measured Paper 18 study
+### Predict new settings within a measured Dataset 2 study
 
 The acetic acid interpolation workflow fits one Extra Trees model per study
 and metal. Its validation holds out entire input combinations, including

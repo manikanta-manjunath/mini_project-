@@ -11,7 +11,7 @@ status: draft
 
 ## Summary
 
-The user downloaded CSV and ODS files associated with a 2024–2025 industrial mixed-LFP/NMC black-mass study. CSV parsing required semicolon delimiters. The materials cover leaching, ICP-OES, electrodialysis, precipitation, current logs, TGA, and XRD.
+The downloaded CSV and ODS files are associated with a 2024–2025 study of industrial mixed-LFP/NMC black mass. The CSV files use semicolon delimiters. The package includes leaching, ICP-OES, electrodialysis, precipitation, current logs, TGA, and XRD data.
 
 ## Compatibility assessment
 

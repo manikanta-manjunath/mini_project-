@@ -11,7 +11,7 @@ status: draft
 
 ## Models
 
-The planned regressors are Random Forest (RF), Artificial Neural Network (ANN), Support Vector Regression (SVR), and Kernel Ridge Regression (KRR). RF provides a tree ensemble; ANN is a neural nonlinear model; SVR and KRR use kernel regression. These are a reasonable comparison set, not a guarantee of performance.
+The planned regressors are Random Forest (RF), Artificial Neural Network (ANN), Support Vector Regression (SVR), and Kernel Ridge Regression (KRR). RF uses a tree ensemble, ANN is a neural network, and SVR and KRR use kernel methods. Compare them on the same eligible records; the method descriptions alone do not predict which will perform best.
 
 ## Validation
 

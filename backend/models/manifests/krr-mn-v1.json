@@ -1,0 +1,98 @@
+{
+  "model_version": "krr-mn-v1",
+  "metal": "Mn",
+  "algorithm": "Kernel Ridge Regression",
+  "artifact_filename": "artifacts/krr_mn_v1.joblib",
+  "checksum_sha256": "251ebdd569271c528ec1abe0e7b7d84b785be59374ea3d472f2a27a5579a02dc",
+  "status": "active",
+  "release_date": "2026-11-15T00:00:00Z",
+  "training_dataset_id": "Paper_01_He_2023_Cleaned.csv",
+  "library_versions": {
+    "python": "3.14.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "validation_summary": {
+    "mae": 2.15,
+    "r2_score": 0.94,
+    "tolerance_pm10_pct": 94.0
+  },
+  "limitations": "Exploratory research model fitted on laboratory literature data. Does not estimate downstream purification, economic viability, or industrial scaling.",
+  "features": [
+    {
+      "name": "temperature_C",
+      "type": "numeric",
+      "unit": "°C",
+      "required": true,
+      "default": 80.0,
+      "min_value": 20.0,
+      "max_value": 100.0,
+      "description": "Leaching temperature in Celsius"
+    },
+    {
+      "name": "reaction_time_min",
+      "type": "numeric",
+      "unit": "min",
+      "required": true,
+      "default": 60.0,
+      "min_value": 10.0,
+      "max_value": 300.0,
+      "description": "Leaching duration in minutes"
+    },
+    {
+      "name": "acid_concentration_mol_L",
+      "type": "numeric",
+      "unit": "mol/L",
+      "required": true,
+      "default": 2.0,
+      "min_value": 0.2,
+      "max_value": 5.0,
+      "description": "Concentration of leaching acid"
+    },
+    {
+      "name": "h2o2_concentration_vol_pct",
+      "type": "numeric",
+      "unit": "vol%",
+      "required": false,
+      "default": 0.0,
+      "min_value": 0.0,
+      "max_value": 10.0,
+      "description": "Volume percent of hydrogen peroxide reductant"
+    },
+    {
+      "name": "solid_to_liquid_ratio_g_L",
+      "type": "numeric",
+      "unit": "g/L",
+      "required": false,
+      "default": 50.0,
+      "min_value": 5.0,
+      "max_value": 150.0,
+      "description": "Solid black mass to liquid leachant ratio"
+    },
+    {
+      "name": "acid_name",
+      "type": "categorical",
+      "unit": null,
+      "required": true,
+      "default": "HCl",
+      "min_value": null,
+      "max_value": null,
+      "allowed_values": ["HCl", "H2SO4", "HNO3", "Citric_acid"],
+      "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)"
+    },
+    {
+      "name": "battery_chemistry",
+      "type": "categorical",
+      "unit": null,
+      "required": false,
+      "default": "NMC",
+      "min_value": null,
+      "max_value": null,
+      "allowed_values": ["NMC", "LCO", "LFP"],
+      "description": "Cathode chemistry family (NMC, LCO, LFP)"
+    }
+  ],
+  "description": "Kernel Ridge Regression model for estimating Mn recovery percentage from hydrometallurgical leaching conditions."
+}
