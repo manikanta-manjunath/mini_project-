@@ -1,0 +1,2396 @@
+{
+  "overall_status": "FAIL",
+  "seed": 42,
+  "scoreboard": {
+    "PASS": 4,
+    "CAUTION": 6,
+    "FAIL": 1,
+    "SKIP": 0
+  },
+  "missing_files": [],
+  "checks": [
+    {
+      "number": 1,
+      "title": "Structure and expected shapes",
+      "status": "PASS",
+      "justification": "Every available stage was loaded, profiled, and compared with its configured expected shape.",
+      "evidence": [
+        "Loaded 9 configured data stages; 0 were missing."
+      ],
+      "tables": {
+        "Configured dataset inventory": [
+          {
+            "dataset": "paper01_raw",
+            "path": "data/mini-project/Data_sets/02_Original_Datasets/Paper_01_Nogueira_2026_input_913pts.xlsx",
+            "expected": "913 \u00d7 21",
+            "actual": "913 \u00d7 21",
+            "status": "PASS"
+          },
+          {
+            "dataset": "paper01_cleaned",
+            "path": "data/mini-project/Data_sets/04_Cleaned_Datasets/Paper_01_Nogueira_2026_Cleaned(1).csv",
+            "expected": "908 \u00d7 33",
+            "actual": "908 \u00d7 33",
+            "status": "PASS"
+          },
+          {
+            "dataset": "paper01_preprocessed",
+            "path": "data/mini-project/Data_sets/07_Model_Ready/Paper_01_Nogueira_2026_Preprocessed.csv",
+            "expected": "907 \u00d7 16",
+            "actual": "907 \u00d7 16",
+            "status": "PASS"
+          },
+          {
+            "dataset": "paper18_raw",
+            "path": "data/mini-project/Data_sets/02_Original_Datasets/Paper_18_Ren_2025_es5c08681_si_001.xlsx",
+            "expected": "4356 \u00d7 19",
+            "actual": "4356 \u00d7 19",
+            "status": "PASS"
+          },
+          {
+            "dataset": "paper18_cleaned",
+            "path": "data/mini-project/Data_sets/04_Cleaned_Datasets/Paper_18_Ren_2025_Cleaned(1).csv",
+            "expected": "4356 \u00d7 28",
+            "actual": "4356 \u00d7 28",
+            "status": "PASS"
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "path": "data/mini-project/Data_sets/07_Model_Ready/Paper_18_Ren_2025_Preprocessed.csv",
+            "expected": "4315 \u00d7 17",
+            "actual": "4315 \u00d7 17",
+            "status": "PASS"
+          },
+          {
+            "dataset": "reagent_prepared",
+            "path": "artifacts/reagent-literature-regularized-v1/prepared_observations.csv",
+            "expected": "106 \u00d7 13",
+            "actual": "106 \u00d7 13",
+            "status": "PASS"
+          },
+          {
+            "dataset": "combined",
+            "path": "data/reagent-matched-deduplicated-v1/shared_training_data.csv",
+            "expected": "5224 \u00d7 13",
+            "actual": "5224 \u00d7 13",
+            "status": "PASS"
+          },
+          {
+            "dataset": "paper18_older_zero_filled",
+            "path": "data/mam-cleaned-training-v2/paper18.csv",
+            "expected": "4315 \u00d7 17",
+            "actual": "4315 \u00d7 17",
+            "status": "PASS"
+          }
+        ],
+        "Context-only tables": [
+          {
+            "paper": "Paper 05",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_05_Vijayaraghavan_2026_Table_1_Descriptive_Statistics.csv",
+            "rows": 8,
+            "columns": 6,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_1.csv",
+            "rows": 2,
+            "columns": 3,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_10.csv",
+            "rows": 57,
+            "columns": 5,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_2.csv",
+            "rows": 37,
+            "columns": 2,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_3.csv",
+            "rows": 15,
+            "columns": 5,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_4.csv",
+            "rows": 43,
+            "columns": 7,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_5.csv",
+            "rows": 5,
+            "columns": 10,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_6.csv",
+            "rows": 169,
+            "columns": 3,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_7.csv",
+            "rows": 139,
+            "columns": 6,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_8.csv",
+            "rows": 68,
+            "columns": 5,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 11",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_11_Wagner_Wenz_2023_Table_9.csv",
+            "rows": 58,
+            "columns": 3,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 19",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_19_Valizadeh_2024_Table_1.csv",
+            "rows": 15,
+            "columns": 4,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 19",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_19_Valizadeh_2024_Table_2.csv",
+            "rows": 7,
+            "columns": 4,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 19",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_19_Valizadeh_2024_Table_3.csv",
+            "rows": 5,
+            "columns": 4,
+            "training_use": "context only"
+          },
+          {
+            "paper": "Paper 19",
+            "file": "data/mini-project/Data_sets/03_Extracted_Experimental_Tables/Paper_19_Valizadeh_2024_Table_4.csv",
+            "rows": 5,
+            "columns": 5,
+            "training_use": "context only"
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/01_structure_and_lineage.png",
+          "caption": "Paper 01 is melted to metal-level observations; all sources are concatenated after schema and acid matching."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Missing values and duplicates",
+      "status": "CAUTION",
+      "justification": "Expected removals and missing-value patterns are preserved; remaining predictor gaps require fold-local imputation.",
+      "evidence": [
+        "Reagent predictors contain documented missing values for fold-local imputation",
+        "Paper 18 preserves exactly 116 missing peroxide values; they were not zero-filled.",
+        "Paper 01 excluded source indices: [156, 194, 372, 373, 730, 880]."
+      ],
+      "tables": {
+        "Before/after quality": [
+          {
+            "dataset": "paper01_cleaned",
+            "rows": 908,
+            "duplicate_rows": 0,
+            "missing_cells": 471,
+            "missing_percent": 1.572
+          },
+          {
+            "dataset": "paper01_preprocessed",
+            "rows": 907,
+            "duplicate_rows": 0,
+            "missing_cells": 0,
+            "missing_percent": 0.0
+          },
+          {
+            "dataset": "paper18_cleaned",
+            "rows": 4356,
+            "duplicate_rows": 0,
+            "missing_cells": 9273,
+            "missing_percent": 7.603
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "rows": 4315,
+            "duplicate_rows": 0,
+            "missing_cells": 13621,
+            "missing_percent": 18.569
+          },
+          {
+            "dataset": "reagent_prepared",
+            "rows": 106,
+            "duplicate_rows": 0,
+            "missing_cells": 118,
+            "missing_percent": 8.563
+          },
+          {
+            "dataset": "combined",
+            "rows": 5224,
+            "duplicate_rows": 0,
+            "missing_cells": 3092,
+            "missing_percent": 4.553
+          }
+        ],
+        "Paper 18 feed missingness": [
+          {
+            "column": "Lithium content(%)",
+            "missing": 140
+          },
+          {
+            "column": "Cobalt content(%)",
+            "missing": 140
+          },
+          {
+            "column": "Nickel content(%)",
+            "missing": 140
+          },
+          {
+            "column": "Manganese content(%)",
+            "missing": 140
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/02_missingness_before_after.png",
+          "caption": "Structural target blanks in Paper 18 remain visible; predictors are not globally imputed."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Target validity and structural blanks",
+      "status": "PASS",
+      "justification": "All observed targets are percentages in [0, 100], and Paper 18 retains exactly one measured target per row.",
+      "evidence": [
+        "Missing targets are never imputed; scoring is performed only where a measured target exists."
+      ],
+      "tables": {
+        "Target audit": [
+          {
+            "dataset": "paper01_preprocessed",
+            "layout": "wide",
+            "target": "recovery_Li_pct",
+            "observed": 907,
+            "missing": 0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper01_preprocessed",
+            "layout": "wide",
+            "target": "recovery_Co_pct",
+            "observed": 907,
+            "missing": 0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper01_preprocessed",
+            "layout": "wide",
+            "target": "recovery_Ni_pct",
+            "observed": 907,
+            "missing": 0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper01_preprocessed",
+            "layout": "wide",
+            "target": "recovery_Mn_pct",
+            "observed": 907,
+            "missing": 0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "layout": "long-mapped",
+            "target": "recovery_Li_pct",
+            "observed": 1077,
+            "missing": 3238,
+            "minimum": 5.86748,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "layout": "long-mapped",
+            "target": "recovery_Co_pct",
+            "observed": 1078,
+            "missing": 3237,
+            "minimum": 0.23,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "layout": "long-mapped",
+            "target": "recovery_Ni_pct",
+            "observed": 1080,
+            "missing": 3235,
+            "minimum": 0.13,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "layout": "long-mapped",
+            "target": "recovery_Mn_pct",
+            "observed": 1080,
+            "missing": 3235,
+            "minimum": 1.25268,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "reagent_prepared",
+            "layout": "long",
+            "target": "reported_efficiency_pct",
+            "observed": 106,
+            "missing": 0,
+            "minimum": 50.2,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          },
+          {
+            "dataset": "combined",
+            "layout": "long",
+            "target": "target_pct",
+            "observed": 5224,
+            "missing": 0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "outside_0_100": 0
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/03_target_validity.png",
+          "caption": "Paper 18 target counts are structural long-form observations rather than four imputed outputs."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Leakage controls",
+      "status": "CAUTION",
+      "justification": "Row/group separation and fold-local preprocessing are proven, but exact feature duplicates across groups remain a generalization caution.",
+      "evidence": [
+        "paper01_cleaned retains raw/normalized target aliases for audit; these are excluded from model features",
+        "Combined data contain 1554 rows whose exact feature vector occurs in more than one group",
+        "Scaler mean equals the training-fold imputed mean: True; it differs from the full-data mean: True."
+      ],
+      "tables": {
+        "Feature contracts": [
+          {
+            "feature_contract": "Paper 01",
+            "feature_count": 9,
+            "forbidden_columns": "none",
+            "allowlist_violations": "none"
+          },
+          {
+            "feature_contract": "Paper 18",
+            "feature_count": 10,
+            "forbidden_columns": "none",
+            "allowlist_violations": "none"
+          },
+          {
+            "feature_contract": "Combined",
+            "feature_count": 5,
+            "forbidden_columns": "none",
+            "allowlist_violations": "none"
+          }
+        ],
+        "Target alias audit": [
+          {
+            "dataset": "paper01_cleaned",
+            "target_alias_pairs_present": "xLi+recovery_Li_pct, xCo+recovery_Co_pct, xNi+recovery_Ni_pct, xMn+recovery_Mn_pct"
+          },
+          {
+            "dataset": "paper18_cleaned",
+            "target_alias_pairs_present": "none"
+          },
+          {
+            "dataset": "paper01_preprocessed",
+            "target_alias_pairs_present": "none"
+          },
+          {
+            "dataset": "paper18_preprocessed",
+            "target_alias_pairs_present": "none"
+          }
+        ],
+        "Split and near-duplicate audit": [
+          {
+            "dataset": "Paper 01",
+            "train_rows": 747,
+            "test_rows": 160,
+            "row_overlap": 0,
+            "train_groups": 23,
+            "test_groups": 6,
+            "group_overlap": 0,
+            "heldout_rows": 160,
+            "identical_feature_rows": 0
+          },
+          {
+            "dataset": "Paper 18 saved legacy run",
+            "train_rows": 3219,
+            "test_rows": 1096,
+            "row_overlap": 0,
+            "train_groups": 19,
+            "test_groups": 5,
+            "group_overlap": 0,
+            "heldout_rows": 1096,
+            "identical_feature_rows": 0
+          },
+          {
+            "dataset": "Combined LOGO",
+            "folds": 65,
+            "unique_groups": 65,
+            "group_overlap": 0,
+            "held_once": true,
+            "identical_feature_rows": 1554
+          }
+        ],
+        "Scaler proof": [
+          {
+            "scaler_mean_matches_train": true,
+            "scaler_differs_from_full": true,
+            "scaled_train_max_abs_mean": 2.179723009257369e-15,
+            "scaled_train_max_abs_std_error": 6.661338147750939e-15,
+            "scaled_target_mean": 3.804780378902812e-16,
+            "scaled_target_std": 0.9999999999999998,
+            "input_feature_count": 6,
+            "encoded_feature_count": 15,
+            "encoded_feature_names": [
+              "numeric__temperature_C",
+              "numeric__reaction_time_min",
+              "numeric__acid_concentration_mol_L",
+              "numeric__h2o2_concentration_vol_pct",
+              "numeric__solid_to_liquid_ratio_g_L",
+              "categorical__acid_name_Acetic_acid",
+              "categorical__acid_name_Ascorbic_acid",
+              "categorical__acid_name_Citric_acid",
+              "categorical__acid_name_Formic_acid",
+              "categorical__acid_name_Hydrochloric_acid",
+              "categorical__acid_name_Lactic_acid",
+              "categorical__acid_name_Malic_acid",
+              "categorical__acid_name_Nitric_acid",
+              "categorical__acid_name_Oxalic_acid",
+              "categorical__acid_name_Sulfuric_acid"
+            ],
+            "numeric_train_means": {
+              "temperature_C": 56.93248995983936,
+              "reaction_time_min": 89.71351628737172,
+              "acid_concentration_mol_L": 2.4129718875502006,
+              "h2o2_concentration_vol_pct": 0.8165736828490244,
+              "solid_to_liquid_ratio_g_L": 37.20541437537795
+            },
+            "numeric_full_means": {
+              "temperature_C": 58.537563395810366,
+              "reaction_time_min": 137.71995222344728,
+              "acid_concentration_mol_L": 2.4304851157662624,
+              "h2o2_concentration_vol_pct": 0.7102982812439045,
+              "solid_to_liquid_ratio_g_L": 39.6234688038302
+            }
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/04_leakage_proof.png",
+          "caption": "The scaler is fitted on training rows only; overlap counts are zero, while exact cross-group feature matches are explicitly flagged."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Outlier review",
+      "status": "CAUTION",
+      "justification": "1255 values are flagged by the 1.5\u00d7IQR rule and retained for source review.",
+      "evidence": [
+        "Multi-study process regimes can be statistically unusual without being measurement errors."
+      ],
+      "tables": {
+        "IQR review table": [
+          {
+            "source": "Paper 01",
+            "feature": "reaction_time_min",
+            "observed": 907,
+            "minimum": 0.0,
+            "median": 60.0,
+            "maximum": 4320.0,
+            "iqr_lower": -130.0,
+            "iqr_upper": 270.0,
+            "flagged": 80
+          },
+          {
+            "source": "Paper 01",
+            "feature": "acid_concentration_mol_L",
+            "observed": 907,
+            "minimum": 0.05,
+            "median": 2.0,
+            "maximum": 8.0,
+            "iqr_lower": -3.5,
+            "iqr_upper": 8.5,
+            "flagged": 0
+          },
+          {
+            "source": "Paper 01",
+            "feature": "h2o2_concentration_vol_pct",
+            "observed": 907,
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 21.0,
+            "iqr_lower": 0.0,
+            "iqr_upper": 0.0,
+            "flagged": 193
+          },
+          {
+            "source": "Paper 01",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "observed": 907,
+            "minimum": 2.0,
+            "median": 25.0,
+            "maximum": 333.333333333333,
+            "iqr_lower": -25.0,
+            "iqr_upper": 95.0,
+            "flagged": 96
+          },
+          {
+            "source": "Paper 18",
+            "feature": "reaction_time_min",
+            "observed": 4315,
+            "minimum": 1.67876,
+            "median": 40.0,
+            "maximum": 300.0,
+            "iqr_lower": -40.0,
+            "iqr_upper": 120.0,
+            "flagged": 269
+          },
+          {
+            "source": "Paper 18",
+            "feature": "acid_concentration_mol_L",
+            "observed": 4315,
+            "minimum": 0.0,
+            "median": 2.0,
+            "maximum": 8.0,
+            "iqr_lower": -0.75,
+            "iqr_upper": 5.25,
+            "flagged": 380
+          },
+          {
+            "source": "Paper 18",
+            "feature": "h2o2_concentration_vol_pct",
+            "observed": 4199,
+            "minimum": 0.0,
+            "median": 1.5,
+            "maximum": 20.0,
+            "iqr_lower": -6.0,
+            "iqr_upper": 10.0,
+            "flagged": 108
+          },
+          {
+            "source": "Paper 18",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "observed": 4315,
+            "minimum": 5.0,
+            "median": 40.0,
+            "maximum": 109.85847,
+            "iqr_lower": -25.0,
+            "iqr_upper": 95.0,
+            "flagged": 116
+          },
+          {
+            "source": "Reagents",
+            "feature": "reaction_time_min",
+            "observed": 106,
+            "minimum": 10.0,
+            "median": 120.0,
+            "maximum": 1440.0,
+            "iqr_lower": -120.0,
+            "iqr_upper": 360.0,
+            "flagged": 7
+          },
+          {
+            "source": "Reagents",
+            "feature": "acid_concentration_mol_L",
+            "observed": 98,
+            "minimum": 0.3,
+            "median": 2.0,
+            "maximum": 6.5,
+            "iqr_lower": -3.5,
+            "iqr_upper": 8.5,
+            "flagged": 0
+          },
+          {
+            "source": "Reagents",
+            "feature": "h2o2_concentration_vol_pct",
+            "observed": 52,
+            "minimum": 1.0,
+            "median": 5.0,
+            "maximum": 30.0,
+            "iqr_lower": -2.875,
+            "iqr_upper": 12.125,
+            "flagged": 6
+          },
+          {
+            "source": "Reagents",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "observed": 53,
+            "minimum": 8.0,
+            "median": 50.0,
+            "maximum": 100.0,
+            "iqr_lower": -100.0,
+            "iqr_upper": 220.0,
+            "flagged": 0
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/05_outlier_boxplots.png",
+          "caption": "Red points are retained IQR flags. Long times, high solids loadings, and nonzero peroxide regimes require source-level interpretation."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Cross-dataset consistency and distribution shift",
+      "status": "CAUTION",
+      "justification": "14 pairwise Kolmogorov\u2013Smirnov tests are significant at p < 0.05; pooled random splits would mix source-specific regimes and overstate generalization.",
+      "evidence": [
+        "Wasserstein distances are reported in each feature's native units; values are not directly comparable across features."
+      ],
+      "tables": {
+        "Source range summary": [
+          {
+            "source": "Paper 01",
+            "feature": "temperature_C",
+            "n": 3040,
+            "missing": 0,
+            "minimum": 20.0,
+            "median": 60.0,
+            "maximum": 95.0
+          },
+          {
+            "source": "Paper 01",
+            "feature": "reaction_time_min",
+            "n": 3040,
+            "missing": 0,
+            "minimum": 0.0,
+            "median": 60.0,
+            "maximum": 600.0
+          },
+          {
+            "source": "Paper 01",
+            "feature": "acid_concentration_mol_L",
+            "n": 3040,
+            "missing": 0,
+            "minimum": 0.1,
+            "median": 2.0,
+            "maximum": 8.0
+          },
+          {
+            "source": "Paper 01",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "n": 3040,
+            "missing": 0,
+            "minimum": 2.0,
+            "median": 25.0,
+            "maximum": 333.3333333333333
+          },
+          {
+            "source": "Paper 01",
+            "feature": "target_pct",
+            "n": 3040,
+            "missing": 0,
+            "minimum": 0.0,
+            "median": 62.644412129938466,
+            "maximum": 100.0
+          },
+          {
+            "source": "Paper 18",
+            "feature": "temperature_C",
+            "n": 2088,
+            "missing": 0,
+            "minimum": 30.0,
+            "median": 60.0,
+            "maximum": 95.0
+          },
+          {
+            "source": "Paper 18",
+            "feature": "reaction_time_min",
+            "n": 2088,
+            "missing": 0,
+            "minimum": 1.67876,
+            "median": 30.0,
+            "maximum": 240.0
+          },
+          {
+            "source": "Paper 18",
+            "feature": "acid_concentration_mol_L",
+            "n": 2088,
+            "missing": 0,
+            "minimum": 0.5,
+            "median": 3.0,
+            "maximum": 8.0
+          },
+          {
+            "source": "Paper 18",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "n": 2088,
+            "missing": 0,
+            "minimum": 5.0,
+            "median": 50.0,
+            "maximum": 100.0
+          },
+          {
+            "source": "Paper 18",
+            "feature": "target_pct",
+            "n": 2088,
+            "missing": 0,
+            "minimum": 0.67656,
+            "median": 40.63068,
+            "maximum": 99.89348
+          },
+          {
+            "source": "Reagents",
+            "feature": "temperature_C",
+            "n": 93,
+            "missing": 3,
+            "minimum": 25.0,
+            "median": 75.0,
+            "maximum": 95.0
+          },
+          {
+            "source": "Reagents",
+            "feature": "reaction_time_min",
+            "n": 96,
+            "missing": 0,
+            "minimum": 10.0,
+            "median": 120.0,
+            "maximum": 1080.0
+          },
+          {
+            "source": "Reagents",
+            "feature": "acid_concentration_mol_L",
+            "n": 94,
+            "missing": 2,
+            "minimum": 0.3,
+            "median": 2.0,
+            "maximum": 6.5
+          },
+          {
+            "source": "Reagents",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "n": 49,
+            "missing": 47,
+            "minimum": 10.0,
+            "median": 50.0,
+            "maximum": 100.0
+          },
+          {
+            "source": "Reagents",
+            "feature": "target_pct",
+            "n": 96,
+            "missing": 0,
+            "minimum": 50.2,
+            "median": 97.0,
+            "maximum": 100.0
+          }
+        ],
+        "KS and Wasserstein tests": [
+          {
+            "feature": "temperature_C",
+            "source_a": "Paper 01",
+            "source_b": "Paper 18",
+            "ks_statistic": 0.27027626537608385,
+            "ks_pvalue": 4.76960709185064e-80,
+            "wasserstein": 9.276367362371445,
+            "significant_0_05": true
+          },
+          {
+            "feature": "temperature_C",
+            "source_a": "Paper 01",
+            "source_b": "Reagents",
+            "ks_statistic": 0.35431522354272776,
+            "ks_pvalue": 1.235938484083347e-10,
+            "wasserstein": 16.104032116581774,
+            "significant_0_05": true
+          },
+          {
+            "feature": "temperature_C",
+            "source_a": "Paper 18",
+            "source_b": "Reagents",
+            "ks_statistic": 0.5623532319861573,
+            "ks_pvalue": 5.538224983290085e-27,
+            "wasserstein": 15.976702508960575,
+            "significant_0_05": true
+          },
+          {
+            "feature": "reaction_time_min",
+            "source_a": "Paper 01",
+            "source_b": "Paper 18",
+            "ks_statistic": 0.23317201048598502,
+            "ks_pvalue": 1.6666078238567247e-59,
+            "wasserstein": 51.76052730540432,
+            "significant_0_05": true
+          },
+          {
+            "feature": "reaction_time_min",
+            "source_a": "Paper 01",
+            "source_b": "Reagents",
+            "ks_statistic": 0.3783991228070176,
+            "ks_pvalue": 1.8053256985104568e-12,
+            "wasserstein": 75.14430263157894,
+            "significant_0_05": true
+          },
+          {
+            "feature": "reaction_time_min",
+            "source_a": "Paper 18",
+            "source_b": "Reagents",
+            "ks_statistic": 0.5918342911877394,
+            "ks_pvalue": 4.965377144277895e-31,
+            "wasserstein": 112.15694670498084,
+            "significant_0_05": true
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "source_a": "Paper 01",
+            "source_b": "Paper 18",
+            "ks_statistic": 0.2767392619479734,
+            "ks_pvalue": 5.959170889374493e-84,
+            "wasserstein": 0.73921474389998,
+            "significant_0_05": true
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "source_a": "Paper 01",
+            "source_b": "Reagents",
+            "ks_statistic": 0.08359462486002234,
+            "ks_pvalue": 0.519212558196596,
+            "wasserstein": 0.1886786114221724,
+            "significant_0_05": false
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "source_a": "Paper 18",
+            "source_b": "Reagents",
+            "ks_statistic": 0.2559305453656151,
+            "ks_pvalue": 1.1078437012829247e-05,
+            "wasserstein": 0.7877231918969595,
+            "significant_0_05": true
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "source_a": "Paper 01",
+            "source_b": "Paper 18",
+            "ks_statistic": 0.4408449284129865,
+            "ks_pvalue": 5.970026786695136e-217,
+            "wasserstein": 14.758893382111753,
+            "significant_0_05": true
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "source_a": "Paper 01",
+            "source_b": "Reagents",
+            "ks_statistic": 0.2471804511278195,
+            "ks_pvalue": 0.004413981707552165,
+            "wasserstein": 19.246829375708227,
+            "significant_0_05": true
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "source_a": "Paper 18",
+            "source_b": "Reagents",
+            "ks_statistic": 0.3092892329345531,
+            "ks_pvalue": 0.00014512122395325677,
+            "wasserstein": 17.254628615998122,
+            "significant_0_05": true
+          },
+          {
+            "feature": "target_pct",
+            "source_a": "Paper 01",
+            "source_b": "Paper 18",
+            "ks_statistic": 0.20885889292196008,
+            "ks_pvalue": 9.560855622223162e-48,
+            "wasserstein": 14.968567407600197,
+            "significant_0_05": true
+          },
+          {
+            "feature": "target_pct",
+            "source_a": "Paper 01",
+            "source_b": "Reagents",
+            "ks_statistic": 0.6016447368421053,
+            "ks_pvalue": 1.1949353127308482e-32,
+            "wasserstein": 33.372154466859925,
+            "significant_0_05": true
+          },
+          {
+            "feature": "target_pct",
+            "source_a": "Paper 18",
+            "source_b": "Reagents",
+            "ks_statistic": 0.7570641762452107,
+            "ks_pvalue": 1.3657873632429635e-54,
+            "wasserstein": 48.24937238505748,
+            "significant_0_05": true
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/06_distribution_shift.png",
+          "caption": "Reagent targets are concentrated near high recoveries, while Paper 01 and Paper 18 occupy different process and target distributions."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Correlation analysis",
+      "status": "CAUTION",
+      "justification": "The largest absolute feature-target correlation difference is 0.498; the papers should remain separate for primary modeling.",
+      "evidence": [
+        "Pearson correlation is descriptive and does not establish a causal leaching relationship."
+      ],
+      "tables": {
+        "Feature-target correlations": [
+          {
+            "feature": "temperature_C",
+            "target": "recovery_Li_pct",
+            "paper01": 0.05777279062577031,
+            "paper18": 0.4302121642835535,
+            "paper18_minus_paper01": 0.37243937365778323
+          },
+          {
+            "feature": "temperature_C",
+            "target": "recovery_Co_pct",
+            "paper01": 0.13652120685568447,
+            "paper18": 0.49994138418293826,
+            "paper18_minus_paper01": 0.3634201773272538
+          },
+          {
+            "feature": "temperature_C",
+            "target": "recovery_Ni_pct",
+            "paper01": 0.16213671443167346,
+            "paper18": 0.5049624900125698,
+            "paper18_minus_paper01": 0.34282577558089633
+          },
+          {
+            "feature": "temperature_C",
+            "target": "recovery_Mn_pct",
+            "paper01": 0.034821180764198774,
+            "paper18": 0.45303475699501117,
+            "paper18_minus_paper01": 0.4182135762308124
+          },
+          {
+            "feature": "reaction_time_min",
+            "target": "recovery_Li_pct",
+            "paper01": 0.13148085874072363,
+            "paper18": 0.23121472679112734,
+            "paper18_minus_paper01": 0.09973386805040371
+          },
+          {
+            "feature": "reaction_time_min",
+            "target": "recovery_Co_pct",
+            "paper01": 0.1981086919901239,
+            "paper18": 0.10293034906399277,
+            "paper18_minus_paper01": -0.09517834292613113
+          },
+          {
+            "feature": "reaction_time_min",
+            "target": "recovery_Ni_pct",
+            "paper01": 0.15948311634898674,
+            "paper18": 0.08693752786602874,
+            "paper18_minus_paper01": -0.072545588482958
+          },
+          {
+            "feature": "reaction_time_min",
+            "target": "recovery_Mn_pct",
+            "paper01": 0.16110538600545155,
+            "paper18": 0.09681694009546558,
+            "paper18_minus_paper01": -0.06428844590998596
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "target": "recovery_Li_pct",
+            "paper01": 0.23025291692207742,
+            "paper18": -0.12139948181961749,
+            "paper18_minus_paper01": -0.3516523987416949
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "target": "recovery_Co_pct",
+            "paper01": 0.3187375346998966,
+            "paper18": -0.17572744069812402,
+            "paper18_minus_paper01": -0.4944649753980206
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "target": "recovery_Ni_pct",
+            "paper01": 0.1886542054379639,
+            "paper18": -0.061768311232295314,
+            "paper18_minus_paper01": -0.2504225166702592
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "target": "recovery_Mn_pct",
+            "paper01": 0.21460399449371126,
+            "paper18": -0.28332671173360613,
+            "paper18_minus_paper01": -0.4979307062273174
+          },
+          {
+            "feature": "h2o2_concentration_vol_pct",
+            "target": "recovery_Li_pct",
+            "paper01": 0.12463057845741017,
+            "paper18": 0.23544779755791104,
+            "paper18_minus_paper01": 0.11081721910050087
+          },
+          {
+            "feature": "h2o2_concentration_vol_pct",
+            "target": "recovery_Co_pct",
+            "paper01": 0.23814622302098887,
+            "paper18": 0.15467968049355527,
+            "paper18_minus_paper01": -0.0834665425274336
+          },
+          {
+            "feature": "h2o2_concentration_vol_pct",
+            "target": "recovery_Ni_pct",
+            "paper01": 0.21227598580783458,
+            "paper18": 0.16085579250678034,
+            "paper18_minus_paper01": -0.05142019330105424
+          },
+          {
+            "feature": "h2o2_concentration_vol_pct",
+            "target": "recovery_Mn_pct",
+            "paper01": 0.23786174072770827,
+            "paper18": 0.1818108927928056,
+            "paper18_minus_paper01": -0.05605084793490267
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "target": "recovery_Li_pct",
+            "paper01": -0.18210902525962408,
+            "paper18": -0.24940085730547548,
+            "paper18_minus_paper01": -0.0672918320458514
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "target": "recovery_Co_pct",
+            "paper01": -0.18150317460114615,
+            "paper18": -0.35186847286020756,
+            "paper18_minus_paper01": -0.1703652982590614
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "target": "recovery_Ni_pct",
+            "paper01": -0.2058930953349616,
+            "paper18": -0.3595031790766805,
+            "paper18_minus_paper01": -0.1536100837417189
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "target": "recovery_Mn_pct",
+            "paper01": -0.2935542563016172,
+            "paper18": -0.39922567952021354,
+            "paper18_minus_paper01": -0.10567142321859635
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/07a_feature_target_correlations.png",
+          "caption": "The same process variables have materially different marginal relationships with recovery across the two papers."
+        },
+        {
+          "path": "plots/07b_full_correlation_matrices.png",
+          "caption": "Full numeric matrices expose within-paper collinearity and feed-composition structure."
+        },
+        {
+          "path": "plots/07c_correlation_difference.png",
+          "caption": "Large differences support source-specific models rather than a blind pooled row split."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Train/test split validation",
+      "status": "PASS",
+      "justification": "Saved splits have zero row and group overlap; target and group-size differences remain visible for interpretation.",
+      "evidence": [
+        "Combined LOGO holds each of the 65 groups out exactly once."
+      ],
+      "tables": {
+        "Split audit": [
+          {
+            "dataset": "Paper 01",
+            "split_rule": "GroupShuffleSplit 80/20",
+            "seed": 42,
+            "train_rows": 747,
+            "test_rows": 160,
+            "row_overlap": 0,
+            "train_groups": 23,
+            "test_groups": 6,
+            "group_overlap": 0
+          },
+          {
+            "dataset": "Paper 18",
+            "split_rule": "GroupShuffleSplit 80/20",
+            "seed": 42,
+            "train_rows": 3219,
+            "test_rows": 1096,
+            "row_overlap": 0,
+            "train_groups": 19,
+            "test_groups": 5,
+            "group_overlap": 0
+          },
+          {
+            "dataset": "Combined",
+            "split_rule": "LeaveOneGroupOut",
+            "seed": "deterministic",
+            "train_rows": "varies",
+            "test_rows": "one group",
+            "row_overlap": 0,
+            "train_groups": 64,
+            "test_groups": 1,
+            "group_overlap": 0,
+            "held_once": true
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/08a_group_sizes_by_split.png",
+          "caption": "Group sizes are uneven, so row-weighted performance can be dominated by large proxy or citation groups."
+        },
+        {
+          "path": "plots/08b_train_test_target_distributions.png",
+          "caption": "Train and held-out target distributions differ because complete groups, not random rows, are separated."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Reproducibility and provenance",
+      "status": "FAIL",
+      "justification": "Real source-hash and filename mismatches are retained as FAIL results; the verifier does not rewrite evidence files.",
+      "evidence": [
+        "Paper 01 cleaned hash does not match preprocessing provenance",
+        "Paper 18 cleaned hash does not match preprocessing provenance",
+        "Preparation scripts expect missing filenames: ['Paper_01_Nogueira_2026_Cleaned.csv', 'Paper_18_Ren_2025_Cleaned.csv']",
+        "Shared and saved combined CSV hashes differ, but parsed values and column order are identical; serialization/line endings differ",
+        "The legacy Paper 18 run used zero for 116 peroxide values that are missing in the current version",
+        "Legacy/current Paper 18 tables differ in exactly 116 cells."
+      ],
+      "tables": {
+        "Hash comparisons": [
+          {
+            "file": "Paper 01 cleaned",
+            "expected_sha256": "381f73cdb4b396c5160f1dd3a252e26f0d831ecc890bfee876ab74c715d04ce2",
+            "actual_sha256": "3861a51153997fb17b589dec1bcb4a18f1d84775ff297ea3bfede9cbc5c78fbd",
+            "match": false
+          },
+          {
+            "file": "Paper 01 preprocessed",
+            "expected_sha256": "3289cbc8fa8f31a01917a387486c2cc0d6979f73ee429b4103d70707f90a14cc",
+            "actual_sha256": "3289cbc8fa8f31a01917a387486c2cc0d6979f73ee429b4103d70707f90a14cc",
+            "match": true
+          },
+          {
+            "file": "Paper 18 cleaned",
+            "expected_sha256": "1e20fb4120e8f9d3daca90df5498105af43ff33a7795cc1cb37a7e3cb143aca4",
+            "actual_sha256": "935a7f3e7fb9d7952c52c677328e8b1f62f249323331164d6207c79da8a74b41",
+            "match": false
+          },
+          {
+            "file": "Paper 18 preprocessed",
+            "expected_sha256": "75654d1d013d3a08d1b2437250264ca6a41bb6a598cbefae5defcc566d965e16",
+            "actual_sha256": "75654d1d013d3a08d1b2437250264ca6a41bb6a598cbefae5defcc566d965e16",
+            "match": true
+          },
+          {
+            "file": "Paper 01 saved run",
+            "expected_sha256": "3289cbc8fa8f31a01917a387486c2cc0d6979f73ee429b4103d70707f90a14cc",
+            "actual_sha256": "3289cbc8fa8f31a01917a387486c2cc0d6979f73ee429b4103d70707f90a14cc",
+            "match": true
+          },
+          {
+            "file": "Paper 18 saved run",
+            "expected_sha256": "6781f687e99d67e98754b92b969efa41d616369a56329d201c370336f8d2efed",
+            "actual_sha256": "6781f687e99d67e98754b92b969efa41d616369a56329d201c370336f8d2efed",
+            "match": true
+          },
+          {
+            "file": "Reagent input in combined manifest",
+            "expected_sha256": "754ad186d1736672cae06e80513ee6de20f1f5f865bba67eeaee76a0be38afac",
+            "actual_sha256": "754ad186d1736672cae06e80513ee6de20f1f5f865bba67eeaee76a0be38afac",
+            "match": true
+          },
+          {
+            "file": "Shared combined vs saved combined artifact",
+            "expected_sha256": "6dfa5d982ce036a59b9fb8a247e6f9da1a46cd2d116e5af470f9789663a506e8",
+            "actual_sha256": "6cdc94d9be808292dc39279c973a49f9a730773fc1380fd570c9bbfaa64ed81e",
+            "match": false,
+            "parsed_content_equal": true
+          }
+        ],
+        "Filename audit": [
+          {
+            "expected_name": "Paper_01_Nogueira_2026_Cleaned.csv",
+            "exists": false
+          },
+          {
+            "expected_name": "Paper_18_Ren_2025_Cleaned.csv",
+            "exists": false
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/09_reproducibility_hashes.png",
+          "caption": "Preprocessed outputs match their provenance, while the current cleaned source copies do not."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Preprocessing-step proof",
+      "status": "PASS",
+      "justification": "Median imputation, StandardScaler, most-frequent categorical imputation, one-hot encoding, and target scaling are fitted on the training fold only.",
+      "evidence": [
+        "Scaled numeric max |mean|=2.18e-15; max |std\u22121|=6.66e-15.",
+        "Feature count changes from 6 raw inputs to 15 encoded inputs.",
+        "Scaled target mean=3.8e-16, std=1.000000."
+      ],
+      "tables": {
+        "Preprocessing statistics": [
+          {
+            "scaler_mean_matches_train": true,
+            "scaler_differs_from_full": true,
+            "scaled_train_max_abs_mean": 2.179723009257369e-15,
+            "scaled_train_max_abs_std_error": 6.661338147750939e-15,
+            "scaled_target_mean": 3.804780378902812e-16,
+            "scaled_target_std": 0.9999999999999998,
+            "input_feature_count": 6,
+            "encoded_feature_count": 15,
+            "encoded_feature_names": [
+              "numeric__temperature_C",
+              "numeric__reaction_time_min",
+              "numeric__acid_concentration_mol_L",
+              "numeric__h2o2_concentration_vol_pct",
+              "numeric__solid_to_liquid_ratio_g_L",
+              "categorical__acid_name_Acetic_acid",
+              "categorical__acid_name_Ascorbic_acid",
+              "categorical__acid_name_Citric_acid",
+              "categorical__acid_name_Formic_acid",
+              "categorical__acid_name_Hydrochloric_acid",
+              "categorical__acid_name_Lactic_acid",
+              "categorical__acid_name_Malic_acid",
+              "categorical__acid_name_Nitric_acid",
+              "categorical__acid_name_Oxalic_acid",
+              "categorical__acid_name_Sulfuric_acid"
+            ],
+            "numeric_train_means": {
+              "temperature_C": 56.93248995983936,
+              "reaction_time_min": 89.71351628737172,
+              "acid_concentration_mol_L": 2.4129718875502006,
+              "h2o2_concentration_vol_pct": 0.8165736828490244,
+              "solid_to_liquid_ratio_g_L": 37.20541437537795
+            },
+            "numeric_full_means": {
+              "temperature_C": 58.537563395810366,
+              "reaction_time_min": 137.71995222344728,
+              "acid_concentration_mol_L": 2.4304851157662624,
+              "h2o2_concentration_vol_pct": 0.7102982812439045,
+              "solid_to_liquid_ratio_g_L": 39.6234688038302
+            }
+          }
+        ],
+        "Scaled numeric summary": [
+          {
+            "feature": "temperature_C",
+            "raw_mean": 56.93248995983936,
+            "scaled_mean": 1.0968468436055763e-16,
+            "scaled_std": 1.000000000000003
+          },
+          {
+            "feature": "reaction_time_min",
+            "raw_mean": 89.71351628737172,
+            "scaled_mean": 7.821350290615644e-16,
+            "scaled_std": 0.999999999999998
+          },
+          {
+            "feature": "acid_concentration_mol_L",
+            "raw_mean": 2.4129718875502006,
+            "scaled_mean": 2.179723009257369e-15,
+            "scaled_std": 0.9999999999999937
+          },
+          {
+            "feature": "h2o2_concentration_vol_pct",
+            "raw_mean": 0.8165736828490244,
+            "scaled_mean": 9.14336284805082e-16,
+            "scaled_std": 0.9999999999999954
+          },
+          {
+            "feature": "solid_to_liquid_ratio_g_L",
+            "raw_mean": 37.20541437537795,
+            "scaled_mean": 6.271942655847605e-17,
+            "scaled_std": 1.0000000000000067
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/10_preprocessing_proof.png",
+          "caption": "Training-fold scaling produces mean \u22480 and standard deviation \u22481 without using held-out rows."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Model evidence",
+      "status": "CAUTION",
+      "justification": "Saved grouped predictions support model diagnostics, but results remain exploratory and do not meet the 95% within-\u00b110 aspiration.",
+      "evidence": [
+        "Best pooled within-\u00b110 rate is 40.6%; the 95% aspiration is not achieved."
+      ],
+      "tables": {
+        "Metrics by source, metal, and model": [
+          {
+            "source": "Paper 01",
+            "metal": "Co",
+            "model": "ann",
+            "n": 760.0,
+            "mae": 20.29591531207097,
+            "rmse": 25.123104039225876,
+            "r2": 0.25119948552593585,
+            "within_10_pct": 28.421052631578945
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Co",
+            "model": "gradient_boosting",
+            "n": 760.0,
+            "mae": 16.930993864451352,
+            "rmse": 20.970451627789323,
+            "r2": 0.4782828564192215,
+            "within_10_pct": 34.078947368421055
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Co",
+            "model": "krr",
+            "n": 760.0,
+            "mae": 20.192212527039832,
+            "rmse": 24.528537641983753,
+            "r2": 0.28622249920892784,
+            "within_10_pct": 26.57894736842105
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Co",
+            "model": "median_baseline",
+            "n": 760.0,
+            "mae": 25.37781008278849,
+            "rmse": 31.595042017943783,
+            "r2": -0.18428823512836345,
+            "within_10_pct": 29.47368421052631
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Co",
+            "model": "random_forest",
+            "n": 760.0,
+            "mae": 15.212930392927243,
+            "rmse": 20.518185258437033,
+            "r2": 0.5005437709086471,
+            "within_10_pct": 45.78947368421053
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Co",
+            "model": "svr",
+            "n": 760.0,
+            "mae": 19.84071216876659,
+            "rmse": 25.505744039052992,
+            "r2": 0.22821642004472897,
+            "within_10_pct": 36.05263157894737
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Li",
+            "model": "ann",
+            "n": 760.0,
+            "mae": 15.630155933574217,
+            "rmse": 20.127252578296172,
+            "r2": 0.2616674180065093,
+            "within_10_pct": 40.78947368421053
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Li",
+            "model": "gradient_boosting",
+            "n": 760.0,
+            "mae": 12.796965036007535,
+            "rmse": 16.41508492302917,
+            "r2": 0.5089007075575637,
+            "within_10_pct": 47.10526315789474
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Li",
+            "model": "krr",
+            "n": 760.0,
+            "mae": 14.237452626448576,
+            "rmse": 18.448488388296507,
+            "r2": 0.3796959523222896,
+            "within_10_pct": 42.10526315789473
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Li",
+            "model": "median_baseline",
+            "n": 760.0,
+            "mae": 18.53735131341425,
+            "rmse": 23.970820305901377,
+            "r2": -0.047246296589980696,
+            "within_10_pct": 33.421052631578945
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Li",
+            "model": "random_forest",
+            "n": 760.0,
+            "mae": 11.567298843770043,
+            "rmse": 15.665626742183157,
+            "r2": 0.5527209160096684,
+            "within_10_pct": 54.473684210526315
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Li",
+            "model": "svr",
+            "n": 760.0,
+            "mae": 15.068549978388727,
+            "rmse": 20.265996605103894,
+            "r2": 0.2514531764482586,
+            "within_10_pct": 43.815789473684205
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Mn",
+            "model": "ann",
+            "n": 760.0,
+            "mae": 25.205502848174703,
+            "rmse": 34.08403862220186,
+            "r2": -0.10242499510747738,
+            "within_10_pct": 28.55263157894737
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Mn",
+            "model": "gradient_boosting",
+            "n": 760.0,
+            "mae": 22.060489742354257,
+            "rmse": 29.338723983976593,
+            "r2": 0.18317429449388223,
+            "within_10_pct": 34.078947368421055
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Mn",
+            "model": "krr",
+            "n": 760.0,
+            "mae": 24.52930735949281,
+            "rmse": 31.541473232550683,
+            "r2": 0.05591542341987443,
+            "within_10_pct": 25.526315789473685
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Mn",
+            "model": "median_baseline",
+            "n": 760.0,
+            "mae": 29.008896202230076,
+            "rmse": 34.7011014535497,
+            "r2": -0.14270327981970587,
+            "within_10_pct": 20.789473684210527
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Mn",
+            "model": "random_forest",
+            "n": 760.0,
+            "mae": 20.90785178500711,
+            "rmse": 28.698358260674027,
+            "r2": 0.21844227580270725,
+            "within_10_pct": 38.68421052631579
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Mn",
+            "model": "svr",
+            "n": 760.0,
+            "mae": 23.262670951374258,
+            "rmse": 32.580122263278156,
+            "r2": -0.00728501545335658,
+            "within_10_pct": 39.86842105263158
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Ni",
+            "model": "ann",
+            "n": 760.0,
+            "mae": 22.31358146856886,
+            "rmse": 30.07256767563377,
+            "r2": 0.019040541615278905,
+            "within_10_pct": 33.28947368421053
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Ni",
+            "model": "gradient_boosting",
+            "n": 760.0,
+            "mae": 18.584160910651253,
+            "rmse": 24.181823056753277,
+            "r2": 0.3657096337993758,
+            "within_10_pct": 35.0
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Ni",
+            "model": "krr",
+            "n": 760.0,
+            "mae": 22.411612824524756,
+            "rmse": 27.67790717516618,
+            "r2": 0.16904685831437116,
+            "within_10_pct": 26.31578947368421
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Ni",
+            "model": "median_baseline",
+            "n": 760.0,
+            "mae": 27.794324820974552,
+            "rmse": 33.165673914488885,
+            "r2": -0.19312979213818093,
+            "within_10_pct": 20.789473684210527
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Ni",
+            "model": "random_forest",
+            "n": 760.0,
+            "mae": 18.467117426224124,
+            "rmse": 25.503893736450685,
+            "r2": 0.29445776319942374,
+            "within_10_pct": 41.44736842105263
+          },
+          {
+            "source": "Paper 01",
+            "metal": "Ni",
+            "model": "svr",
+            "n": 760.0,
+            "mae": 21.92479740715779,
+            "rmse": 29.809211622195573,
+            "r2": 0.03614652472481661,
+            "within_10_pct": 35.78947368421053
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Co",
+            "model": "ann",
+            "n": 522.0,
+            "mae": 28.20541477839695,
+            "rmse": 34.995172352137324,
+            "r2": -0.4816687500396981,
+            "within_10_pct": 25.095785440613028
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Co",
+            "model": "gradient_boosting",
+            "n": 522.0,
+            "mae": 24.62104258442139,
+            "rmse": 31.27791295782134,
+            "r2": -0.18361478420577515,
+            "within_10_pct": 25.67049808429119
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Co",
+            "model": "krr",
+            "n": 522.0,
+            "mae": 25.670874498762878,
+            "rmse": 31.551755177369806,
+            "r2": -0.20443091555899606,
+            "within_10_pct": 23.563218390804597
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Co",
+            "model": "median_baseline",
+            "n": 522.0,
+            "mae": 26.543400107685276,
+            "rmse": 30.59871068214145,
+            "r2": -0.13276833990725567,
+            "within_10_pct": 20.88122605363985
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Co",
+            "model": "random_forest",
+            "n": 522.0,
+            "mae": 24.684314541898342,
+            "rmse": 33.2132703094685,
+            "r2": -0.3346215338177696,
+            "within_10_pct": 35.63218390804598
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Co",
+            "model": "svr",
+            "n": 522.0,
+            "mae": 29.459788781519116,
+            "rmse": 38.937988021106776,
+            "r2": -0.8343485555416084,
+            "within_10_pct": 29.693486590038315
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Li",
+            "model": "ann",
+            "n": 522.0,
+            "mae": 21.6998895438224,
+            "rmse": 26.573996853928236,
+            "r2": 0.11963627032061608,
+            "within_10_pct": 27.39463601532567
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Li",
+            "model": "gradient_boosting",
+            "n": 522.0,
+            "mae": 22.314691669914453,
+            "rmse": 26.73147698704482,
+            "r2": 0.10917110810362252,
+            "within_10_pct": 26.436781609195403
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Li",
+            "model": "krr",
+            "n": 522.0,
+            "mae": 25.91470782594366,
+            "rmse": 29.344992337280306,
+            "r2": -0.073535434831272,
+            "within_10_pct": 18.39080459770115
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Li",
+            "model": "median_baseline",
+            "n": 522.0,
+            "mae": 29.989189703754747,
+            "rmse": 35.87160664076664,
+            "r2": -0.6041687074231874,
+            "within_10_pct": 13.984674329501914
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Li",
+            "model": "random_forest",
+            "n": 522.0,
+            "mae": 22.21437541013973,
+            "rmse": 28.33373069732739,
+            "r2": -0.0008198412713467107,
+            "within_10_pct": 33.14176245210728
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Li",
+            "model": "svr",
+            "n": 522.0,
+            "mae": 27.467843497214805,
+            "rmse": 33.36404464979433,
+            "r2": -0.3877325358427426,
+            "within_10_pct": 20.306513409961685
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Mn",
+            "model": "ann",
+            "n": 522.0,
+            "mae": 28.587892658486417,
+            "rmse": 35.146505888159,
+            "r2": -0.49829385710766294,
+            "within_10_pct": 18.582375478927204
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Mn",
+            "model": "gradient_boosting",
+            "n": 522.0,
+            "mae": 25.1007729291752,
+            "rmse": 30.667105106456805,
+            "r2": -0.1407178845012309,
+            "within_10_pct": 23.946360153256705
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Mn",
+            "model": "krr",
+            "n": 522.0,
+            "mae": 26.82359003184224,
+            "rmse": 32.11448367572732,
+            "r2": -0.25093451432725766,
+            "within_10_pct": 22.988505747126435
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Mn",
+            "model": "median_baseline",
+            "n": 522.0,
+            "mae": 26.90238512386847,
+            "rmse": 30.96792694922426,
+            "r2": -0.16320686049069,
+            "within_10_pct": 20.689655172413794
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Mn",
+            "model": "random_forest",
+            "n": 522.0,
+            "mae": 23.39987403057065,
+            "rmse": 30.82449528657712,
+            "r2": -0.15245674971011391,
+            "within_10_pct": 34.2911877394636
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Mn",
+            "model": "svr",
+            "n": 522.0,
+            "mae": 29.307566123939104,
+            "rmse": 38.033582921066916,
+            "r2": -0.7545557273193773,
+            "within_10_pct": 24.521072796934863
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Ni",
+            "model": "ann",
+            "n": 522.0,
+            "mae": 28.338515960065955,
+            "rmse": 34.11101704668652,
+            "r2": -0.13298335121116955,
+            "within_10_pct": 21.64750957854406
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Ni",
+            "model": "gradient_boosting",
+            "n": 522.0,
+            "mae": 29.56669777632373,
+            "rmse": 35.98037628170359,
+            "r2": -0.26056601113938926,
+            "within_10_pct": 22.796934865900383
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Ni",
+            "model": "krr",
+            "n": 522.0,
+            "mae": 27.919668081273105,
+            "rmse": 32.917587860862454,
+            "r2": -0.055091679263012505,
+            "within_10_pct": 19.54022988505747
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Ni",
+            "model": "median_baseline",
+            "n": 522.0,
+            "mae": 32.42096792015225,
+            "rmse": 35.70665232363634,
+            "r2": -0.24145922766686945,
+            "within_10_pct": 12.835249042145595
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Ni",
+            "model": "random_forest",
+            "n": 522.0,
+            "mae": 29.182688347531,
+            "rmse": 38.13564154370848,
+            "r2": -0.41610776707651453,
+            "within_10_pct": 30.268199233716476
+          },
+          {
+            "source": "Paper 18",
+            "metal": "Ni",
+            "model": "svr",
+            "n": 522.0,
+            "mae": 29.800014268202197,
+            "rmse": 39.84384027756721,
+            "r2": -0.5458116363030012,
+            "within_10_pct": 33.33333333333333
+          },
+          {
+            "source": "Reagents",
+            "metal": "Co",
+            "model": "ann",
+            "n": 34.0,
+            "mae": 21.57902747569913,
+            "rmse": 29.269687545968758,
+            "r2": -10.878673417659305,
+            "within_10_pct": 26.47058823529412
+          },
+          {
+            "source": "Reagents",
+            "metal": "Co",
+            "model": "gradient_boosting",
+            "n": 34.0,
+            "mae": 18.99579478363862,
+            "rmse": 24.080726881931543,
+            "r2": -7.040275937843381,
+            "within_10_pct": 32.35294117647059
+          },
+          {
+            "source": "Reagents",
+            "metal": "Co",
+            "model": "krr",
+            "n": 34.0,
+            "mae": 20.96660642921432,
+            "rmse": 26.485194193901208,
+            "r2": -8.726085719578657,
+            "within_10_pct": 41.17647058823529
+          },
+          {
+            "source": "Reagents",
+            "metal": "Co",
+            "model": "median_baseline",
+            "n": 34.0,
+            "mae": 50.149702873344225,
+            "rmse": 50.8633011308506,
+            "r2": -34.87078296802046,
+            "within_10_pct": 0.0
+          },
+          {
+            "source": "Reagents",
+            "metal": "Co",
+            "model": "random_forest",
+            "n": 34.0,
+            "mae": 17.612457929336976,
+            "rmse": 21.58954141062846,
+            "r2": -5.462768574977374,
+            "within_10_pct": 38.23529411764706
+          },
+          {
+            "source": "Reagents",
+            "metal": "Co",
+            "model": "svr",
+            "n": 34.0,
+            "mae": 19.63952822372182,
+            "rmse": 25.37296806596092,
+            "r2": -7.9263583028421465,
+            "within_10_pct": 41.17647058823529
+          },
+          {
+            "source": "Reagents",
+            "metal": "Li",
+            "model": "ann",
+            "n": 36.0,
+            "mae": 6.7056213396847415,
+            "rmse": 9.361457325649193,
+            "r2": -8.364407942114564,
+            "within_10_pct": 72.22222222222221
+          },
+          {
+            "source": "Reagents",
+            "metal": "Li",
+            "model": "gradient_boosting",
+            "n": 36.0,
+            "mae": 10.481363176049447,
+            "rmse": 14.64601085206079,
+            "r2": -21.92092309539966,
+            "within_10_pct": 66.66666666666666
+          },
+          {
+            "source": "Reagents",
+            "metal": "Li",
+            "model": "krr",
+            "n": 36.0,
+            "mae": 9.588562924531136,
+            "rmse": 13.205125345461829,
+            "r2": -17.63281434582037,
+            "within_10_pct": 66.66666666666666
+          },
+          {
+            "source": "Reagents",
+            "metal": "Li",
+            "model": "median_baseline",
+            "n": 36.0,
+            "mae": 18.242959626257257,
+            "rmse": 18.497530590948948,
+            "r2": -35.561239373387515,
+            "within_10_pct": 2.7777777777777777
+          },
+          {
+            "source": "Reagents",
+            "metal": "Li",
+            "model": "random_forest",
+            "n": 36.0,
+            "mae": 8.419231968805697,
+            "rmse": 12.382704546157617,
+            "r2": -15.384169121182357,
+            "within_10_pct": 77.77777777777779
+          },
+          {
+            "source": "Reagents",
+            "metal": "Li",
+            "model": "svr",
+            "n": 36.0,
+            "mae": 9.64063850107724,
+            "rmse": 14.04630828290193,
+            "r2": -20.082290466746272,
+            "within_10_pct": 77.77777777777779
+          },
+          {
+            "source": "Reagents",
+            "metal": "Mn",
+            "model": "ann",
+            "n": 13.0,
+            "mae": 22.366766101704084,
+            "rmse": 28.119242789327558,
+            "r2": -3.7347362846102,
+            "within_10_pct": 30.76923076923077
+          },
+          {
+            "source": "Reagents",
+            "metal": "Mn",
+            "model": "gradient_boosting",
+            "n": 13.0,
+            "mae": 24.329551695977933,
+            "rmse": 28.91743163890953,
+            "r2": -4.007350440671222,
+            "within_10_pct": 23.076923076923077
+          },
+          {
+            "source": "Reagents",
+            "metal": "Mn",
+            "model": "krr",
+            "n": 13.0,
+            "mae": 27.60576848708795,
+            "rmse": 31.95652102294297,
+            "r2": -5.115155966845592,
+            "within_10_pct": 15.384615384615385
+          },
+          {
+            "source": "Reagents",
+            "metal": "Mn",
+            "model": "median_baseline",
+            "n": 13.0,
+            "mae": 46.802646538461545,
+            "rmse": 48.55334544247712,
+            "r2": -13.116494716785118,
+            "within_10_pct": 7.6923076923076925
+          },
+          {
+            "source": "Reagents",
+            "metal": "Mn",
+            "model": "random_forest",
+            "n": 13.0,
+            "mae": 20.843033498471854,
+            "rmse": 23.99407535551127,
+            "r2": -2.447438984520805,
+            "within_10_pct": 30.76923076923077
+          },
+          {
+            "source": "Reagents",
+            "metal": "Mn",
+            "model": "svr",
+            "n": 13.0,
+            "mae": 25.496910393554394,
+            "rmse": 31.106951136739664,
+            "r2": -4.794332933963176,
+            "within_10_pct": 30.76923076923077
+          },
+          {
+            "source": "Reagents",
+            "metal": "Ni",
+            "model": "ann",
+            "n": 13.0,
+            "mae": 16.382114773251384,
+            "rmse": 32.57248550085936,
+            "r2": -57.62564443762167,
+            "within_10_pct": 76.92307692307693
+          },
+          {
+            "source": "Reagents",
+            "metal": "Ni",
+            "model": "gradient_boosting",
+            "n": 13.0,
+            "mae": 11.908875929755634,
+            "rmse": 15.729248208595537,
+            "r2": -12.671046553598384,
+            "within_10_pct": 69.23076923076923
+          },
+          {
+            "source": "Reagents",
+            "metal": "Ni",
+            "model": "krr",
+            "n": 13.0,
+            "mae": 20.09763728318916,
+            "rmse": 23.502331350268005,
+            "r2": -29.52162981627747,
+            "within_10_pct": 15.384615384615385
+          },
+          {
+            "source": "Reagents",
+            "metal": "Ni",
+            "model": "median_baseline",
+            "n": 13.0,
+            "mae": 47.88702129220543,
+            "rmse": 48.07561790720226,
+            "r2": -126.71313935072479,
+            "within_10_pct": 0.0
+          },
+          {
+            "source": "Reagents",
+            "metal": "Ni",
+            "model": "random_forest",
+            "n": 13.0,
+            "mae": 7.315282768912248,
+            "rmse": 8.827111639122862,
+            "r2": -3.3054948032870426,
+            "within_10_pct": 76.92307692307693
+          },
+          {
+            "source": "Reagents",
+            "metal": "Ni",
+            "model": "svr",
+            "n": 13.0,
+            "mae": 16.154287319167715,
+            "rmse": 22.983730220751827,
+            "r2": -28.189513823551323,
+            "within_10_pct": 61.53846153846154
+          }
+        ],
+        "Overall model metrics": [
+          {
+            "model": "ann",
+            "n": 5224.0,
+            "mae": 23.09787464323796,
+            "rmse": 29.912578097145335,
+            "r2": 0.10017434734011743,
+            "within_10_pct": 29.268759571209802
+          },
+          {
+            "model": "gradient_boosting",
+            "n": 5224.0,
+            "mae": 20.676558557768516,
+            "rmse": 26.71924782016642,
+            "r2": 0.28204184114018427,
+            "within_10_pct": 32.63782542113323
+          },
+          {
+            "model": "krr",
+            "n": 5224.0,
+            "mae": 22.783977167675644,
+            "rmse": 28.280065331008558,
+            "r2": 0.19571217253634499,
+            "within_10_pct": 26.780245022970906
+          },
+          {
+            "model": "median_baseline",
+            "n": 5224.0,
+            "mae": 26.917223379658832,
+            "rmse": 32.25224374156263,
+            "r2": -0.04609360121438155,
+            "within_10_pct": 22.071209800918837
+          },
+          {
+            "model": "random_forest",
+            "n": 5224.0,
+            "mae": 19.807645208405262,
+            "rmse": 27.34638421222441,
+            "r2": 0.24794344385087486,
+            "within_10_pct": 40.62021439509954
+          },
+          {
+            "model": "svr",
+            "n": 5224.0,
+            "mae": 23.545208406284452,
+            "rmse": 31.831931724339693,
+            "r2": -0.01900582909916393,
+            "within_10_pct": 34.43721286370597
+          }
+        ],
+        "Permutation importance": [
+          {
+            "metal": "Li",
+            "feature": "temperature_C",
+            "importance": 1.133215305465022,
+            "std": 0.24690514482063905
+          },
+          {
+            "metal": "Li",
+            "feature": "reaction_time_min",
+            "importance": 7.102293771859995,
+            "std": 0.29813255606258277
+          },
+          {
+            "metal": "Li",
+            "feature": "acid_concentration_mol_L",
+            "importance": 2.352418408045047,
+            "std": 0.43388732323904583
+          },
+          {
+            "metal": "Li",
+            "feature": "h2o2_concentration_vol_pct",
+            "importance": 0.07390164481846935,
+            "std": 0.09893396777223908
+          },
+          {
+            "metal": "Li",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "importance": 2.562318916957152,
+            "std": 0.6676733414818138
+          },
+          {
+            "metal": "Li",
+            "feature": "acid_name",
+            "importance": 0.7764995359251211,
+            "std": 0.04156265372356782
+          },
+          {
+            "metal": "Li",
+            "feature": "inputNi",
+            "importance": 0.18771863190642732,
+            "std": 0.245908909504141
+          },
+          {
+            "metal": "Li",
+            "feature": "inputMn",
+            "importance": 0.2339450916310669,
+            "std": 0.020957842668501123
+          },
+          {
+            "metal": "Li",
+            "feature": "inputCo",
+            "importance": 0.054171404596534835,
+            "std": 0.05566963744444318
+          },
+          {
+            "metal": "Co",
+            "feature": "temperature_C",
+            "importance": 2.0835084254225027,
+            "std": 0.06262921186701884
+          },
+          {
+            "metal": "Co",
+            "feature": "reaction_time_min",
+            "importance": 5.489149952543275,
+            "std": 0.14398743317280457
+          },
+          {
+            "metal": "Co",
+            "feature": "acid_concentration_mol_L",
+            "importance": 9.013427838362238,
+            "std": 1.1467308689045803
+          },
+          {
+            "metal": "Co",
+            "feature": "h2o2_concentration_vol_pct",
+            "importance": 1.360038251193182,
+            "std": 0.3244838232930334
+          },
+          {
+            "metal": "Co",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "importance": 2.781347403504148,
+            "std": 0.3252296386349548
+          },
+          {
+            "metal": "Co",
+            "feature": "acid_name",
+            "importance": 1.1400174302072141,
+            "std": 0.12046509971581414
+          },
+          {
+            "metal": "Co",
+            "feature": "inputNi",
+            "importance": 0.3207621436994774,
+            "std": 0.10881864804399329
+          },
+          {
+            "metal": "Co",
+            "feature": "inputMn",
+            "importance": 0.5468466284701557,
+            "std": 0.1020995317665718
+          },
+          {
+            "metal": "Co",
+            "feature": "inputCo",
+            "importance": 0.10787168757305092,
+            "std": 0.04974660693767749
+          },
+          {
+            "metal": "Ni",
+            "feature": "temperature_C",
+            "importance": 2.1008045623037503,
+            "std": 0.25499986233513117
+          },
+          {
+            "metal": "Ni",
+            "feature": "reaction_time_min",
+            "importance": 5.3725395902478645,
+            "std": 0.4801851392500074
+          },
+          {
+            "metal": "Ni",
+            "feature": "acid_concentration_mol_L",
+            "importance": 6.296254462334119,
+            "std": 0.32670502416448965
+          },
+          {
+            "metal": "Ni",
+            "feature": "h2o2_concentration_vol_pct",
+            "importance": 1.3034610467690513,
+            "std": 0.3374171306448482
+          },
+          {
+            "metal": "Ni",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "importance": 0.8054880482368697,
+            "std": 0.09210098382330312
+          },
+          {
+            "metal": "Ni",
+            "feature": "acid_name",
+            "importance": 0.6355798927142603,
+            "std": 0.08239238311642794
+          },
+          {
+            "metal": "Ni",
+            "feature": "inputNi",
+            "importance": 1.065391034286409,
+            "std": 0.5501842396590486
+          },
+          {
+            "metal": "Ni",
+            "feature": "inputMn",
+            "importance": -0.32665074230654767,
+            "std": 0.0904926906628388
+          },
+          {
+            "metal": "Ni",
+            "feature": "inputCo",
+            "importance": 0.14328649130008012,
+            "std": 0.14669517309784819
+          },
+          {
+            "metal": "Mn",
+            "feature": "temperature_C",
+            "importance": -0.12047087709472493,
+            "std": 0.35113196041979766
+          },
+          {
+            "metal": "Mn",
+            "feature": "reaction_time_min",
+            "importance": 2.0337873808511566,
+            "std": 0.4687605715323072
+          },
+          {
+            "metal": "Mn",
+            "feature": "acid_concentration_mol_L",
+            "importance": 7.087178257381979,
+            "std": 1.0698076387935667
+          },
+          {
+            "metal": "Mn",
+            "feature": "h2o2_concentration_vol_pct",
+            "importance": -0.036316911323999314,
+            "std": 0.13657075872006907
+          },
+          {
+            "metal": "Mn",
+            "feature": "solid_to_liquid_ratio_g_L",
+            "importance": 1.412470126665749,
+            "std": 0.5447838850909088
+          },
+          {
+            "metal": "Mn",
+            "feature": "acid_name",
+            "importance": -0.5188426220386523,
+            "std": 0.16276842975465997
+          },
+          {
+            "metal": "Mn",
+            "feature": "inputNi",
+            "importance": -0.22468128918630725,
+            "std": 0.323115895690611
+          },
+          {
+            "metal": "Mn",
+            "feature": "inputMn",
+            "importance": 0.34954140719160165,
+            "std": 0.0614206002148056
+          },
+          {
+            "metal": "Mn",
+            "feature": "inputCo",
+            "importance": 0.32557062153383143,
+            "std": 0.2634823834894792
+          }
+        ]
+      },
+      "plots": [
+        {
+          "path": "plots/11a_model_metrics.png",
+          "caption": "Metrics reuse saved leave-one-group-out predictions; the median baseline is shown beside all five regressors."
+        },
+        {
+          "path": "plots/11b_parity_and_residuals.png",
+          "caption": "Random Forest parity and residual plots use only saved held-out predictions, with 0\u2013100 axes and the y=x reference."
+        },
+        {
+          "path": "plots/11c_logo_group_errors.png",
+          "caption": "Group errors are highly uneven; labels include each held-out group size."
+        },
+        {
+          "path": "plots/11d_permutation_importance.png",
+          "caption": "Permutation importance is computed on Paper 01 held-out groups only; no held-out target is used to refit or tune the model."
+        }
+      ]
+    }
+  ]
+}

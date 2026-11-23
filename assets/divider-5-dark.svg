@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="26" viewBox="0 0 1280 26" role="img">
+  <title>Animated dark palette bar divider</title><desc>Five palette segments with a travelling highlight. Motion stops for reduced-motion viewers.</desc>
+  <style>.motion{display:none}@media (prefers-reduced-motion:no-preference){.motion{display:inline}.shine{animation:travel 8s cubic-bezier(.77,0,.175,1) infinite}@keyframes travel{0%,100%{transform:translateX(-240px);opacity:0}12%,88%{opacity:.75}96%{transform:translateX(1520px);opacity:0}}}</style>
+  <defs><linearGradient id="s"><stop stop-color="#fafa0f" stop-opacity="0"/><stop offset=".5" stop-color="#fafa0f"/><stop offset="1" stop-color="#fafa0f" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1280" height="26" fill="#03071e"/><g><rect x="40" y="9" width="240" height="8" fill="#3b0ed1"/><rect x="280" y="9" width="240" height="8" fill="#6600a5"/><rect x="520" y="9" width="240" height="8" fill="#a10efd"/><rect x="760" y="9" width="240" height="8" fill="#ffaa00"/><rect x="1000" y="9" width="240" height="8" fill="#fafa0f"/></g><rect class="shine motion" x="0" y="5" width="240" height="16" fill="url(#s)"/>
+</svg>

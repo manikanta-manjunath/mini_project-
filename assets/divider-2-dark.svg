@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="24" viewBox="0 0 1280 24" role="img">
+  <title>Animated dark neon line divider</title><desc>A thin neon line with a violet-to-amber pulse moving from left to right. Motion stops for reduced-motion viewers.</desc>
+  <style>.motion{display:none}@media (prefers-reduced-motion:no-preference){.motion{display:inline}.pulse{animation:travel 5s cubic-bezier(.77,0,.175,1) infinite}@keyframes travel{0%,100%{transform:translateX(-180px);opacity:0}10%,88%{opacity:1}96%{transform:translateX(1460px);opacity:0}}}</style>
+  <defs><linearGradient id="g"><stop stop-color="#3b0ed1"/><stop offset=".5" stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient></defs>
+  <rect width="1280" height="24" fill="#03071e"/><path d="M24 12H1256" stroke="#6600a5" stroke-width="2" opacity=".7"/><rect class="pulse motion" x="0" y="8" width="180" height="8" rx="4" fill="url(#g)"/>
+</svg>

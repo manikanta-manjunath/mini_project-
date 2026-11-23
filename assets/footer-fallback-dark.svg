@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="120" viewBox="0 0 1280 120" role="img">
+  <title>Animated dark Battery Recovery ML footer</title><desc>A local palette-gradient wave footer with slow ambient motion. Motion stops for reduced-motion viewers.</desc>
+  <style>.motion{display:none}@media (prefers-reduced-motion:no-preference){.motion{display:inline}.wave{animation:drift 12s cubic-bezier(.77,0,.175,1) infinite}@keyframes drift{0%,100%{transform:translateX(-18px);opacity:.65}50%{transform:translateX(18px);opacity:1}}}</style>
+  <defs><linearGradient id="g"><stop stop-color="#3b0ed1"/><stop offset=".5" stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient></defs>
+  <rect width="1280" height="120" fill="#03071e"/><path d="M0 42C180 4 330 92 520 45S875 18 1280 58V120H0Z" fill="url(#g)" opacity=".75"/><path class="wave motion" d="M-20 54C180 12 340 96 530 52s360-30 790 15" fill="none" stroke="#fafa0f" stroke-width="4"/><text x="640" y="94" text-anchor="middle" fill="#fafa0f" font-family="Georgia,'Times New Roman',serif" font-size="28" font-weight="700">Battery Recovery ML</text>
+</svg>

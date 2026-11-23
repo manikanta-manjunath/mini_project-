@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+  <title>Li-Recovery ML optical battery recycling logo</title>
+  <desc>A dark logo with an impossible hexagonal battery loop, recycling arrows, and Li Co Ni Mn neural nodes.</desc>
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#6600a5" stop-opacity="0.55"/><stop offset="1" stop-color="#03071e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cycle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a10efd"/><stop offset="1" stop-color="#ffaa00"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="38" fill="#03071e"/>
+  <circle cx="256" cy="210" r="210" fill="url(#glow)"/>
+  <circle cx="256" cy="210" r="174" fill="none" stroke="#6600a5" stroke-width="2"/>
+  <circle cx="256" cy="210" r="160" fill="none" stroke="#3b0ed1" stroke-width="1" opacity="0.8"/>
+  <g fill="none" stroke="url(#cycle)" stroke-width="12" stroke-linecap="round">
+    <path d="M165 70A156 156 0 0 1 342 65"/><path d="M417 161a156 156 0 0 1-70 166"/><path d="M246 367A156 156 0 0 1 95 224"/>
+  </g>
+  <g fill="#ffaa00"><path d="m350 65-23-14 4 27Z"/><path d="m347 327 27-4-18-21Z"/><path d="m95 224-8 26 27-9Z"/></g>
+  <g opacity="0.9" stroke-width="28" stroke-linejoin="round" fill="none">
+    <path d="M256 104 352 160 352 272" stroke="#3b0ed1"/>
+    <path d="M352 272 256 328 160 272" stroke="#6600a5"/>
+    <path d="M160 272 160 160 256 104" stroke="#a10efd"/>
+  </g>
+  <path d="M256 127 330 170 330 256 256 299 182 256 182 170Z" fill="#03071e" stroke="#f4f1fb" stroke-width="3"/>
+  <path d="M214 177h84v62h-84z" fill="none" stroke="#ffffff" stroke-width="6" rx="8"/>
+  <path d="M298 194h10v28h-10" fill="#ffffff"/>
+  <path d="M235 208h42M256 187v42" stroke="#fafa0f" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#a10efd" stroke-width="1.5" opacity="0.8"><path d="M256 42 412 171 340 348 111 282 256 42"/><path d="M111 282 412 171M256 42 340 348"/></g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <g><circle cx="256" cy="42" r="21" fill="#3b0ed1"/><text x="256" y="47" fill="#ffffff">Li</text></g>
+    <g><circle cx="412" cy="171" r="21" fill="#6600a5"/><text x="412" y="176" fill="#ffffff">Co</text></g>
+    <g><circle cx="340" cy="348" r="21" fill="#a10efd"/><text x="340" y="353" fill="#ffffff">Ni</text></g>
+    <g><circle cx="111" cy="282" r="21" fill="#6600a5"/><text x="111" y="287" fill="#ffffff">Mn</text><circle cx="127" cy="267" r="4" fill="#fafa0f"/></g>
+  </g>
+  <text x="256" y="452" text-anchor="middle" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="38" font-weight="700">Li-Recovery ML</text>
+  <path d="M166 466H346" stroke="#fafa0f" stroke-width="3"/>
+  <text x="256" y="490" text-anchor="middle" fill="#f4f1fb" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">battery · recycling · prediction</text>
+</svg>

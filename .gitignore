@@ -23,3 +23,6 @@ __pycache__/
 
 # Model artifacts
 *.joblib
+
+# Local asset cache
+/assets/_cache/
