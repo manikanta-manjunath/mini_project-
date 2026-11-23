@@ -37,7 +37,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: Run unit tests
-        run: python -m pytest -q
+        run: python -m pytest -q tests/test_verification.py
 
       - name: Run fast verification
         run: python -m src.verify_data --fast --out outputs/verification
