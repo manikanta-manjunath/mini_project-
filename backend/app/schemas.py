@@ -1,11 +1,11 @@
 """Pydantic schemas for request, response, and manifest validation."""
 
-from datetime import datetime
 import math
+from datetime import datetime
 from pathlib import PurePosixPath
-from typing import Any, Dict, List, Literal, Optional, Union
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from typing import Any, Literal
 
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 # Target metals supported by project models
 TargetMetal = Literal["Li", "Co", "Ni", "Mn"]
@@ -15,13 +15,13 @@ class FeatureMetadata(BaseModel):
 
     name: str = Field(..., min_length=1, description="Feature column identifier")
     type: Literal["numeric", "categorical"] = Field(..., description="Data type of feature")
-    unit: Optional[str] = Field(None, description="Physical unit of measurement, e.g. °C, min, mol/L")
+    unit: str | None = Field(None, description="Physical unit of measurement, e.g. °C, min, mol/L")
     required: bool = Field(True, description="Whether the feature is required for inference")
-    default: Optional[Union[float, str]] = Field(None, description="Default value if omitted")
-    min_value: Optional[float] = Field(None, description="Recommended lower boundary")
-    max_value: Optional[float] = Field(None, description="Recommended upper boundary")
-    allowed_values: Optional[List[str]] = Field(None, description="Permitted values for categorical features")
-    description: Optional[str] = Field(None, description="Domain explanation of feature")
+    default: float | str | None = Field(None, description="Default value if omitted")
+    min_value: float | None = Field(None, description="Recommended lower boundary")
+    max_value: float | None = Field(None, description="Recommended upper boundary")
+    allowed_values: list[str] | None = Field(None, description="Permitted values for categorical features")
+    description: str | None = Field(None, description="Domain explanation of feature")
 
     @model_validator(mode="after")
     def validate_definition(self) -> "FeatureMetadata":
@@ -67,18 +67,18 @@ class ModelManifestSchema(BaseModel):
         pattern=r"^[0-9a-fA-F]{64}$",
         description="SHA-256 checksum for artifact integrity verification",
     )
-    features: List[FeatureMetadata] = Field(..., min_length=1, description="List of expected input features")
-    description: Optional[str] = Field(None, description="Model description and training provenance")
-    created_at: Optional[str] = Field(None, description="Model release date/timestamp")
+    features: list[FeatureMetadata] = Field(..., min_length=1, description="List of expected input features")
+    description: str | None = Field(None, description="Model description and training provenance")
+    created_at: str | None = Field(None, description="Model release date/timestamp")
     release_date: str = Field(..., min_length=1, description="Model release date ISO string")
     status: Literal["active", "inactive"] = Field(..., description="Model status")
     is_active: bool = Field(True, description="Whether this model is enabled for predictions")
     training_dataset_id: str = Field(..., min_length=1, description="Training dataset identifier")
-    library_versions: Dict[str, str] = Field(..., min_length=1, description="Key package versions")
-    validation_summary: Dict[str, Any] = Field(..., min_length=1, description="Validation metrics summary")
+    library_versions: dict[str, str] = Field(..., min_length=1, description="Key package versions")
+    validation_summary: dict[str, Any] = Field(..., min_length=1, description="Validation metrics summary")
     limitations: str = Field(..., min_length=1, description="Model limitations and boundary warnings")
-    mae: Optional[float] = Field(None, description="Mean Absolute Error on held-out validation")
-    r2_score: Optional[float] = Field(None, description="R2 score on held-out validation")
+    mae: float | None = Field(None, description="Mean Absolute Error on held-out validation")
+    r2_score: float | None = Field(None, description="R2 score on held-out validation")
 
     model_config = ConfigDict(extra="forbid")
 
@@ -115,12 +115,12 @@ class ModelPublicSchema(BaseModel):
     metal: TargetMetal = Field(..., description="Target metal this model predicts")
     algorithm: str = Field(..., description="Model algorithm name")
     status: str = Field(..., description="Availability status: active or inactive")
-    features: List[FeatureMetadata] = Field(..., description="List of accepted input features and ranges")
+    features: list[FeatureMetadata] = Field(..., description="List of accepted input features and ranges")
     release_date: str = Field(..., description="Model release date")
-    description: Optional[str] = Field(None, description="Model description and domain context")
-    limitations: Optional[str] = Field(None, description="Operational boundaries and limitations")
-    validation_summary: Optional[Dict[str, Any]] = Field(None, description="Held-out validation summary")
-    training_dataset_id: Optional[str] = Field(None, description="Source training dataset identifier")
+    description: str | None = Field(None, description="Model description and domain context")
+    limitations: str | None = Field(None, description="Operational boundaries and limitations")
+    validation_summary: dict[str, Any] | None = Field(None, description="Held-out validation summary")
+    training_dataset_id: str | None = Field(None, description="Source training dataset identifier")
 
 
 class PredictionRequest(BaseModel):
@@ -131,12 +131,12 @@ class PredictionRequest(BaseModel):
         description="Target metal to predict (Li, Co, Ni, or Mn)",
         examples=["Li"],
     )
-    model_version: Optional[str] = Field(
+    model_version: str | None = Field(
         None,
         description="Optional model version ID. If omitted, default active version for the metal is used.",
         examples=["krr-li-v1"],
     )
-    inputs: Dict[str, Any] = Field(
+    inputs: dict[str, Any] = Field(
         ...,
         description="Key-value mapping of operational parameters",
         examples=[{
@@ -160,13 +160,13 @@ class PredictionResponse(BaseModel):
         description="Predicted recovery percentage clipped to [0.0, 100.0]",
     )
     model_version: str = Field(..., description="Model version used for prediction")
-    warnings: List[str] = Field(default_factory=list, description="Operational or domain warning messages")
+    warnings: list[str] = Field(default_factory=list, description="Operational or domain warning messages")
 
 
 class BatchPredictionItem(BaseModel):
     """Single input item in a batch prediction request."""
 
-    inputs: Dict[str, Any] = Field(
+    inputs: dict[str, Any] = Field(
         ...,
         description="Operational parameters for this item",
         examples=[{
@@ -184,19 +184,19 @@ class BatchPredictionRequest(BaseModel):
     """Batch prediction request for 1-100 items conforming strictly to Step 4 specification."""
 
     metal: TargetMetal = Field(..., description="Target metal evaluated for all items", examples=["Li"])
-    model_version: Optional[str] = Field(
+    model_version: str | None = Field(
         None,
         description="Optional model version ID; default model used if omitted",
         examples=["krr-li-v1"],
     )
-    items: List[BatchPredictionItem] = Field(
+    items: list[BatchPredictionItem] = Field(
         ...,
         description="List of 1 to 100 input items",
     )
 
     @field_validator("items")
     @classmethod
-    def validate_items_count(cls, v: List[BatchPredictionItem]) -> List[BatchPredictionItem]:
+    def validate_items_count(cls, v: list[BatchPredictionItem]) -> list[BatchPredictionItem]:
         if len(v) < 1 or len(v) > 100:
           raise ValueError("Batch must contain between 1 and 100 items.")
         return v
@@ -207,7 +207,7 @@ class BatchItemResult(BaseModel):
 
     prediction_id: str
     predicted_recovery_pct: float
-    warnings: List[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
 
 class BatchPredictionResponse(BaseModel):
@@ -215,7 +215,7 @@ class BatchPredictionResponse(BaseModel):
 
     metal: TargetMetal
     model_version: str
-    predictions: List[BatchItemResult]
+    predictions: list[BatchItemResult]
 
 
 class PredictionRecordSchema(BaseModel):
@@ -224,10 +224,10 @@ class PredictionRecordSchema(BaseModel):
     prediction_id: str
     metal: str
     model_version: str
-    inputs: Dict[str, Any]
+    inputs: dict[str, Any]
     predicted_recovery_pct: float
     status: str
-    warnings: List[str]
+    warnings: list[str]
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -240,7 +240,7 @@ class HealthResponse(BaseModel):
     service: str = Field(..., description="Service identifier")
     version: str = Field(..., description="Service version")
     environment: str = Field(..., description="Runtime environment")
-    active_models: List[str] = Field(..., description="List of registered model versions")
+    active_models: list[str] = Field(..., description="List of registered model versions")
     database_connected: bool = Field(..., description="Whether database connection is healthy")
 
 
@@ -263,7 +263,7 @@ class ReadinessResponse(LivenessResponse):
 class ErrorDetail(BaseModel):
     """Specific parameter issue or validation failure detail."""
 
-    field: Optional[str] = Field(None, description="Field name where error occurred")
+    field: str | None = Field(None, description="Field name where error occurred")
     issue: str = Field(..., description="Description of the validation or operational issue")
 
 
@@ -272,7 +272,7 @@ class ErrorContent(BaseModel):
 
     code: str = Field(..., description="Machine-readable error code")
     message: str = Field(..., description="Human-readable safe error message")
-    details: List[ErrorDetail] = Field(default_factory=list, description="List of specific issue details")
+    details: list[ErrorDetail] = Field(default_factory=list, description="List of specific issue details")
 
 
 class ErrorResponse(BaseModel):

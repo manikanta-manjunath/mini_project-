@@ -6,8 +6,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from backend.app.database import Base, get_db, sync_model_versions
 import backend.app.main as main_module
+from backend.app.database import Base, get_db, sync_model_versions
 from backend.app.main import app
 from backend.app.predictor import model_registry
 

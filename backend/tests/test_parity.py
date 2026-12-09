@@ -7,7 +7,6 @@ from fastapi.testclient import TestClient
 
 from backend.app.predictor import model_registry
 
-
 MODEL_VERSIONS = {
     "Li": "krr-li-v1",
     "Co": "krr-co-v1",

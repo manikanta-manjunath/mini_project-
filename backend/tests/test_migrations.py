@@ -9,7 +9,6 @@ from sqlalchemy.engine import URL
 
 from backend.app.database import Base
 
-
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 

@@ -1,10 +1,9 @@
 """Application settings and environment configuration."""
 
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+
 from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -38,14 +37,14 @@ class Settings(BaseSettings):
     )
 
     # CORS and API access
-    allowed_origins: List[str] = Field(
+    allowed_origins: list[str] = Field(
         default_factory=lambda: ["*"],
         validation_alias=AliasChoices("ALLOWED_ORIGINS", "CORS_ORIGINS"),
     )
     cors_allow_credentials: bool = True
-    cors_allow_methods: List[str] = ["*"]
-    cors_allow_headers: List[str] = ["*"]
-    api_key: Optional[str] = None
+    cors_allow_methods: list[str] = ["*"]
+    cors_allow_headers: list[str] = ["*"]
+    api_key: str | None = None
 
     # Per-process request controls
     rate_limit_requests: int = Field(120, gt=0)
@@ -55,7 +54,7 @@ class Settings(BaseSettings):
     max_request_body_bytes: int = Field(1_048_576, gt=0)
 
     # Default model versions per metal target
-    default_models: Dict[str, str] = {
+    default_models: dict[str, str] = {
         "Li": "krr-li-v1",
         "Co": "krr-co-v1",
         "Ni": "krr-ni-v1",
@@ -78,7 +77,7 @@ class Settings(BaseSettings):
 
     @field_validator("api_key", mode="before")
     @classmethod
-    def normalize_api_key(cls, value: Optional[str]) -> Optional[str]:
+    def normalize_api_key(cls, value: str | None) -> str | None:
         if value is None:
             return None
         normalized = str(value).strip()
@@ -86,7 +85,7 @@ class Settings(BaseSettings):
 
     @field_validator("allowed_origins", mode="before")
     @classmethod
-    def normalize_allowed_origins(cls, value: Union[str, List[str]]) -> List[str]:
+    def normalize_allowed_origins(cls, value: str | list[str]) -> list[str]:
         if isinstance(value, str):
             value = [value]
         return [origin.strip() for origin in value]

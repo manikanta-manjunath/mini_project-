@@ -8,7 +8,7 @@ import logging
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import joblib
 import numpy as np
@@ -16,16 +16,16 @@ import pandas as pd
 from fastapi import HTTPException, status
 
 HTTP_422 = getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422)
-from sklearn.pipeline import Pipeline  # noqa: E402
+from sklearn.pipeline import Pipeline
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.models.krr import predict_krr  # noqa: E402
+from src.models.krr import predict_krr
 
-from .schemas import ModelManifestSchema, ModelPublicSchema, TargetMetal  # noqa: E402
-from .settings import settings  # noqa: E402
+from .schemas import ModelManifestSchema, ModelPublicSchema, TargetMetal
+from .settings import settings
 
 logger = logging.getLogger("backend.predictor")
 
@@ -44,10 +44,10 @@ class ModelRegistry:
 
     def __init__(
         self,
-        manifest_path: Optional[str] = None,
-        artifacts_dir: Optional[str] = None,
-        manifests_dir: Optional[str] = None,
-        models_dir: Optional[str] = None,
+        manifest_path: str | None = None,
+        artifacts_dir: str | None = None,
+        manifests_dir: str | None = None,
+        models_dir: str | None = None,
     ):
         self.manifest_path = Path(manifest_path).resolve() if manifest_path else None
         self.artifacts_dir = Path(artifacts_dir).resolve() if artifacts_dir else None
@@ -57,11 +57,11 @@ class ModelRegistry:
             if models_dir
             else (self.artifacts_dir.parent if self.artifacts_dir else None)
         )
-        self.manifests: Dict[str, ModelManifestSchema] = {}
-        self.pipelines: Dict[str, Pipeline] = {}
-        self.load_errors: Dict[str, str] = {}
+        self.manifests: dict[str, ModelManifestSchema] = {}
+        self.pipelines: dict[str, Pipeline] = {}
+        self.load_errors: dict[str, str] = {}
 
-    def resolve_artifact_path(self, artifact_filename: str) -> Optional[Path]:
+    def resolve_artifact_path(self, artifact_filename: str) -> Path | None:
         """Safely resolve artifact path relative to models or artifacts directory, preventing traversal."""
         if not self.models_dir:
             return None
@@ -82,7 +82,7 @@ class ModelRegistry:
         self.load_errors.clear()
 
         # Discover individual manifest files first (*.json, *.yaml, *.yml)
-        manifest_files: List[Path] = []
+        manifest_files: list[Path] = []
         if self.manifests_dir and self.manifests_dir.exists() and self.manifests_dir.is_dir():
             for pattern in ("*.json", "*.yaml", "*.yml"):
                 for p in self.manifests_dir.glob(pattern):
@@ -91,7 +91,7 @@ class ModelRegistry:
                         continue
                     manifest_files.append(p)
 
-        raw_items: List[Dict[str, Any]] = []
+        raw_items: list[dict[str, Any]] = []
         if manifest_files:
             for mf in manifest_files:
                 try:
@@ -105,7 +105,7 @@ class ModelRegistry:
                             raw_items.append(content)
                         elif isinstance(content, list):
                             raw_items.extend(content)
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001 - skip invalid optional manifests
                     logger.error(
                         "Failed to parse manifest file %s (%s).",
                         mf.name,
@@ -116,7 +116,7 @@ class ModelRegistry:
                 with open(self.manifest_path, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     raw_items = data.get("models", [])
-            except Exception as e:
+            except (OSError, UnicodeError, json.JSONDecodeError, AttributeError) as e:
                 logger.error("Failed to read manifest JSON (%s).", type(e).__name__)
                 return
 
@@ -162,7 +162,7 @@ class ModelRegistry:
                     manifest.metal,
                 )
 
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - isolate invalid model artifacts
                 version_id = manifest.model_version if manifest else "unknown"
                 logger.error(
                     "Model initialization failed for %s (%s).",
@@ -192,17 +192,17 @@ class ModelRegistry:
             training_dataset_id=manifest.training_dataset_id,
         )
 
-    def get_public_models(self) -> List[ModelPublicSchema]:
+    def get_public_models(self) -> list[ModelPublicSchema]:
         """Return list of all registered models in sanitized public format."""
         return [self.to_public_schema(m) for m in self.manifests.values()]
 
-    def get_public_model(self, model_version: str) -> Optional[ModelPublicSchema]:
+    def get_public_model(self, model_version: str) -> ModelPublicSchema | None:
         """Return single registered model in sanitized public format."""
         if model_version not in self.manifests:
             return None
         return self.to_public_schema(self.manifests[model_version])
 
-    def get_model_version_id(self, metal: TargetMetal, requested_version: Optional[str] = None) -> str:
+    def get_model_version_id(self, metal: TargetMetal, requested_version: str | None = None) -> str:
         """Resolve model version ID from user request or default settings."""
         if requested_version:
             if requested_version not in self.manifests:
@@ -252,17 +252,17 @@ class ModelRegistry:
     def _validate_single_dict(
         self,
         manifest: ModelManifestSchema,
-        user_inputs: Dict[str, Any],
+        user_inputs: dict[str, Any],
         item_prefix: str = "",
-    ) -> Tuple[Optional[Dict[str, Any]], List[str], List[Dict[str, str]]]:
+    ) -> tuple[dict[str, Any] | None, list[str], list[dict[str, str]]]:
         """Validate a single input dictionary against the model manifest.
 
         Returns (row_dict, warnings, errors).
         """
         manifest_feature_map = {feat.name: feat for feat in manifest.features}
-        errors: List[Dict[str, str]] = []
-        warnings: List[str] = []
-        row: Dict[str, Any] = {}
+        errors: list[dict[str, str]] = []
+        warnings: list[str] = []
+        row: dict[str, Any] = {}
 
         # 1. Unknown fields check
         unknown_fields = sorted(set(user_inputs.keys()) - set(manifest_feature_map.keys()))
@@ -326,14 +326,7 @@ class ModelRegistry:
                     })
                     continue
 
-                if feat.min_value is not None and val < feat.min_value:
-                    errors.append({
-                        "code": "VALUE_OUT_OF_RANGE",
-                        "message": f"Field '{fname}' is outside its allowed range.",
-                        "field": f"{item_prefix}{fname}",
-                        "issue": f"Allowed range is [{feat.min_value}, {feat.max_value}] {feat.unit or ''}.",
-                    })
-                elif feat.max_value is not None and val > feat.max_value:
+                if feat.min_value is not None and val < feat.min_value or feat.max_value is not None and val > feat.max_value:
                     errors.append({
                         "code": "VALUE_OUT_OF_RANGE",
                         "message": f"Field '{fname}' is outside its allowed range.",
@@ -367,8 +360,8 @@ class ModelRegistry:
     def validate_and_prepare_inputs(
         self,
         manifest: ModelManifestSchema,
-        user_inputs: Dict[str, Any],
-    ) -> Tuple[pd.DataFrame, List[str]]:
+        user_inputs: dict[str, Any],
+    ) -> tuple[pd.DataFrame, list[str]]:
         """Validate input parameters for a single prediction and build DataFrame."""
         row, warnings, errors = self._validate_single_dict(manifest, user_inputs, item_prefix="")
         if errors:
@@ -386,15 +379,15 @@ class ModelRegistry:
     def validate_and_prepare_batch_inputs(
         self,
         manifest: ModelManifestSchema,
-        items_inputs: List[Dict[str, Any]],
-    ) -> Tuple[pd.DataFrame, List[List[str]]]:
+        items_inputs: list[dict[str, Any]],
+    ) -> tuple[pd.DataFrame, list[list[str]]]:
         """Validate ALL items in a batch request first.
         
         Any failure returns 422 with item index + field and saves nothing.
         """
-        all_errors: List[Dict[str, str]] = []
-        all_rows: List[Dict[str, Any]] = []
-        all_warnings: List[List[str]] = []
+        all_errors: list[dict[str, str]] = []
+        all_rows: list[dict[str, Any]] = []
+        all_warnings: list[list[str]] = []
 
         for idx, item in enumerate(items_inputs):
             item_prefix = f"items[{idx}]."
@@ -420,9 +413,9 @@ class ModelRegistry:
     def predict(
         self,
         metal: TargetMetal,
-        requested_version: Optional[str],
-        inputs: Dict[str, Any],
-    ) -> Tuple[float, str, List[str]]:
+        requested_version: str | None,
+        inputs: dict[str, Any],
+    ) -> tuple[float, str, list[str]]:
         """Execute model prediction and enforce clipping to [0.0, 100.0]."""
         version_id = self.get_model_version_id(metal, requested_version)
         manifest = self.manifests[version_id]
@@ -444,7 +437,7 @@ class ModelRegistry:
             raw_prediction = predict_krr(pipeline, df)
             val = float(np.asarray(raw_prediction).ravel()[0])
             return round(val, 2), version_id, warnings
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - map estimator failures to a safe response
             logger.error("Inference execution failed (%s).", type(e).__name__)
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -458,9 +451,9 @@ class ModelRegistry:
     def predict_batch(
         self,
         metal: TargetMetal,
-        requested_version: Optional[str],
-        items_inputs: List[Dict[str, Any]],
-    ) -> Tuple[List[float], str, List[List[str]]]:
+        requested_version: str | None,
+        items_inputs: list[dict[str, Any]],
+    ) -> tuple[list[float], str, list[list[str]]]:
         """Execute batch predictions on verified pipeline with all-or-nothing validation."""
         version_id = self.get_model_version_id(metal, requested_version)
         manifest = self.manifests[version_id]
@@ -485,7 +478,7 @@ class ModelRegistry:
             if len(clipped_vals) != len(items_inputs):
                 raise ValueError("Prediction count did not match batch size.")
             return clipped_vals, version_id, all_warnings
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - map estimator failures to a safe response
             logger.error("Batch inference failed (%s).", type(e).__name__)
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

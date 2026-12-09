@@ -13,7 +13,6 @@ from sqlalchemy.engine import URL
 from backend.app.database import ModelVersionRecord, Prediction
 from backend.scripts.verify_db_crud import redact_database_url, run_verification
 
-
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 

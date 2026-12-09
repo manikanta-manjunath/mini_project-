@@ -12,8 +12,9 @@ Verifies:
 - Responses never leak stack traces, file paths, or credentials
 """
 
-import uuid
 import logging
+import uuid
+
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient

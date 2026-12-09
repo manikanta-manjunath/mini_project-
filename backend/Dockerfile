@@ -20,6 +20,7 @@ RUN addgroup --system appgroup && adduser --system --group appuser
 
 COPY --from=builder /root/.local /home/appuser/.local
 ENV PATH=/home/appuser/.local/bin:$PATH
+ENV PYTHONUSERBASE=/home/appuser/.local
 ENV PYTHONUNBUFFERED=1
 
 # Copy backend source code and model artifacts

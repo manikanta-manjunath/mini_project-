@@ -14,7 +14,6 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from typing import Optional
 from urllib.parse import urlparse, urlunparse
 
 from alembic import command
@@ -22,7 +21,6 @@ from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker
-
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BACKEND_DIR.parent
@@ -43,7 +41,7 @@ def redact_database_url(database_url: str) -> str:
     return urlunparse(parsed._replace(netloc=netloc))
 
 
-def run_verification(database_url: Optional[str] = None, skip_migrate: bool = False, keep_data: bool = False) -> int:
+def run_verification(database_url: str | None = None, skip_migrate: bool = False, keep_data: bool = False) -> int:
     """Verify DB connection, Alembic schema, and API CRUD roundtrip."""
     if database_url:
         os.environ["DATABASE_URL"] = database_url
@@ -74,7 +72,7 @@ def run_verification(database_url: Optional[str] = None, skip_migrate: bool = Fa
                 print(f"[2/5] Database connection OK (dialect={dialect}, user={db_user}, db={db_name})")
             else:
                 print(f"[2/5] Database connection OK (dialect={dialect})")
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - report all connection failures uniformly
         print(f"[FAIL] Database connection failed ({type(exc).__name__}): {exc}")
         engine.dispose()
         return 1
@@ -95,7 +93,7 @@ def run_verification(database_url: Optional[str] = None, skip_migrate: bool = Fa
             engine.dispose()
             return 1
         print(f"[3/5] Schema verification OK (tables={sorted(expected_tables)})")
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - report all verification failures uniformly
         print(f"[FAIL] Schema/migration check failed ({type(exc).__name__}): {exc}")
         engine.dispose()
         return 1
