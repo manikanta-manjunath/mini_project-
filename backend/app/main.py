@@ -43,12 +43,10 @@ from .database import (
 from .predictor import model_registry
 from .schemas import (
     BatchItemResult,
-    BatchPredictionItem,
     BatchPredictionRequest,
     BatchPredictionResponse,
     ErrorResponse,
     LivenessResponse,
-    ModelManifestSchema,
     ModelPublicSchema,
     PredictionRecordSchema,
     PredictionRequest,

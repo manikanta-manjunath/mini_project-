@@ -26,3 +26,6 @@ __pycache__/
 
 # Local asset cache
 /assets/_cache/
+
+# Allow required backend model artifacts
+!backend/models/artifacts/*.joblib

@@ -16,16 +16,16 @@ import pandas as pd
 from fastapi import HTTPException, status
 
 HTTP_422 = getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422)
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import Pipeline  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.models.krr import predict_krr
+from src.models.krr import predict_krr  # noqa: E402
 
-from .schemas import FeatureMetadata, ModelManifestSchema, ModelPublicSchema, TargetMetal
-from .settings import settings
+from .schemas import ModelManifestSchema, ModelPublicSchema, TargetMetal  # noqa: E402
+from .settings import settings  # noqa: E402
 
 logger = logging.getLogger("backend.predictor")
 

@@ -1,6 +1,5 @@
 """Application settings and environment configuration."""
 
-import os
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 from pydantic import AliasChoices, Field, field_validator, model_validator
@@ -64,10 +63,18 @@ class Settings(BaseSettings):
     }
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=BASE_DIR / "backend" / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_postgresql_driver(cls, value: str) -> str:
+        for prefix in ("postgres://", "postgresql://", "postgresql+psycopg2://"):
+            if value.startswith(prefix):
+                return f"postgresql+psycopg://{value[len(prefix):]}"
+        return value
 
     @field_validator("api_key", mode="before")
     @classmethod

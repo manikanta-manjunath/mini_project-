@@ -169,16 +169,25 @@ class BatchPredictionItem(BaseModel):
     inputs: Dict[str, Any] = Field(
         ...,
         description="Operational parameters for this item",
+        examples=[{
+            "temperature_C": 80.0,
+            "reaction_time_min": 60.0,
+            "acid_concentration_mol_L": 2.0,
+            "acid_name": "HCl",
+            "h2o2_concentration_vol_pct": 0.0,
+            "solid_to_liquid_ratio_g_L": 50.0,
+        }],
     )
 
 
 class BatchPredictionRequest(BaseModel):
     """Batch prediction request for 1-100 items conforming strictly to Step 4 specification."""
 
-    metal: TargetMetal = Field(..., description="Target metal evaluated for all items")
+    metal: TargetMetal = Field(..., description="Target metal evaluated for all items", examples=["Li"])
     model_version: Optional[str] = Field(
         None,
         description="Optional model version ID; default model used if omitted",
+        examples=["krr-li-v1"],
     )
     items: List[BatchPredictionItem] = Field(
         ...,

@@ -1,6 +1,5 @@
 """Comprehensive test suite for Battery Recovery Lab API endpoints."""
 
-import pytest
 from fastapi.testclient import TestClient
 
 

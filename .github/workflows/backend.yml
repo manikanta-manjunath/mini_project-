@@ -1,0 +1,100 @@
+name: Backend CI
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "src/**"
+      - ".github/workflows/backend.yml"
+      - ".gitignore"
+      - ".dockerignore"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "src/**"
+      - ".github/workflows/backend.yml"
+      - ".gitignore"
+      - ".dockerignore"
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite-tests:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite:///./battery_recovery.db
+      AUTO_MIGRATE: "false"
+      ALLOWED_ORIGINS: '["*"]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend and CI dependencies
+        run: python -m pip install -r backend/requirements.txt ruff pytest-cov
+      - name: Lint backend
+        run: ruff check backend/app backend/tests backend/scripts
+      - name: Run SQLite tests with coverage
+        run: python -m pytest backend/tests -q --cov=backend.app --cov-report=term-missing
+
+  postgres-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: battery_recovery_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d battery_recovery_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql+psycopg://ci_user:ci_password@localhost:5432/battery_recovery_test
+      TEST_POSTGRES_URL: postgresql+psycopg://ci_user:ci_password@localhost:5432/battery_recovery_test
+      AUTO_MIGRATE: "false"
+      ALLOWED_ORIGINS: '["*"]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend and CI dependencies
+        run: python -m pip install -r backend/requirements.txt ruff pytest-cov
+      - name: Run PostgreSQL integration and backend tests
+        run: python -m pytest backend/tests -q --cov=backend.app --cov-report=term-missing
+
+  docker-compose-smoke:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_USER: ci_user
+      POSTGRES_PASSWORD: ci_password
+      POSTGRES_DB: battery_recovery_test
+      ALLOWED_ORIGINS: '["http://localhost:3000"]'
+      AUTO_MIGRATE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start API and PostgreSQL
+        run: docker compose -f backend/docker-compose.yml up --build -d
+      - name: Verify API readiness against PostgreSQL
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8000/ready; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f backend/docker-compose.yml logs
+          exit 1
+      - name: Stop Compose services
+        if: always()
+        run: docker compose -f backend/docker-compose.yml down --volumes
