@@ -1,0 +1,1383 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Battery Recovery Lab API",
+    "description": "Backend API for estimating battery metal recovery percentages (Li, Co, Ni, Mn) from reviewed leaching operating parameters. Predictions are estimates, are clipped to 0-100%, and require experimental validation before operational use.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Root Index",
+        "description": "Return service discovery URLs; this is not a dependency health check.",
+        "operationId": "root_index__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Root Index  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Liveness check under API prefix",
+        "description": "Report process liveness without probing database or model dependencies.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivenessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Liveness check",
+        "description": "Report process liveness without probing database or model dependencies.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivenessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ready": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Readiness check under API prefix",
+        "description": "Report whether required database and model dependencies are available.",
+        "operationId": "readiness_check_api_v1_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Readiness check",
+        "description": "Report whether required database and model dependencies are available.",
+        "operationId": "readiness_check_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "List registered prediction models",
+        "description": "Return public manifests for registered model versions.",
+        "operationId": "get_models_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModelPublicSchema"
+                  },
+                  "type": "array",
+                  "title": "Response Get Models Api V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/{model_version}": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Get model manifest by version identifier",
+        "description": "Return sanitized feature requirements for one model version; artifact paths and checksums are omitted.",
+        "operationId": "get_model_by_version_api_v1_models__model_version__get",
+        "parameters": [
+          {
+            "name": "model_version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelPublicSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Model version not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions": {
+      "post": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Generate metal recovery prediction",
+        "description": "Validate a single request, run the selected fitted pipeline, clip the estimate to 0-100%, and persist a successful record.",
+        "operationId": "create_metal_prediction_api_v1_predictions_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Model version not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input features or parameter values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model pipeline unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "List past prediction records",
+        "description": "List newest-first prediction records with optional metal, model, timestamp, and pagination filters.",
+        "operationId": "get_prediction_history_api_v1_predictions_get",
+        "parameters": [
+          {
+            "name": "metal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Li",
+                    "Co",
+                    "Ni",
+                    "Mn"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter history by target metal",
+              "title": "Metal"
+            },
+            "description": "Filter history by target metal"
+          },
+          {
+            "name": "model_version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by model version",
+              "title": "Model Version"
+            },
+            "description": "Filter by model version"
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inclusive ISO-8601 lower timestamp",
+              "title": "Date From"
+            },
+            "description": "Inclusive ISO-8601 lower timestamp"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inclusive ISO-8601 upper timestamp",
+              "title": "Date To"
+            },
+            "description": "Inclusive ISO-8601 upper timestamp"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "description": "Maximum records to return",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "Maximum records to return"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Offset for pagination",
+              "default": 0,
+              "title": "Offset"
+            },
+            "description": "Offset for pagination"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PredictionRecordSchema"
+                  },
+                  "title": "Response Get Prediction History Api V1 Predictions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions/batch": {
+      "post": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Generate and persist a batch of metal recovery predictions",
+        "description": "Validate every item before inference and persist all records atomically. Any invalid item returns 422 and saves no rows.",
+        "operationId": "create_batch_metal_predictions_api_v1_predictions_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchPredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPredictionResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Model version not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid batch or input features",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model pipeline unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions/export": {
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Export prediction history as JSON or CSV",
+        "description": "Export a bounded filtered set as CSV or JSON. CSV cells beginning with formula characters are protected.",
+        "operationId": "export_prediction_history_api_v1_predictions_export_get",
+        "parameters": [
+          {
+            "name": "metal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Li",
+                    "Co",
+                    "Ni",
+                    "Mn"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter history by target metal",
+              "title": "Metal"
+            },
+            "description": "Filter history by target metal"
+          },
+          {
+            "name": "model_version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by model version",
+              "title": "Model Version"
+            },
+            "description": "Filter by model version"
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inclusive ISO-8601 lower timestamp",
+              "title": "Date From"
+            },
+            "description": "Inclusive ISO-8601 lower timestamp"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inclusive ISO-8601 upper timestamp",
+              "title": "Date To"
+            },
+            "description": "Inclusive ISO-8601 upper timestamp"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "csv",
+                "json"
+              ],
+              "type": "string",
+              "description": "Export format",
+              "default": "csv",
+              "title": "Format"
+            },
+            "description": "Export format"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "description": "Maximum records to export",
+              "default": 1000,
+              "title": "Limit"
+            },
+            "description": "Maximum records to export"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions/{prediction_id}": {
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Get single prediction by ID",
+        "description": "Retrieve one stored prediction record by its server-generated UUID.",
+        "operationId": "get_single_prediction_api_v1_predictions__prediction_id__get",
+        "parameters": [
+          {
+            "name": "prediction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Prediction Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionRecordSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Prediction record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchItemResult": {
+        "properties": {
+          "prediction_id": {
+            "type": "string",
+            "title": "Prediction Id"
+          },
+          "predicted_recovery_pct": {
+            "type": "number",
+            "title": "Predicted Recovery Pct"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction_id",
+          "predicted_recovery_pct"
+        ],
+        "title": "BatchItemResult",
+        "description": "Prediction result for a single item in a batch."
+      },
+      "BatchPredictionItem": {
+        "properties": {
+          "inputs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Inputs",
+            "description": "Operational parameters for this item",
+            "examples": [
+              {
+                "acid_concentration_mol_L": 2.0,
+                "acid_name": "HCl",
+                "h2o2_concentration_vol_pct": 0.0,
+                "reaction_time_min": 60.0,
+                "solid_to_liquid_ratio_g_L": 50.0,
+                "temperature_C": 80.0
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "inputs"
+        ],
+        "title": "BatchPredictionItem",
+        "description": "Single input item in a batch prediction request."
+      },
+      "BatchPredictionRequest": {
+        "properties": {
+          "metal": {
+            "type": "string",
+            "enum": [
+              "Li",
+              "Co",
+              "Ni",
+              "Mn"
+            ],
+            "title": "Metal",
+            "description": "Target metal evaluated for all items",
+            "examples": [
+              "Li"
+            ]
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version",
+            "description": "Optional model version ID; default model used if omitted",
+            "examples": [
+              "krr-li-v1"
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BatchPredictionItem"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "List of 1 to 100 input items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metal",
+          "items"
+        ],
+        "title": "BatchPredictionRequest",
+        "description": "Batch prediction request for 1-100 items conforming strictly to Step 4 specification."
+      },
+      "BatchPredictionResponse": {
+        "properties": {
+          "metal": {
+            "type": "string",
+            "enum": [
+              "Li",
+              "Co",
+              "Ni",
+              "Mn"
+            ],
+            "title": "Metal"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/BatchItemResult"
+            },
+            "type": "array",
+            "title": "Predictions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metal",
+          "model_version",
+          "predictions"
+        ],
+        "title": "BatchPredictionResponse",
+        "description": "Batch response containing metal, model_version, and ordered predictions."
+      },
+      "ErrorContent": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Machine-readable error code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Human-readable safe error message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details",
+            "description": "List of specific issue details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorContent",
+        "description": "Standardized error container."
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field",
+            "description": "Field name where error occurred"
+          },
+          "issue": {
+            "type": "string",
+            "title": "Issue",
+            "description": "Description of the validation or operational issue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "issue"
+        ],
+        "title": "ErrorDetail",
+        "description": "Specific parameter issue or validation failure detail."
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorContent",
+            "description": "Structured error payload"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "Request tracking identifier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "title": "ErrorResponse",
+        "description": "Standardized error response conforming strictly to Step 3 specification."
+      },
+      "FeatureMetadata": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name",
+            "description": "Feature column identifier"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "numeric",
+              "categorical"
+            ],
+            "title": "Type",
+            "description": "Data type of feature"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit",
+            "description": "Physical unit of measurement, e.g. °C, min, mol/L"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required",
+            "description": "Whether the feature is required for inference",
+            "default": true
+          },
+          "default": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default",
+            "description": "Default value if omitted"
+          },
+          "min_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Value",
+            "description": "Recommended lower boundary"
+          },
+          "max_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Value",
+            "description": "Recommended upper boundary"
+          },
+          "allowed_values": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed Values",
+            "description": "Permitted values for categorical features"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Domain explanation of feature"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "FeatureMetadata",
+        "description": "Metadata describing a single feature accepted by a model."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LivenessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "environment"
+        ],
+        "title": "LivenessResponse",
+        "description": "Minimal liveness response that does not probe dependencies."
+      },
+      "ModelPublicSchema": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "description": "Unique immutable model version identifier"
+          },
+          "metal": {
+            "type": "string",
+            "enum": [
+              "Li",
+              "Co",
+              "Ni",
+              "Mn"
+            ],
+            "title": "Metal",
+            "description": "Target metal this model predicts"
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm",
+            "description": "Model algorithm name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Availability status: active or inactive"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureMetadata"
+            },
+            "type": "array",
+            "title": "Features",
+            "description": "List of accepted input features and ranges"
+          },
+          "release_date": {
+            "type": "string",
+            "title": "Release Date",
+            "description": "Model release date"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Model description and domain context"
+          },
+          "limitations": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limitations",
+            "description": "Operational boundaries and limitations"
+          },
+          "validation_summary": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Summary",
+            "description": "Held-out validation summary"
+          },
+          "training_dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Dataset Id",
+            "description": "Source training dataset identifier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_version",
+          "metal",
+          "algorithm",
+          "status",
+          "features",
+          "release_date"
+        ],
+        "title": "ModelPublicSchema",
+        "description": "Sanitized public model information for API responses.\n\nStrictly satisfies security rules: never exposes filesystem paths, URIs, or checksums."
+      },
+      "PredictionRecordSchema": {
+        "properties": {
+          "prediction_id": {
+            "type": "string",
+            "title": "Prediction Id"
+          },
+          "metal": {
+            "type": "string",
+            "title": "Metal"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "inputs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Inputs"
+          },
+          "predicted_recovery_pct": {
+            "type": "number",
+            "title": "Predicted Recovery Pct"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction_id",
+          "metal",
+          "model_version",
+          "inputs",
+          "predicted_recovery_pct",
+          "status",
+          "warnings",
+          "created_at"
+        ],
+        "title": "PredictionRecordSchema",
+        "description": "Detailed stored prediction record including inputs and timestamp."
+      },
+      "PredictionRequest": {
+        "properties": {
+          "metal": {
+            "type": "string",
+            "enum": [
+              "Li",
+              "Co",
+              "Ni",
+              "Mn"
+            ],
+            "title": "Metal",
+            "description": "Target metal to predict (Li, Co, Ni, or Mn)",
+            "examples": [
+              "Li"
+            ]
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version",
+            "description": "Optional model version ID. If omitted, default active version for the metal is used.",
+            "examples": [
+              "krr-li-v1"
+            ]
+          },
+          "inputs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Inputs",
+            "description": "Key-value mapping of operational parameters",
+            "examples": [
+              {
+                "acid_concentration_mol_L": 2.0,
+                "acid_name": "HCl",
+                "h2o2_concentration_vol_pct": 0.0,
+                "reaction_time_min": 60.0,
+                "solid_to_liquid_ratio_g_L": 50.0,
+                "temperature_C": 80.0
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "metal",
+          "inputs"
+        ],
+        "title": "PredictionRequest",
+        "description": "Request payload for model inference matching the backend.md contract."
+      },
+      "PredictionResponse": {
+        "properties": {
+          "prediction_id": {
+            "type": "string",
+            "title": "Prediction Id",
+            "description": "Server-generated unique identifier for this record"
+          },
+          "metal": {
+            "type": "string",
+            "enum": [
+              "Li",
+              "Co",
+              "Ni",
+              "Mn"
+            ],
+            "title": "Metal",
+            "description": "Target metal evaluated"
+          },
+          "predicted_recovery_pct": {
+            "type": "number",
+            "title": "Predicted Recovery Pct",
+            "description": "Predicted recovery percentage clipped to [0.0, 100.0]"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "description": "Model version used for prediction"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Operational or domain warning messages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction_id",
+          "metal",
+          "predicted_recovery_pct",
+          "model_version"
+        ],
+        "title": "PredictionResponse",
+        "description": "Prediction response conforming strictly to backend.md."
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "database_connected": {
+            "type": "boolean",
+            "title": "Database Connected"
+          },
+          "models_loaded": {
+            "type": "boolean",
+            "title": "Models Loaded"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "environment",
+          "database_connected",
+          "models_loaded"
+        ],
+        "title": "ReadinessResponse",
+        "description": "Readiness response exposing dependency status without diagnostic details."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "System",
+      "description": "Liveness and readiness information. Health endpoints do not probe dependencies."
+    },
+    {
+      "name": "Models",
+      "description": "Discoverable model versions and the exact input features accepted by each manifest."
+    },
+    {
+      "name": "Predictions",
+      "description": "Create, list, retrieve, and export validated metal recovery predictions."
+    }
+  ]
+}

@@ -17,14 +17,14 @@ import uuid
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Tuple
+from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
@@ -43,12 +43,10 @@ from .database import (
 from .predictor import model_registry
 from .schemas import (
     BatchItemResult,
-    BatchPredictionItem,
     BatchPredictionRequest,
     BatchPredictionResponse,
     ErrorResponse,
     LivenessResponse,
-    ModelManifestSchema,
     ModelPublicSchema,
     PredictionRecordSchema,
     PredictionRequest,
@@ -101,7 +99,7 @@ for handler in logging.root.handlers:
 
 logger = logging.getLogger("backend.main")
 logger.addFilter(log_filter)
-rate_limit_buckets: Dict[tuple, deque] = defaultdict(deque)
+rate_limit_buckets: dict[tuple, deque] = defaultdict(deque)
 
 
 def get_route_template(request: Request) -> str:
@@ -125,8 +123,8 @@ def make_error_response(
     status_code: int,
     code: str,
     message: str,
-    details: Optional[List[Dict[str, Any]]] = None,
-    request_id: Optional[str] = None,
+    details: list[dict[str, Any]] | None = None,
+    request_id: str | None = None,
 ) -> JSONResponse:
     """Generate a consistent JSON error response conforming strictly to Step 3 specification."""
     if details is None:
@@ -214,7 +212,7 @@ async def lifespan(app: FastAPI):
             cfg.attributes["configure_logger"] = False
             alembic.command.upgrade(cfg, "head")
             logger.info("Alembic auto-migration executed: upgrade head.")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - migrations must fail closed
             logger.critical("Alembic auto-migration failed (%s); startup aborted.", type(e).__name__)
             raise RuntimeError("Database migrations failed; application startup aborted.") from None
 
@@ -232,7 +230,7 @@ async def lifespan(app: FastAPI):
                 verified_active_versions=set(model_registry.pipelines.keys()),
             )
             logger.info("Synchronized model versions into database.")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - isolate model registry startup failures
         logger.error("Model registry initialization failed (%s).", type(e).__name__)
 
     yield
@@ -441,7 +439,7 @@ async def global_unhandled_exception_handler(request: Request, exc: Exception):
 
 
 @app.get("/", tags=["System"])
-async def root_index() -> Dict[str, Any]:
+async def root_index() -> dict[str, Any]:
     """Root endpoint welcoming clients and referencing documentation."""
     return {
         "service": settings.app_name,
@@ -482,11 +480,11 @@ async def health_check() -> LivenessResponse:
     tags=["System"],
     summary="Readiness check under API prefix",
 )
-async def readiness_check(db: Session = Depends(get_db)) -> ReadinessResponse:
+async def readiness_check(db: Annotated[Session, Depends(get_db)]) -> ReadinessResponse:
     """Report whether required database and model dependencies are available."""
     try:
         db.execute(text("SELECT 1"))
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - readiness must fail closed on probe errors
         logger.error("Readiness database probe failed (%s).", type(exc).__name__)
         raise HTTPException(
             status_code=503,
@@ -524,11 +522,11 @@ async def readiness_check(db: Session = Depends(get_db)) -> ReadinessResponse:
 
 @app.get(
     f"{settings.api_prefix}/models",
-    response_model=List[ModelPublicSchema],
+    response_model=list[ModelPublicSchema],
     tags=["Models"],
     summary="List registered prediction models",
 )
-async def get_models() -> List[ModelPublicSchema]:
+async def get_models() -> list[ModelPublicSchema]:
     """Return manifests for all registered model versions."""
     return model_registry.get_public_models()
 
@@ -571,7 +569,7 @@ async def get_model_by_version(model_version: str) -> ModelPublicSchema:
 async def create_metal_prediction(
     request: PredictionRequest,
     http_request: Request,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ) -> PredictionResponse:
     """Run model inference to predict battery metal recovery percentage.
 
@@ -646,7 +644,7 @@ async def create_metal_prediction(
 async def create_batch_metal_predictions(
     request: BatchPredictionRequest,
     http_request: Request,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ) -> BatchPredictionResponse:
     """Validate all batch inputs, predict them, then save them atomically."""
     if not model_registry.pipelines:
@@ -719,20 +717,20 @@ async def create_batch_metal_predictions(
 
 @app.get(
     f"{settings.api_prefix}/predictions",
-    response_model=List[PredictionRecordSchema],
+    response_model=list[PredictionRecordSchema],
     tags=["Predictions"],
     summary="List past prediction records",
 )
 async def get_prediction_history(
     http_request: Request,
-    metal: Optional[TargetMetal] = Query(None, description="Filter history by target metal"),
-    model_version: Optional[str] = Query(None, min_length=1, description="Filter by model version"),
-    date_from: Optional[datetime] = Query(None, description="Inclusive ISO-8601 lower timestamp"),
-    date_to: Optional[datetime] = Query(None, description="Inclusive ISO-8601 upper timestamp"),
-    limit: int = Query(50, ge=1, le=500, description="Maximum records to return"),
-    offset: int = Query(0, ge=0, description="Offset for pagination"),
-    db: Session = Depends(get_db),
-) -> List[PredictionRecordSchema]:
+    db: Annotated[Session, Depends(get_db)],
+    metal: Annotated[TargetMetal | None, Query(description="Filter history by target metal")] = None,
+    model_version: Annotated[str | None, Query(min_length=1, description="Filter by model version")] = None,
+    date_from: Annotated[datetime | None, Query(description="Inclusive ISO-8601 lower timestamp")] = None,
+    date_to: Annotated[datetime | None, Query(description="Inclusive ISO-8601 upper timestamp")] = None,
+    limit: Annotated[int, Query(ge=1, le=500, description="Maximum records to return")] = 50,
+    offset: Annotated[int, Query(ge=0, description="Offset for pagination")] = 0,
+) -> list[PredictionRecordSchema]:
     """Retrieve historical prediction inquiries from database."""
     http_request.state.model_version = model_version
     normalized_from, normalized_to = normalize_date_filters(date_from, date_to)
@@ -761,15 +759,15 @@ async def get_prediction_history(
 
 
 def normalize_date_filters(
-    date_from: Optional[datetime],
-    date_to: Optional[datetime],
-) -> Tuple[Optional[datetime], Optional[datetime]]:
-    def as_utc(value: Optional[datetime]) -> Optional[datetime]:
+    date_from: datetime | None,
+    date_to: datetime | None,
+) -> tuple[datetime | None, datetime | None]:
+    def as_utc(value: datetime | None) -> datetime | None:
         if value is None:
             return None
         if value.tzinfo is None:
-            value = value.replace(tzinfo=timezone.utc)
-        value = value.astimezone(timezone.utc)
+            value = value.replace(tzinfo=UTC)
+        value = value.astimezone(UTC)
         if settings.database_url.startswith("sqlite"):
             return value.replace(tzinfo=None)
         return value
@@ -800,13 +798,13 @@ def csv_safe_cell(value: Any) -> str:
 )
 async def export_prediction_history(
     http_request: Request,
-    metal: Optional[TargetMetal] = Query(None, description="Filter history by target metal"),
-    model_version: Optional[str] = Query(None, min_length=1, description="Filter by model version"),
-    date_from: Optional[datetime] = Query(None, description="Inclusive ISO-8601 lower timestamp"),
-    date_to: Optional[datetime] = Query(None, description="Inclusive ISO-8601 upper timestamp"),
-    format: Literal["csv", "json"] = Query("csv", description="Export format"),
-    limit: int = Query(1000, ge=1, le=10000, description="Maximum records to export"),
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
+    metal: Annotated[TargetMetal | None, Query(description="Filter history by target metal")] = None,
+    model_version: Annotated[str | None, Query(min_length=1, description="Filter by model version")] = None,
+    date_from: Annotated[datetime | None, Query(description="Inclusive ISO-8601 lower timestamp")] = None,
+    date_to: Annotated[datetime | None, Query(description="Inclusive ISO-8601 upper timestamp")] = None,
+    format: Annotated[Literal["csv", "json"], Query(description="Export format")] = "csv",
+    limit: Annotated[int, Query(ge=1, le=10000, description="Maximum records to export")] = 1000,
 ) -> Response:
     """Export a bounded, filtered set of prediction records."""
     http_request.state.model_version = model_version
@@ -820,7 +818,7 @@ async def export_prediction_history(
         limit=limit,
         offset=0,
     )
-    filename_date = datetime.now(timezone.utc).date().isoformat()
+    filename_date = datetime.now(UTC).date().isoformat()
     headers = {"Content-Disposition": f'attachment; filename="predictions-{filename_date}.{format}"'}
 
     if format == "json":
@@ -878,7 +876,7 @@ async def export_prediction_history(
 async def get_single_prediction(
     prediction_id: str,
     http_request: Request,
-    db: Session = Depends(get_db),
+    db: Annotated[Session, Depends(get_db)],
 ) -> PredictionRecordSchema:
     """Retrieve details for a specific past prediction."""
     record = get_prediction_by_id(db=db, prediction_id=prediction_id)

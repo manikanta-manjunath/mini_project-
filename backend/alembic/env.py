@@ -12,8 +12,8 @@ backend_dir = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(backend_dir))
 sys.path.insert(0, str(backend_dir.parent))
 
-from app.database import Base
-from app.settings import settings
+from app.database import Base  # noqa: E402
+from app.settings import settings  # noqa: E402
 
 config = context.config
 

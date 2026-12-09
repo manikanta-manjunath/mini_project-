@@ -2,13 +2,14 @@
 
 import json
 import uuid
-from datetime import datetime, timezone
-from typing import Any, Dict, Generator, List, Optional
+from collections.abc import Generator
+from datetime import UTC, datetime
+from typing import Any
+
 from sqlalchemy import Boolean, Column, DateTime, Float, String, Text, create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker, Session
+from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 from .settings import settings
-
 
 # Configure engine based on database URL
 connect_args = {}
@@ -36,7 +37,7 @@ class Prediction(Base):
     id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()), index=True)
     created_at = Column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
         nullable=False,
         index=True,
     )
@@ -48,19 +49,19 @@ class Prediction(Base):
     warnings_json = Column(Text, default="[]", nullable=False)
 
     @property
-    def inputs(self) -> Dict[str, Any]:
+    def inputs(self) -> dict[str, Any]:
         """Deserialize inputs JSON."""
         try:
             return json.loads(self.inputs_json)
-        except Exception:
+        except json.JSONDecodeError:
             return {}
 
     @property
-    def warnings(self) -> List[str]:
+    def warnings(self) -> list[str]:
         """Deserialize warnings JSON."""
         try:
             return json.loads(self.warnings_json)
-        except Exception:
+        except json.JSONDecodeError:
             return []
 
 
@@ -78,7 +79,7 @@ class ModelVersionRecord(Base):
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
         nullable=False,
     )
 
@@ -97,9 +98,9 @@ def save_prediction(
     prediction_id: str,
     metal: str,
     model_version: str,
-    inputs: Dict[str, Any],
+    inputs: dict[str, Any],
     predicted_recovery_pct: float,
-    warnings: List[str],
+    warnings: list[str],
     status: str = "SUCCESS",
 ) -> Prediction:
     """Persist a prediction result to the database."""
@@ -120,8 +121,8 @@ def save_prediction(
 
 def save_predictions_batch(
     db: Session,
-    records_data: List[Dict[str, Any]],
-) -> List[Prediction]:
+    records_data: list[dict[str, Any]],
+) -> list[Prediction]:
     """Persist multiple prediction results in a single transaction (all-or-nothing rollback)."""
     records = [
         Prediction(
@@ -144,20 +145,20 @@ def save_predictions_batch(
         raise
 
 
-def get_prediction_by_id(db: Session, prediction_id: str) -> Optional[Prediction]:
+def get_prediction_by_id(db: Session, prediction_id: str) -> Prediction | None:
     """Retrieve a prediction record by its unique identifier."""
     return db.query(Prediction).filter(Prediction.id == prediction_id).first()
 
 
 def list_predictions(
     db: Session,
-    metal: Optional[str] = None,
-    model_version: Optional[str] = None,
-    date_from: Optional[datetime] = None,
-    date_to: Optional[datetime] = None,
+    metal: str | None = None,
+    model_version: str | None = None,
+    date_from: datetime | None = None,
+    date_to: datetime | None = None,
     limit: int = 50,
     offset: int = 0,
-) -> List[Prediction]:
+) -> list[Prediction]:
     """List recent prediction records with filtering and pagination."""
     query = db.query(Prediction)
     if metal:
@@ -174,7 +175,7 @@ def list_predictions(
 
 def sync_model_versions(
     db: Session,
-    manifests: Dict[str, Any],
+    manifests: dict[str, Any],
     verified_active_versions: set,
 ) -> None:
     """Idempotently syncs loaded model manifests into the model_versions table.
@@ -218,6 +219,6 @@ def sync_model_versions(
                 rec.is_active = False
 
         db.commit()
-    except Exception as e:
+    except Exception:
         db.rollback()
-        raise e
+        raise

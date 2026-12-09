@@ -10,10 +10,18 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+import backend.app.main as main_module
 from backend.app.database import Base, get_db, sync_model_versions
 from backend.app.main import app
 from backend.app.predictor import model_registry
-from backend.app.settings import settings
+
+
+@pytest.fixture(autouse=True)
+def reset_rate_limit_buckets():
+    """Prevent rate-limit state from leaking between tests."""
+    main_module.rate_limit_buckets.clear()
+    yield
+    main_module.rate_limit_buckets.clear()
 
 
 @pytest.fixture(scope="session")

@@ -6,7 +6,7 @@ Create Date: 2026-11-23 18:30:00.000000
 
 """
 from typing import Sequence, Union
-from alembic import op
+from alembic import context, op
 import sqlalchemy as sa
 
 revision: str = "001_initial_schema"
@@ -16,6 +16,8 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def _table_exists_with_columns(table_name: str, expected_columns: set[str]) -> bool:
+    if context.is_offline_mode():
+        return False
     inspector = sa.inspect(op.get_bind())
     if not inspector.has_table(table_name):
         return False
@@ -26,6 +28,9 @@ def _table_exists_with_columns(table_name: str, expected_columns: set[str]) -> b
 
 
 def _ensure_index(table_name: str, index_name: str, columns: list[str]) -> None:
+    if context.is_offline_mode():
+        op.create_index(index_name, table_name, columns, unique=False)
+        return
     indexes = {
         index["name"]: tuple(index["column_names"])
         for index in sa.inspect(op.get_bind()).get_indexes(table_name)
