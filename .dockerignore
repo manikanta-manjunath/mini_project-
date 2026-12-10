@@ -1,5 +1,8 @@
 .git/
 .venv/
+.venv-ci/
+LITHIO/
+prediction-lab/
 **/__pycache__/
 **/*.py[cod]
 **/.env

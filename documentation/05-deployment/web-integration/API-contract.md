@@ -15,7 +15,7 @@ This is the backend contract for the battery recovery frontend. The machine-read
 - Local API: `http://127.0.0.1:8000`
 - Static frontend prototype: `/site`
 
-The API is JSON except for CSV export responses. All timestamps are ISO-8601 strings.
+The API uses JSON for prediction responses. CSV uploads use multipart form data, and template downloads and history exports can return CSV. All timestamps are ISO-8601 strings.
 
 ## Authentication and controls
 
@@ -111,6 +111,23 @@ Illustrative request:
 
 The batch must contain 1-100 items. Every item is validated before inference or persistence. A validation failure saves no batch rows.
 
+### `GET /api/v1/predictions/batch/csv-template`
+
+Downloads `leaching-conditions-template.csv` with the column names required or accepted by the default Li, Co, Ni, and Mn models. Use [the column reference](../../../backend/README.md#predict-from-a-csv) for the bundled models' units and categories.
+
+### `POST /api/v1/predictions/batch/csv`
+
+Send a UTF-8 CSV as the `file` field of a `multipart/form-data` request. The first line is the header. Supply 1–100 leaching condition rows. Optional cells can be left blank to use model defaults.
+
+```bash
+curl -F 'file=@leaching-conditions.csv;type=text/csv' \
+  http://127.0.0.1:8000/api/v1/predictions/batch/csv
+```
+
+A `201` response contains `model_versions` keyed by metal and `rows` in input order. Each row has its original `row_number` and a `predictions` map keyed by metal. Each prediction includes `predicted_recovery_pct`, `prediction_id`, and `warnings`. Row numbers count the header as line 1.
+
+The upload shares the JSON batch rate limit. Validation failures save no records and include details such as `rows[3].temperature_C`. If a required model is unavailable, the request returns `503`.
+
 ## History
 
 ### `GET /api/v1/predictions`
@@ -156,6 +173,7 @@ CSV responses include `Content-Disposition` and formula-injection protection. JS
 | `201` | success | Prediction or batch created |
 | `401` | `UNAUTHORIZED` | Required API key is missing or invalid |
 | `404` | `NOT_FOUND` | Model or prediction record was not found |
+| `413` | `REQUEST_TOO_LARGE` | The request exceeds the configured body size limit |
 | `422` | `VALIDATION_ERROR` | Input, category, data type, batch size, or date range is invalid |
 | `429` | `RATE_LIMITED` | The per-process request limit was reached |
 | `500` | `INTERNAL_SERVER_ERROR` | Generic unexpected or persistence failure |

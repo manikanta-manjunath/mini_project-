@@ -1,0 +1,4 @@
+temperature_C,reaction_time_min,acid_concentration_mol_L,h2o2_concentration_vol_pct,solid_to_liquid_ratio_g_L,acid_name,battery_chemistry
+70,90,1.8,0,25,Citric_acid,NMC
+70,90,1.8,0,50,Citric_acid,NMC
+70,90,1.8,0,75,Citric_acid,NMC

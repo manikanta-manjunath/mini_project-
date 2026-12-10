@@ -4,8 +4,22 @@
       "model_version": "krr-li-v1",
       "metal": "Li",
       "algorithm": "Kernel Ridge Regression",
-      "artifact_filename": "krr_li_v1.joblib",
+      "artifact_filename": "artifacts/krr_li_v1.joblib",
       "checksum_sha256": "00b5b457b0417ab824dded8f07da7905727669fae443572329a7a537c42bf43b",
+      "status": "active",
+      "release_date": "2026-11-15T00:00:00Z",
+      "training_dataset_id": "synthetic-leaching-seed123-n400",
+      "library_versions": {
+        "python": "3.14.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "pandas": "3.0.6",
+        "numpy": "2.5.3"
+      },
+      "validation_summary": {
+        "status": "no_independent_lab_validation"
+      },
+      "limitations": "Fitted on synthetic leaching data for demonstration.",
       "features": [
         {
           "name": "temperature_C",
@@ -65,6 +79,12 @@
           "default": "HCl",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "HCl",
+            "H2SO4",
+            "HNO3",
+            "Citric_acid"
+          ],
           "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)"
         },
         {
@@ -75,21 +95,36 @@
           "default": "NMC",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "NMC",
+            "LCO",
+            "LFP"
+          ],
           "description": "Cathode chemistry family (NMC, LCO, LFP)"
         }
       ],
-      "description": "Kernel Ridge Regression model for estimating Li recovery percentage from hydrometallurgical leaching conditions.",
-      "created_at": "2026-11-15T00:00:00Z",
-      "is_active": true,
-      "mae": 2.11,
-      "r2_score": 0.94
+      "description": "Kernel Ridge Regression model for estimating Li recovery percentage from hydrometallurgical leaching conditions."
     },
     {
       "model_version": "krr-co-v1",
       "metal": "Co",
       "algorithm": "Kernel Ridge Regression",
-      "artifact_filename": "krr_co_v1.joblib",
+      "artifact_filename": "artifacts/krr_co_v1.joblib",
       "checksum_sha256": "12480f091619d8736abb0d4ea1372c516384ccaf1d0b888a226a74f78404dda2",
+      "status": "active",
+      "release_date": "2026-11-15T00:00:00Z",
+      "training_dataset_id": "synthetic-leaching-seed123-n400",
+      "library_versions": {
+        "python": "3.14.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "pandas": "3.0.6",
+        "numpy": "2.5.3"
+      },
+      "validation_summary": {
+        "status": "no_independent_lab_validation"
+      },
+      "limitations": "Fitted on synthetic leaching data for demonstration.",
       "features": [
         {
           "name": "temperature_C",
@@ -149,6 +184,12 @@
           "default": "HCl",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "HCl",
+            "H2SO4",
+            "HNO3",
+            "Citric_acid"
+          ],
           "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)"
         },
         {
@@ -159,21 +200,36 @@
           "default": "NMC",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "NMC",
+            "LCO",
+            "LFP"
+          ],
           "description": "Cathode chemistry family (NMC, LCO, LFP)"
         }
       ],
-      "description": "Kernel Ridge Regression model for estimating Co recovery percentage from hydrometallurgical leaching conditions.",
-      "created_at": "2026-11-15T00:00:00Z",
-      "is_active": true,
-      "mae": 2.3,
-      "r2_score": 0.94
+      "description": "Kernel Ridge Regression model for estimating Co recovery percentage from hydrometallurgical leaching conditions."
     },
     {
       "model_version": "krr-ni-v1",
       "metal": "Ni",
       "algorithm": "Kernel Ridge Regression",
-      "artifact_filename": "krr_ni_v1.joblib",
+      "artifact_filename": "artifacts/krr_ni_v1.joblib",
       "checksum_sha256": "a3a83f8b5aaddc8f6ef157a672d14ba941a8494aba422178277b9cf610746739",
+      "status": "active",
+      "release_date": "2026-11-15T00:00:00Z",
+      "training_dataset_id": "synthetic-leaching-seed123-n400",
+      "library_versions": {
+        "python": "3.14.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "pandas": "3.0.6",
+        "numpy": "2.5.3"
+      },
+      "validation_summary": {
+        "status": "no_independent_lab_validation"
+      },
+      "limitations": "Fitted on synthetic leaching data for demonstration.",
       "features": [
         {
           "name": "temperature_C",
@@ -233,6 +289,12 @@
           "default": "HCl",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "HCl",
+            "H2SO4",
+            "HNO3",
+            "Citric_acid"
+          ],
           "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)"
         },
         {
@@ -243,21 +305,36 @@
           "default": "NMC",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "NMC",
+            "LCO",
+            "LFP"
+          ],
           "description": "Cathode chemistry family (NMC, LCO, LFP)"
         }
       ],
-      "description": "Kernel Ridge Regression model for estimating Ni recovery percentage from hydrometallurgical leaching conditions.",
-      "created_at": "2026-11-15T00:00:00Z",
-      "is_active": true,
-      "mae": 2.13,
-      "r2_score": 0.94
+      "description": "Kernel Ridge Regression model for estimating Ni recovery percentage from hydrometallurgical leaching conditions."
     },
     {
       "model_version": "krr-mn-v1",
       "metal": "Mn",
       "algorithm": "Kernel Ridge Regression",
-      "artifact_filename": "krr_mn_v1.joblib",
+      "artifact_filename": "artifacts/krr_mn_v1.joblib",
       "checksum_sha256": "251ebdd569271c528ec1abe0e7b7d84b785be59374ea3d472f2a27a5579a02dc",
+      "status": "active",
+      "release_date": "2026-11-15T00:00:00Z",
+      "training_dataset_id": "synthetic-leaching-seed123-n400",
+      "library_versions": {
+        "python": "3.14.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "pandas": "3.0.6",
+        "numpy": "2.5.3"
+      },
+      "validation_summary": {
+        "status": "no_independent_lab_validation"
+      },
+      "limitations": "Fitted on synthetic leaching data for demonstration.",
       "features": [
         {
           "name": "temperature_C",
@@ -317,6 +394,12 @@
           "default": "HCl",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "HCl",
+            "H2SO4",
+            "HNO3",
+            "Citric_acid"
+          ],
           "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)"
         },
         {
@@ -327,21 +410,36 @@
           "default": "NMC",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "NMC",
+            "LCO",
+            "LFP"
+          ],
           "description": "Cathode chemistry family (NMC, LCO, LFP)"
         }
       ],
-      "description": "Kernel Ridge Regression model for estimating Mn recovery percentage from hydrometallurgical leaching conditions.",
-      "created_at": "2026-11-15T00:00:00Z",
-      "is_active": true,
-      "mae": 2.15,
-      "r2_score": 0.94
+      "description": "Kernel Ridge Regression model for estimating Mn recovery percentage from hydrometallurgical leaching conditions."
     },
     {
       "model_version": "rf-li-2026-11-15",
       "metal": "Li",
       "algorithm": "Random Forest Regressor",
-      "artifact_filename": "rf_li_2026_11_15.joblib",
+      "artifact_filename": "artifacts/rf_li_2026_11_15.joblib",
       "checksum_sha256": "77f8ae1d6079ee106d7ec5919f45e24227a096cf50c143f1b93c8b3884582b1f",
+      "status": "active",
+      "release_date": "2026-11-15T00:00:00Z",
+      "training_dataset_id": "synthetic-leaching-seed123-n400",
+      "library_versions": {
+        "python": "3.14.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "pandas": "3.0.6",
+        "numpy": "2.5.3"
+      },
+      "validation_summary": {
+        "status": "no_independent_lab_validation"
+      },
+      "limitations": "Fitted on synthetic leaching data for demonstration.",
       "features": [
         {
           "name": "temperature_C",
@@ -401,6 +499,12 @@
           "default": "HCl",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "HCl",
+            "H2SO4",
+            "HNO3",
+            "Citric_acid"
+          ],
           "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)"
         },
         {
@@ -411,14 +515,15 @@
           "default": "NMC",
           "min_value": null,
           "max_value": null,
+          "allowed_values": [
+            "NMC",
+            "LCO",
+            "LFP"
+          ],
           "description": "Cathode chemistry family (NMC, LCO, LFP)"
         }
       ],
-      "description": "Random Forest Regressor model for estimating Li recovery percentage from hydrometallurgical leaching conditions.",
-      "created_at": "2026-11-15T00:00:00Z",
-      "is_active": true,
-      "mae": 1.54,
-      "r2_score": 0.94
+      "description": "Random Forest Regressor model for estimating Li recovery percentage from hydrometallurgical leaching conditions."
     }
   ]
 }

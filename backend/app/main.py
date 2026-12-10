@@ -19,9 +19,19 @@ from contextlib import asynccontextmanager
 from contextvars import ContextVar
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, get_args
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -31,6 +41,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from .batch_csv import csv_features, read_leaching_csv
 from .database import (
     SessionLocal,
     get_db,
@@ -45,8 +56,11 @@ from .schemas import (
     BatchItemResult,
     BatchPredictionRequest,
     BatchPredictionResponse,
+    CsvBatchPredictionResponse,
+    CsvPredictionRow,
     ErrorResponse,
     LivenessResponse,
+    ModelManifestSchema,
     ModelPublicSchema,
     PredictionRecordSchema,
     PredictionRequest,
@@ -55,6 +69,10 @@ from .schemas import (
     TargetMetal,
 )
 from .settings import settings
+
+BATCH_PATH = f"{settings.api_prefix}/predictions/batch"
+CSV_UPLOAD_PATH = f"{BATCH_PATH}/csv"
+CSV_TEMPLATE_PATH = f"{BATCH_PATH}/csv-template"
 
 # Request tracking context
 request_id_ctx: ContextVar[str] = ContextVar("request_id", default="-")
@@ -108,10 +126,8 @@ def get_route_template(request: Request) -> str:
     if route_path:
         return route_path
     path = request.url.path
-    if path == f"{settings.api_prefix}/predictions/batch":
-        return f"{settings.api_prefix}/predictions/batch"
-    if path == f"{settings.api_prefix}/predictions/export":
-        return f"{settings.api_prefix}/predictions/export"
+    if path in {BATCH_PATH, CSV_UPLOAD_PATH, CSV_TEMPLATE_PATH, f"{settings.api_prefix}/predictions/export"}:
+        return path
     if path.startswith(f"{settings.api_prefix}/predictions/"):
         return f"{settings.api_prefix}/predictions/{{prediction_id}}"
     if path in {"/", "/health", "/ready"}:
@@ -280,7 +296,7 @@ async def request_id_middleware(request: Request, call_next):
             limit_kind = None
             limit = settings.rate_limit_requests
             path = request.url.path
-            if path == f"{settings.api_prefix}/predictions/batch":
+            if path in {BATCH_PATH, CSV_UPLOAD_PATH}:
                 limit_kind = "batch"
                 limit = settings.batch_rate_limit_requests
             elif path == f"{settings.api_prefix}/predictions/export":
@@ -629,8 +645,70 @@ async def create_metal_prediction(
     )
 
 
+def build_batch_predictions(
+    metal: TargetMetal,
+    model_version: str | None,
+    inputs: list[dict[str, Any]],
+    *,
+    row_numbers: list[int] | None = None,
+) -> tuple[BatchPredictionResponse, list[dict[str, Any]]]:
+    """Run batch inference and prepare the results and their database records."""
+    if not model_registry.pipelines:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail={
+                "code": "SERVICE_UNAVAILABLE",
+                "message": "No prediction model is currently available.",
+                "details": [],
+            },
+        )
+
+    predicted_values, resolved_version, warnings = model_registry.predict_batch(
+        metal=metal,
+        requested_version=model_version,
+        items_inputs=inputs,
+        row_numbers=row_numbers,
+    )
+    predictions = [
+        BatchItemResult(
+            prediction_id=str(uuid.uuid4()),
+            predicted_recovery_pct=value,
+            warnings=item_warnings,
+        )
+        for value, item_warnings in zip(predicted_values, warnings)
+    ]
+    records = [
+        {
+            **prediction.model_dump(),
+            "metal": metal,
+            "model_version": resolved_version,
+            "inputs": row,
+        }
+        for prediction, row in zip(predictions, inputs)
+    ]
+    return BatchPredictionResponse(
+        metal=metal, model_version=resolved_version, predictions=predictions,
+    ), records
+
+
+def persist_prediction_batch(db: Session, records: list[dict[str, Any]]) -> None:
+    try:
+        save_predictions_batch(db=db, records_data=records)
+    except Exception as e:
+        db.rollback()
+        logger.error("Batch prediction persistence failed (%s).", type(e).__name__)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={
+                "code": "INTERNAL_SERVER_ERROR",
+                "message": "The batch predictions could not be saved.",
+                "details": [],
+            },
+        ) from e
+
+
 @app.post(
-    f"{settings.api_prefix}/predictions/batch",
+    BATCH_PATH,
     response_model=BatchPredictionResponse,
     status_code=status.HTTP_201_CREATED,
     tags=["Predictions"],
@@ -647,72 +725,81 @@ async def create_batch_metal_predictions(
     db: Annotated[Session, Depends(get_db)],
 ) -> BatchPredictionResponse:
     """Validate all batch inputs, predict them, then save them atomically."""
-    if not model_registry.pipelines:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail={
-                "code": "SERVICE_UNAVAILABLE",
-                "message": "No prediction model is currently available.",
-                "details": [],
-            },
-        )
-
-    item_inputs = [item.inputs for item in request.items]
-    predicted_values, resolved_version, warnings = model_registry.predict_batch(
-        metal=request.metal,
-        requested_version=request.model_version,
-        items_inputs=item_inputs,
+    result, records = build_batch_predictions(
+        request.metal, request.model_version, [item.inputs for item in request.items],
     )
-    http_request.state.model_version = resolved_version
-    prediction_ids = [str(uuid.uuid4()) for _ in request.items]
-    records_data = [
-        {
-            "prediction_id": prediction_id,
-            "metal": request.metal,
-            "model_version": resolved_version,
-            "inputs": item.inputs,
-            "predicted_recovery_pct": predicted_value,
-            "warnings": item_warnings,
-            "status": "SUCCESS",
-        }
-        for prediction_id, item, predicted_value, item_warnings in zip(
-            prediction_ids,
-            request.items,
-            predicted_values,
-            warnings,
-        )
+    http_request.state.model_version = result.model_version
+    persist_prediction_batch(db, records)
+    return result
+
+
+def csv_model_manifests() -> list[ModelManifestSchema]:
+    return [
+        model_registry.manifests[model_registry.get_model_version_id(metal)]
+        for metal in get_args(TargetMetal)
     ]
 
-    try:
-        save_predictions_batch(db=db, records_data=records_data)
-    except Exception as e:
-        db.rollback()
-        logger.error("Batch prediction persistence failed (%s).", type(e).__name__)
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail={
-                "code": "INTERNAL_SERVER_ERROR",
-                "message": "The batch predictions could not be saved.",
-                "details": [],
-            },
-        ) from e
 
-    return BatchPredictionResponse(
-        metal=request.metal,
-        model_version=resolved_version,
-        predictions=[
-            BatchItemResult(
-                prediction_id=prediction_id,
-                predicted_recovery_pct=predicted_value,
-                warnings=item_warnings,
-            )
-            for prediction_id, predicted_value, item_warnings in zip(
-                prediction_ids,
-                predicted_values,
-                warnings,
-            )
-        ],
+@app.get(
+    CSV_TEMPLATE_PATH,
+    response_class=Response,
+    tags=["Predictions"],
+    summary="Download the leaching conditions CSV template",
+    responses={
+        200: {
+            "content": {"text/csv": {"schema": {"type": "string"}}},
+            "description": "CSV header with the feature columns for the default metal models",
+        },
+        503: {"model": ErrorResponse, "description": "Default models unavailable or incompatible"},
+    },
+)
+def download_csv_template() -> Response:
+    columns = csv_features(csv_model_manifests())
+    buffer = io.StringIO()
+    csv.writer(buffer).writerow(columns)
+    return Response(
+        buffer.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="leaching-conditions-template.csv"'},
     )
+
+
+@app.post(
+    CSV_UPLOAD_PATH,
+    response_model=CsvBatchPredictionResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Predictions"],
+    summary="Upload leaching conditions and predict recovery for Li, Co, Ni, and Mn",
+    responses={
+        413: {"model": ErrorResponse, "description": "Upload exceeds the request size limit"},
+        422: {"model": ErrorResponse, "description": "Invalid CSV format or feature values"},
+        503: {"model": ErrorResponse, "description": "Default models unavailable or incompatible"},
+    },
+)
+def create_csv_predictions(
+    file: Annotated[UploadFile, File(description="UTF-8 leaching conditions CSV with 1–100 data rows")],
+    db: Annotated[Session, Depends(get_db)],
+) -> CsvBatchPredictionResponse:
+    """Predict all four metals for each input row and save them in one transaction."""
+    manifests = csv_model_manifests()
+    csv_rows = read_leaching_csv(file.file.read(), csv_features(manifests))
+    row_numbers = [number for number, _ in csv_rows]
+    rows = [CsvPredictionRow(row_number=number, predictions={}) for number in row_numbers]
+    model_versions = {}
+    records = []
+    for manifest in manifests:
+        names = {feature.name for feature in manifest.features}
+        inputs = [{name: value for name, value in row.items() if name in names} for _, row in csv_rows]
+        batch, batch_records = build_batch_predictions(
+            manifest.metal, manifest.model_version, inputs, row_numbers=row_numbers,
+        )
+        records.extend(batch_records)
+        model_versions[batch.metal] = batch.model_version
+        for row, prediction in zip(rows, batch.predictions):
+            row.predictions[batch.metal] = prediction
+
+    persist_prediction_batch(db, records)
+    return CsvBatchPredictionResponse(model_versions=model_versions, rows=rows)
 
 
 @app.get(

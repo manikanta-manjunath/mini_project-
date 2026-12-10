@@ -465,6 +465,99 @@
         }
       }
     },
+    "/api/v1/predictions/batch/csv-template": {
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Download the leaching conditions CSV template",
+        "operationId": "download_csv_template_api_v1_predictions_batch_csv_template_get",
+        "responses": {
+          "200": {
+            "description": "CSV header with the feature columns for the default metal models",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default models unavailable or incompatible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions/batch/csv": {
+      "post": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Upload leaching conditions and predict recovery for Li, Co, Ni, and Mn",
+        "description": "Predict all four metals for each input row and save them in one transaction.",
+        "operationId": "create_csv_predictions_api_v1_predictions_batch_csv_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_csv_predictions_api_v1_predictions_batch_csv_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvBatchPredictionResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Upload exceeds the request size limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid CSV format or feature values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default models unavailable or incompatible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/predictions/export": {
       "get": {
         "tags": [
@@ -796,6 +889,84 @@
         ],
         "title": "BatchPredictionResponse",
         "description": "Batch response containing metal, model_version, and ordered predictions."
+      },
+      "Body_create_csv_predictions_api_v1_predictions_batch_csv_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "UTF-8 leaching conditions CSV with 1–100 data rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_csv_predictions_api_v1_predictions_batch_csv_post"
+      },
+      "CsvBatchPredictionResponse": {
+        "properties": {
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "Li",
+                "Co",
+                "Ni",
+                "Mn"
+              ]
+            },
+            "type": "object",
+            "title": "Model Versions"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/CsvPredictionRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_versions",
+          "rows"
+        ],
+        "title": "CsvBatchPredictionResponse"
+      },
+      "CsvPredictionRow": {
+        "properties": {
+          "row_number": {
+            "type": "integer",
+            "title": "Row Number",
+            "description": "Starting line of the input row in the CSV, counting the header as line 1"
+          },
+          "predictions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/BatchItemResult"
+            },
+            "propertyNames": {
+              "enum": [
+                "Li",
+                "Co",
+                "Ni",
+                "Mn"
+              ]
+            },
+            "type": "object",
+            "title": "Predictions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "row_number",
+          "predictions"
+        ],
+        "title": "CsvPredictionRow"
       },
       "ErrorContent": {
         "properties": {

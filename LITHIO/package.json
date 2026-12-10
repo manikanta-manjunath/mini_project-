@@ -1,0 +1,18 @@
+{
+  "name": "lithio-site",
+  "version": "1.0.0",
+  "description": "LITHIO battery recovery project website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "serve:py": "python3 server.py --open"
+  },
+  "keywords": [
+    "battery-recycling",
+    "metal-recovery",
+    "lithio"
+  ],
+  "author": "",
+  "license": "ISC"
+}

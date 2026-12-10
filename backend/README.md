@@ -1,9 +1,6 @@
 # Battery Recovery Lab Backend Service
 
-This backend service implements the model serving and prediction persistence API for the lithium-ion battery leaching recovery research project, strictly conforming to the specifications in:
-- [`documentation/05-deployment/web-integration/backend.md`](../../documentation/05-deployment/web-integration/backend.md)
-- [`documentation/05-deployment/web-integration/backend-work-brief.md`](../../documentation/05-deployment/web-integration/backend-work-brief.md)
-- [`documentation/05-deployment/web-integration/database.md`](../../documentation/05-deployment/web-integration/database.md)
+This service runs fitted models for lithium-ion battery leaching recovery and stores predictions. See the [API contract](../documentation/05-deployment/web-integration/API-contract.md) for request and response formats.
 
 ---
 
@@ -64,15 +61,17 @@ without preventing other valid models from loading.
 
 ## 3. Registered Reference Models
 
-The service comes with pre-calibrated, verified reference models based on `src/models/krr.py` and `src/artifacts.py`:
+The bundled demo models were fitted on 400 synthetic rows produced by
+[`generate_reference_models.py`](models/generate_reference_models.py).
+Their manifests record the synthetic source and the absence of independent lab validation.
 
-| Model Version | Target Metal | Algorithm | File | Validation R² |
-|---|---|---|---|---|
-| `krr-li-v1` | **Li** | Kernel Ridge Regression | `krr_li_v1.joblib` | 0.94 |
-| `krr-co-v1` | **Co** | Kernel Ridge Regression | `krr_co_v1.joblib` | 0.94 |
-| `krr-ni-v1` | **Ni** | Kernel Ridge Regression | `krr_ni_v1.joblib` | 0.94 |
-| `krr-mn-v1` | **Mn** | Kernel Ridge Regression | `krr_mn_v1.joblib` | 0.94 |
-| `rf-li-2026-11-15` | **Li** | Random Forest Regressor | `rf_li_2026_11_15.joblib` | 0.94 |
+| Model version | Metal | Algorithm |
+|---|---|---|
+| `krr-li-v1` | Li | Kernel ridge regression |
+| `krr-co-v1` | Co | Kernel ridge regression |
+| `krr-ni-v1` | Ni | Kernel ridge regression |
+| `krr-mn-v1` | Mn | Kernel ridge regression |
+| `rf-li-2026-11-15` | Li | Random forest regression |
 
 Each artifact's SHA-256 checksum is checked before loading at startup to prevent untrusted code execution.
 
@@ -94,6 +93,8 @@ Each artifact's SHA-256 checksum is checked before loading at startup to prevent
 ### Inference & History
 - `POST /api/v1/predictions` - Generate recovery percentage prediction.
 - `POST /api/v1/predictions/batch` - Validate, predict, and save 1–100 inputs atomically.
+- `GET /api/v1/predictions/batch/csv-template` - Download the input CSV header for the default models.
+- `POST /api/v1/predictions/batch/csv` - Upload 1–100 leaching conditions and predict recovery for Li, Co, Ni, and Mn.
 - `GET /api/v1/predictions` - Query past prediction records (supports `metal`, `model_version`, `date_from`, `date_to`, `limit` up to 500, and `offset`).
 - `GET /api/v1/predictions/export` - Bounded JSON or CSV export with the same filters; default CSV limit 1,000, maximum 10,000.
 - `GET /api/v1/predictions/{prediction_id}` - Fetch a specific prediction record.
@@ -117,6 +118,32 @@ predictions:
 
 The server validates every item before inference or persistence. If any input
 is invalid, the request returns 422 and no batch rows are saved.
+
+### Predict from a CSV
+
+Download the header from `GET /api/v1/predictions/batch/csv-template`. Add
+one set of leaching conditions per row and save it as a comma-delimited UTF-8
+CSV. Send the CSV as the multipart `file` field to
+`POST /api/v1/predictions/batch/csv`. The response contains the estimated
+recovery percentages for Li, Co, Ni, and Mn for each input row.
+
+The template comes from the default models' feature manifests. With the
+bundled models, fill in these columns. Numeric values use a period as the
+decimal separator and the units below.
+
+| Column | Required | Units or accepted values |
+|---|---|---|
+| `temperature_C` | Yes | °C |
+| `reaction_time_min` | Yes | min |
+| `acid_concentration_mol_L` | Yes | mol/L |
+| `acid_name` | Yes | `HCl`, `H2SO4`, `HNO3`, `Citric_acid` |
+| `h2o2_concentration_vol_pct` | Optional | vol% |
+| `solid_to_liquid_ratio_g_L` | Optional | g/L |
+| `battery_chemistry` | Optional | `NMC`, `LCO`, `LFP` |
+
+Blank optional values use the model defaults. The API reports errors with their
+CSV line number when applicable and saves the predictions only after the
+whole file succeeds. The upload tests use the model files shipped with the backend.
 
 Errors use the same response envelope:
 
