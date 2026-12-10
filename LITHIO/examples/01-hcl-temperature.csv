@@ -1,0 +1,4 @@
+temperature_C,reaction_time_min,acid_concentration_mol_L,h2o2_concentration_vol_pct,solid_to_liquid_ratio_g_L,acid_name,battery_chemistry
+50,60,1.5,0,50,HCl,NMC
+70,60,1.5,0,50,HCl,NMC
+90,60,1.5,0,50,HCl,NMC

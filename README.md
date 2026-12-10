@@ -42,6 +42,8 @@
 
 The project compares five regression models that estimate metal recovery (0–100%) from feed chemistry and leaching conditions. Exploratory evaluations cover Li, Co, Ni, and Mn. See the [student learning guide](documentation/student-guide/README.md) or [project documentation](documentation/index.md).
 
+The [LITHIO Prediction Lab](LITHIO/README.md) runs the bundled demo models from typed conditions or a batch CSV. Try one of the [five sample CSVs](LITHIO/examples/).
+
 | Candidate | What it learns |
 |---|---|
 | Random Forest | An average of decision trees that captures interactions among operating conditions. |
@@ -117,6 +119,9 @@ Each local run also produces:
 .
 ├── DATA_CARD.md
 ├── Makefile
+├── LITHIO/                       # project site, static lab, and example CSVs
+├── backend/                      # model serving API and database
+├── prediction-lab/               # editable frontend source
 ├── data/                         # separately supplied; Git-ignored
 ├── artifacts/                    # saved local model evidence; Git-ignored
 ├── docs/

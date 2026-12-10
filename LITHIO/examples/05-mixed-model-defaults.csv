@@ -1,0 +1,4 @@
+temperature_C,reaction_time_min,acid_concentration_mol_L,h2o2_concentration_vol_pct,solid_to_liquid_ratio_g_L,acid_name,battery_chemistry
+60,30,1.3,,,HCl,
+72,75,1.6,,,H2SO4,
+68,120,2.1,,,Citric_acid,

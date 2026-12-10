@@ -1,0 +1,4 @@
+temperature_C,reaction_time_min,acid_concentration_mol_L,h2o2_concentration_vol_pct,solid_to_liquid_ratio_g_L,acid_name,battery_chemistry
+65,30,1.2,0,40,HNO3,NMC
+65,60,1.2,0,40,HNO3,NMC
+65,120,1.2,0,40,HNO3,NMC
