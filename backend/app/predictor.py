@@ -232,12 +232,16 @@ class ModelRegistry:
 
         # Use default active model for this metal
         default_version = settings.default_models.get(metal)
-        if default_version and default_version in self.manifests:
+        if (
+            default_version
+            and default_version in self.pipelines
+            and self.manifests[default_version].metal == metal
+        ):
             return default_version
 
-        # Fallback to any active model matching the metal
+        # Fall back to a loaded model for the same metal.
         for v_id, manifest in self.manifests.items():
-            if manifest.metal == metal and manifest.is_active:
+            if manifest.metal == metal and v_id in self.pipelines:
                 return v_id
 
         raise HTTPException(
@@ -380,6 +384,8 @@ class ModelRegistry:
         self,
         manifest: ModelManifestSchema,
         items_inputs: list[dict[str, Any]],
+        *,
+        row_numbers: list[int] | None = None,
     ) -> tuple[pd.DataFrame, list[list[str]]]:
         """Validate ALL items in a batch request first.
         
@@ -390,7 +396,7 @@ class ModelRegistry:
         all_warnings: list[list[str]] = []
 
         for idx, item in enumerate(items_inputs):
-            item_prefix = f"items[{idx}]."
+            item_prefix = f"rows[{row_numbers[idx]}]." if row_numbers is not None else f"items[{idx}]."
             row, warnings, errors = self._validate_single_dict(manifest, item, item_prefix=item_prefix)
             if errors:
                 all_errors.extend(errors)
@@ -453,6 +459,8 @@ class ModelRegistry:
         metal: TargetMetal,
         requested_version: str | None,
         items_inputs: list[dict[str, Any]],
+        *,
+        row_numbers: list[int] | None = None,
     ) -> tuple[list[float], str, list[list[str]]]:
         """Execute batch predictions on verified pipeline with all-or-nothing validation."""
         version_id = self.get_model_version_id(metal, requested_version)
@@ -469,7 +477,9 @@ class ModelRegistry:
             )
 
         pipeline = self.pipelines[version_id]
-        df, all_warnings = self.validate_and_prepare_batch_inputs(manifest, items_inputs)
+        df, all_warnings = self.validate_and_prepare_batch_inputs(
+            manifest, items_inputs, row_numbers=row_numbers,
+        )
 
         try:
             raw_predictions = predict_krr(pipeline, df)

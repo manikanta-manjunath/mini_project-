@@ -6,7 +6,7 @@
   "checksum_sha256": "00b5b457b0417ab824dded8f07da7905727669fae443572329a7a537c42bf43b",
   "status": "active",
   "release_date": "2026-11-15T00:00:00Z",
-  "training_dataset_id": "Paper_01_He_2023_Cleaned.csv",
+  "training_dataset_id": "synthetic-leaching-seed123-n400",
   "library_versions": {
     "python": "3.14.3",
     "scikit-learn": "1.9.1",
@@ -15,11 +15,9 @@
     "numpy": "2.5.3"
   },
   "validation_summary": {
-    "mae": 2.11,
-    "r2_score": 0.94,
-    "tolerance_pm10_pct": 94.2
+    "status": "no_independent_lab_validation"
   },
-  "limitations": "Exploratory research model fitted on laboratory literature data. Does not estimate downstream purification, economic viability, or industrial scaling.",
+  "limitations": "Fitted on synthetic leaching data for demonstration.",
   "features": [
     {
       "name": "temperature_C",

@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 # Target metals supported by project models
 TargetMetal = Literal["Li", "Co", "Ni", "Mn"]
+MAX_BATCH_ITEMS = 100
+
 
 class FeatureMetadata(BaseModel):
     """Metadata describing a single feature accepted by a model."""
@@ -197,8 +199,8 @@ class BatchPredictionRequest(BaseModel):
     @field_validator("items")
     @classmethod
     def validate_items_count(cls, v: list[BatchPredictionItem]) -> list[BatchPredictionItem]:
-        if len(v) < 1 or len(v) > 100:
-          raise ValueError("Batch must contain between 1 and 100 items.")
+        if not 1 <= len(v) <= MAX_BATCH_ITEMS:
+            raise ValueError(f"Batch must contain between 1 and {MAX_BATCH_ITEMS} items.")
         return v
 
 
@@ -216,6 +218,16 @@ class BatchPredictionResponse(BaseModel):
     metal: TargetMetal
     model_version: str
     predictions: list[BatchItemResult]
+
+
+class CsvPredictionRow(BaseModel):
+    row_number: int = Field(description="Starting line of the input row in the CSV, counting the header as line 1")
+    predictions: dict[TargetMetal, BatchItemResult]
+
+
+class CsvBatchPredictionResponse(BaseModel):
+    model_versions: dict[TargetMetal, str]
+    rows: list[CsvPredictionRow]
 
 
 class PredictionRecordSchema(BaseModel):

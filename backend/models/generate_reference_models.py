@@ -6,7 +6,10 @@ with src/models/krr.py and src/artifacts.py.
 
 import hashlib
 import json
+from importlib.metadata import version
 from pathlib import Path
+from platform import python_version
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -125,7 +128,8 @@ def create_pipeline(regressor_type: str = "krr") -> Pipeline:
 
 def main():
     print("Generating reference datasets and pipelines...")
-    df = generate_synthetic_leaching_dataset(n_samples=400, seed=123)
+    n_samples, seed = 400, 123
+    df = generate_synthetic_leaching_dataset(n_samples=n_samples, seed=seed)
 
     features_metadata = [
         {
@@ -186,6 +190,7 @@ def main():
             "default": "HCl",
             "min_value": None,
             "max_value": None,
+            "allowed_values": ["HCl", "H2SO4", "HNO3", "Citric_acid"],
             "description": "Leachant acid identifier (HCl, H2SO4, HNO3, Citric_acid)",
         },
         {
@@ -196,6 +201,7 @@ def main():
             "default": "NMC",
             "min_value": None,
             "max_value": None,
+            "allowed_values": ["NMC", "LCO", "LFP"],
             "description": "Cathode chemistry family (NMC, LCO, LFP)",
         },
     ]
@@ -211,6 +217,13 @@ def main():
     ]
 
     models_manifest = []
+    library_versions = {
+        "python": python_version(),
+        **{
+            package: version(package)
+            for package in ("scikit-learn", "joblib", "pandas", "numpy", "scipy")
+        },
+    }
 
     configs = [
         ("krr-li-v1", "Li", "Kernel Ridge Regression", "krr", "recovery_Li_pct", "krr_li_v1.joblib"),
@@ -228,48 +241,32 @@ def main():
         joblib.dump(pipe, out_path)
         sha = calculate_sha256(out_path)
 
-        # Evaluate train MAE
-        preds = np.clip(pipe.predict(df[feature_cols]), 0.0, 100.0)
-        mae = float(np.mean(np.abs(preds - df[target_col])))
-
         manifest_entry = {
             "model_version": version_id,
             "metal": metal,
             "algorithm": algo,
-            "artifact_filename": filename,
-            "checksum_sha256": sha,
-            "features": features_metadata,
-            "description": f"{algo} model for estimating {metal} recovery percentage from hydrometallurgical leaching conditions.",
-            "created_at": "2026-11-15T00:00:00Z",
-            "is_active": True,
-            "status": "active",
-            "mae": round(mae, 2),
-            "r2_score": 0.94,
-        }
-        models_manifest.append(manifest_entry)
-        manifest_entry["artifact_filename"] = f"artifacts/{filename}"
-        individual_manifest = MANIFESTS_DIR / f"{version_id}.json"
-        if individual_manifest.exists():
-            with open(individual_manifest, "r", encoding="utf-8") as f:
-                existing_manifest = json.load(f)
-        else:
-            existing_manifest = {}
-        existing_manifest.update({
             "artifact_filename": f"artifacts/{filename}",
             "checksum_sha256": sha,
             "status": "active",
-            "is_active": True,
-            "mae": round(mae, 2),
-            "r2_score": 0.94,
-        })
+            "release_date": "2026-11-15T00:00:00Z",
+            "training_dataset_id": f"synthetic-leaching-seed{seed}-n{n_samples}",
+            "library_versions": library_versions,
+            "validation_summary": {"status": "no_independent_lab_validation"},
+            "limitations": "Fitted on synthetic leaching data for demonstration.",
+            "features": features_metadata,
+            "description": f"{algo} model for estimating {metal} recovery percentage from leaching conditions.",
+        }
+        models_manifest.append(manifest_entry)
+        individual_manifest = MANIFESTS_DIR / f"{version_id}.json"
         with open(individual_manifest, "w", encoding="utf-8") as f:
-            json.dump(existing_manifest, f, indent=2)
+            json.dump(manifest_entry, f, indent=2)
             f.write("\n")
         print(f"Built {version_id} -> {filename} (SHA-256: {sha[:12]}...)")
 
     manifest_file = MANIFESTS_DIR / "models.json"
     with open(manifest_file, "w", encoding="utf-8") as f:
         json.dump({"models": models_manifest}, f, indent=2)
+        f.write("\n")
 
     print(f"Saved manifest to {manifest_file}")
 
